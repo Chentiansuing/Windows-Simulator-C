@@ -58,7 +58,6 @@ void  sim_theme_toggle(void);
 COLORREF sim_mix(COLORREF a, COLORREF b, int pct);
 
 /* ---------------- shell ---------------- */
-int   sim_run(HINSTANCE hInst, int nCmdShow);
 HWND  sim_desktop_create(void);
 HWND  sim_taskbar_create(void);
 void  sim_clock_update(void);
