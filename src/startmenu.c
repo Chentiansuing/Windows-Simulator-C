@@ -84,9 +84,11 @@ LRESULT CALLBACK start_proc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp)
             WS_CHILD|WS_VISIBLE|ES_AUTOHSCROLL,
             20, 40, MENU_W-40, 28, hwnd, (HMENU)1, g_hInst, NULL);
         SendMessage(g_edit, WM_SETFONT, (WPARAM)g_fontUi, TRUE);
-        SetFocus(g_edit);
         return 0;
     }
+    case WM_SHOWWINDOW:
+        if (wp && g_edit) { SetFocus(g_edit); SetWindowTextA(g_edit, ""); g_query[0] = 0; }
+        return 0;
     case WM_COMMAND: {
         WORD id = LOWORD(wp);
         if (id == 1 && HIWORD(wp) == EN_CHANGE) {
