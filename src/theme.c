@@ -57,7 +57,9 @@ void sim_theme_apply(int dark)
 
     if (g_hwndDesktop) InvalidateRect(g_hwndDesktop, NULL, TRUE);
     if (g_hwndTaskbar) InvalidateRect(g_hwndTaskbar, NULL, TRUE);
-    EnumWindows(repaint_proc, 0);
+    /* only repaint other windows once the shell exists (avoid touching
+       unrelated system windows during early startup) */
+    if (g_hwndDesktop) EnumWindows(repaint_proc, 0);
 }
 
 void sim_theme_toggle(void)
