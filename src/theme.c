@@ -5,7 +5,8 @@
 
 COLORREF sim_mix(COLORREF a, COLORREF b, int pct)
 {
-    if (pct < 0) pct = 0; if (pct > 100) pct = 100;
+    if (pct < 0) pct = 0;
+    if (pct > 100) pct = 100;
     return RGB(
         (GetRValue(a)*(100-pct) + GetRValue(b)*pct)/100,
         (GetGValue(a)*(100-pct) + GetGValue(b)*pct)/100,
