@@ -32,6 +32,7 @@ HWND sim_app_create(const char *cls, const char *title, int w, int h)
 /* default handler helper: paint a title strip and return background brush */
 void sim_app_default_paint(HDC hdc, HWND hwnd, const char *title)
 {
+    (void)title;
     RECT rc;
     GetClientRect(hwnd, &rc);
     FillRect(hdc, &rc, g_brushBg);
