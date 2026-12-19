@@ -47,10 +47,15 @@ static void term_run(HWND h, const char *line)
         if (arg && arg[1]) snprintf(path,sizeof(path),"%s",arg+1);
         {
             size_t plen = strlen(path);
-            if (plen && path[plen-1]=='\\')
-                snprintf(pattern,sizeof(pattern),"%s*",path);
-            else
-                snprintf(pattern,sizeof(pattern),"%s\\*",path);
+            /* leave room for one wildcard; truncate path if needed */
+            size_t cap = sizeof(pattern) - 3;
+            if (plen > cap) plen = cap;
+            memcpy(pattern, path, plen);
+            if (plen && pattern[plen-1]=='\\') {
+                pattern[plen]='*'; pattern[plen+1]='\0';
+            } else {
+                pattern[plen]='\\'; pattern[plen+1]='*'; pattern[plen+2]='\0';
+            }
         }
         hf=FindFirstFileA(pattern,&fd);
         off+=snprintf(buf+off,sizeof(buf)-off,"Directory of %s\r\n",path);
@@ -135,6 +140,7 @@ static HWND g_diagOut=NULL;
 static void diag_scan(HWND h)
 {
     MEMORYSTATUSEX ms; DWORD sz; char user[128]; char buf[2048]; int off=0;
+    (void)h;
     ms.dwLength=sizeof(ms); GlobalMemoryStatusEx(&ms);
     sz=sizeof(user); GetUserNameA(user,&sz);
     off+=snprintf(buf+off,sizeof(buf)-off,
