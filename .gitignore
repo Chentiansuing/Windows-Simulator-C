@@ -1,0 +1,18 @@
+# build artifacts
+*.o
+*.exe
+*.obj
+*.pdb
+*.ilk
+simulator.exe
+simulator_debug.exe
+
+# compiler toolchain (downloaded locally, not committed)
+toolchain/
+*.zip
+*.7z
+
+# python/editor cruft
+__pycache__/
+*.pyc
+.DS_Store
