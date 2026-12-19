@@ -10,6 +10,8 @@ A **native Win32 rewrite** of the Windows Simulator, written from scratch in pur
 
 ## Quick start
 
+> **Build status:** verified to compile cleanly with GCC 16.2.0 (MinGW-w64, C99, `-Wall -Wextra -Wpedantic`, **0 warnings / 0 errors**) and passed a Win32 smoke test (desktop + taskbar windows respond).
+
 **Build it** (needs MinGW-w64 / gcc on PATH):
 
 ```bat
