@@ -5,12 +5,63 @@
 
 /* ---------------- Paint ---------------- */
 LRESULT CALLBACK paint_proc(HWND h, UINT m, WPARAM w, LPARAM l);
-static HWND g_paintCanvas = NULL;
-static HDC  g_memDC = NULL;
+static HWND    g_paintCanvas = NULL;
+static HDC     g_memDC = NULL;       /* offscreen buffer so strokes persist */
 static HBITMAP g_bmp = NULL;
-static int  g_drawing = 0;
+static int     g_drawing = 0;
+static POINT   g_lastPt = {0,0};
 static COLORREF g_penColor = RGB(0,0,0);
-static int  g_penSize = 3;
+static int     g_penSize = 3;
+
+/* subclass the canvas STATIC so it receives mouse messages directly */
+static WNDPROC g_canvasOldProc = NULL;
+
+static LRESULT CALLBACK canvas_proc(HWND h, UINT m, WPARAM w, LPARAM l)
+{
+    switch (m) {
+    case WM_LBUTTONDOWN:
+        g_drawing = 1;
+        g_lastPt.x = LOWORD(l); g_lastPt.y = HIWORD(l);
+        SetCapture(h);
+        return 0;
+    case WM_MOUSEMOVE:
+        if (g_drawing && g_memDC) {
+            POINT pt; pt.x = LOWORD(l); pt.y = HIWORD(l);
+            HPEN pen = CreatePen(PS_SOLID, g_penSize, g_penColor);
+            HPEN old = (HPEN)SelectObject(g_memDC, pen);
+            MoveToEx(g_memDC, g_lastPt.x, g_lastPt.y, NULL);
+            LineTo(g_memDC, pt.x, pt.y);
+            SelectObject(g_memDC, old); DeleteObject(pen);
+            g_lastPt = pt;
+            InvalidateRect(h, NULL, FALSE);
+        }
+        return 0;
+    case WM_LBUTTONUP:
+        g_drawing = 0; ReleaseCapture(); return 0;
+    case WM_PAINT: {
+        /* paint the offscreen buffer into the canvas */
+        PAINTSTRUCT ps; HDC dc = BeginPaint(h, &ps);
+        if (g_memDC) {
+            RECT rc; GetClientRect(h, &rc);
+            BitBlt(dc, 0, 0, rc.right, rc.bottom, g_memDC, 0, 0, SRCCOPY);
+        }
+        EndPaint(h, &ps);
+        return 0;
+    }
+    default:
+        return CallWindowProcA(g_canvasOldProc, h, m, w, l);
+    }
+}
+
+static void paint_clear(void)
+{
+    RECT rc; HBRUSH b;
+    if (!g_memDC || !g_paintCanvas) return;
+    GetClientRect(g_paintCanvas, &rc);
+    b = CreateSolidBrush(RGB(255,255,255));
+    FillRect(g_memDC, &rc, b); DeleteObject(b);
+    InvalidateRect(g_paintCanvas, NULL, FALSE);
+}
 
 void app_open_paint(void)
 {
@@ -24,12 +75,19 @@ LRESULT CALLBACK paint_proc(HWND h, UINT m, WPARAM w, LPARAM l)
     case WM_CREATE: {
         g_paintCanvas = CreateWindowExA(WS_EX_CLIENTEDGE,"STATIC","",
             WS_CHILD|WS_VISIBLE|SS_NOTIFY,20,60,600,400,h,NULL,g_hInst,NULL);
+        /* create offscreen bitmap for persistent drawing */
+        g_memDC = CreateCompatibleDC(NULL);
+        g_bmp = CreateCompatibleBitmap(GetDC(NULL), 600, 400);
+        SelectObject(g_memDC, g_bmp);
+        paint_clear();
+        g_canvasOldProc = (WNDPROC)SetWindowLongPtrA(g_paintCanvas, GWLP_WNDPROC,
+                              (LONG_PTR)canvas_proc);
         /* color buttons */
         { int i; COLORREF cols[]={RGB(0,0,0),RGB(255,0,0),RGB(0,120,215),
               RGB(0,160,80),RGB(220,80,160),RGB(255,255,255)};
-          for(i=0;i<6;i++){ HWND b=CreateWindowExA(0,"BUTTON","",
+          for(i=0;i<6;i++){ CreateWindowExA(0,"BUTTON","",
               WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,20+i*44,20,38,30,h,
-              (HMENU)(100+i),g_hInst,NULL); (void)b; } }
+              (HMENU)(100+i),g_hInst,NULL); } }
         CreateWindowExA(0,"BUTTON","Clear",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,
             300,20,80,30,h,(HMENU)200,g_hInst,NULL);
         CreateWindowExA(0,"BUTTON","Save PNG",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,
@@ -43,40 +101,23 @@ LRESULT CALLBACK paint_proc(HWND h, UINT m, WPARAM w, LPARAM l)
                 RGB(0,160,80),RGB(220,80,160),RGB(255,255,255)};
             g_penColor=cols[id-100];
         } else if (id==200) {
-            HDC dc=GetDC(g_paintCanvas);
-            HBRUSH b=CreateSolidBrush(RGB(255,255,255));
-            RECT rc; GetClientRect(g_paintCanvas,&rc);
-            FillRect(dc,&rc,b); DeleteObject(b); ReleaseDC(g_paintCanvas,dc);
-            InvalidateRect(g_paintCanvas,NULL,TRUE);
+            paint_clear();
         } else if (id==201) {
-            sim_msgbox(h,"Paint","Canvas save: use Notepad/File Explorer for real files.\n"
-                "PNG export requires GDI+ and is omitted in pure-C mode.");
+            sim_msgbox(h,"Paint","Canvas is kept in memory; PNG export needs GDI+\n"
+                "and is omitted in pure-C mode. Use Notepad for real files.");
         }
         return 0;
     }
     case WM_PAINT: {
         PAINTSTRUCT ps; HDC dc=BeginPaint(h,&ps);
         sim_app_default_paint(dc,h,"Paint");
-        /* white canvas background on first paint */
-        { HDC cdc=GetDC(g_paintCanvas); RECT rc;
-          GetClientRect(g_paintCanvas,&rc);
-          HBRUSH b=CreateSolidBrush(RGB(255,255,255));
-          FillRect(cdc,&rc,b); DeleteObject(b); ReleaseDC(g_paintCanvas,cdc); }
         EndPaint(h,&ps); return 0;
     }
-    case WM_LBUTTONDOWN: g_drawing=1; SetCapture(g_paintCanvas); return 0;
-    case WM_MOUSEMOVE:
-        if (g_drawing) {
-            HDC dc=GetDC(g_paintCanvas);
-            HPEN pen=CreatePen(PS_SOLID,g_penSize,g_penColor);
-            HPEN old=(HPEN)SelectObject(dc,pen);
-            int x=LOWORD(l),y=HIWORD(l);
-            /* draw a small dot at pointer; drag leaves a trail via repeated messages */
-            MoveToEx(dc,x,y,NULL); LineTo(dc,x+1,y+1);
-            SelectObject(dc,old); DeleteObject(pen); ReleaseDC(g_paintCanvas,dc);
-        }
-        return 0;
-    case WM_LBUTTONUP: g_drawing=0; ReleaseCapture(); return 0;
+    case WM_DESTROY:
+        if (g_bmp) DeleteObject(g_bmp);
+        if (g_memDC) DeleteDC(g_memDC);
+        g_bmp = NULL; g_memDC = NULL;
+        return DefWindowProcA(h,m,w,l);
     default: return DefWindowProcA(h,m,w,l);
     }
 }
