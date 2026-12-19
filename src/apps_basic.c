@@ -104,6 +104,7 @@ static double g_acc = 0; static int g_op = 0; static int g_pending = 0;
 static void calc_show(HWND h, double v)
 {
     char buf[64];
+    (void)h;
     snprintf(buf, sizeof(buf), "%.6g", v);
     sim_set_text(g_calcDisp, buf);
 }
@@ -141,7 +142,7 @@ LRESULT CALLBACK calc_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         for (i=0;i<16;i++) {
             int x=20+(i%4)*70, y=80+(i/4)*60;
             CreateWindowExA(0,"BUTTON",labels[i],
-                WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,x,y,62,50,h,(HMENU)(100+i),g_hInst,NULL);
+                WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,x,y,62,50,h,(HMENU)(INT_PTR)(100+i),g_hInst,NULL);
         }
         return 0;
     }
@@ -149,7 +150,7 @@ LRESULT CALLBACK calc_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         WORD id = LOWORD(w);
         if (id >= 100 && id <= 115) {
             int k = id-100;
-            char buf[32];
+            char buf[64];
             double v;
             int d = calc_digit(k);
             GetWindowTextA(g_calcDisp, buf, sizeof(buf));
@@ -159,10 +160,10 @@ LRESULT CALLBACK calc_proc(HWND h, UINT m, WPARAM w, LPARAM l)
                 if (g_pending || strcmp(buf,"0")==0) {
                     snprintf(buf, sizeof(buf), "%d", d);
                     g_pending = 0;
-                } else {
-                    char tmp[32];
-                    snprintf(tmp, sizeof(tmp), "%s%d", buf, d);
-                    snprintf(buf, sizeof(buf), "%s", tmp);
+                } else if (strlen(buf) + 1 < sizeof(buf)) {
+                    char digit[8];
+                    snprintf(digit, sizeof(digit), "%d", d);
+                    strcat(buf, digit);
                 }
                 sim_set_text(g_calcDisp, buf);
             } else if (k==13) { /* decimal point */
