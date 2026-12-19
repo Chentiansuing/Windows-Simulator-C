@@ -83,11 +83,10 @@ LRESULT CALLBACK paint_proc(HWND h, UINT m, WPARAM w, LPARAM l)
         g_canvasOldProc = (WNDPROC)SetWindowLongPtrA(g_paintCanvas, GWLP_WNDPROC,
                               (LONG_PTR)canvas_proc);
         /* color buttons */
-        { int i; COLORREF cols[]={RGB(0,0,0),RGB(255,0,0),RGB(0,120,215),
-              RGB(0,160,80),RGB(220,80,160),RGB(255,255,255)};
+        { int i;
           for(i=0;i<6;i++){ CreateWindowExA(0,"BUTTON","",
               WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,20+i*44,20,38,30,h,
-              (HMENU)(100+i),g_hInst,NULL); } }
+              (HMENU)(INT_PTR)(100+i),g_hInst,NULL); } }
         CreateWindowExA(0,"BUTTON","Clear",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,
             300,20,80,30,h,(HMENU)200,g_hInst,NULL);
         CreateWindowExA(0,"BUTTON","Save PNG",WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON,
