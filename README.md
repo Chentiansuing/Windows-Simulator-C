@@ -12,19 +12,23 @@ A **native Win32 C shell** that wraps the **complete, unmodified Windows Simulat
 
 > **Build status:** the C shell compiles cleanly with GCC 16.2.0 (MinGW-w64, C99, `-Wall -Wextra -Wpedantic`, **0 warnings / 0 errors**) and passed a Win32 smoke test. The bundled backend was booted and **15/15 GET APIs + all static assets returned 200**.
 
-Three ways to run the **full simulator** (all equivalent):
+Simplest: **double-click `simulator.exe`**. It shows the native desktop and automatically boots the full simulator + opens your browser. To see only the lightweight native desktop, run `simulator.exe --shell-only`.
+
+Other ways to run the **full simulator** (all equivalent):
 
 ```bat
 run_full_simulator.bat          :: one-click: starts server + opens browser
 ```
 
-or double-click `simulator.exe` → click the **Full Sim** tile on the desktop / taskbar, or:
+or double-click `simulator.exe` → click the **Full Sim** tile, or:
 
 ```bat
-cd web && python serve.py
+cd web && py serve.py
 ```
 
 Then open **<http://127.0.0.1:8765/index.html>** (the `:8765` port is required).
+
+> **Note on Python:** on Windows, `python.exe` under `WindowsApps` is a Microsoft Store redirector stub — it does not run scripts. The launcher and the BAT both prefer the real `py` launcher (and verify each candidate with `--version`), so the simulator works even when only the Store stub is on `PATH`. You can force a specific interpreter with `set W11SIM_PYTHON=C:\path\to\python.exe`.
 
 Need a different port? `set W11SIM_PORT=8791` before launching, then open `http://127.0.0.1:8791/index.html`. The C launcher reads the same variable.
 
