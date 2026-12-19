@@ -2,6 +2,7 @@
  * apps_files.c - File Explorer (real directory listing) + Notepad (real open/save)
  */
 #include "sim.h"
+#include <commdlg.h>
 
 /* ---------------- File Explorer ---------------- */
 LRESULT CALLBACK files_proc(HWND h, UINT m, WPARAM w, LPARAM l);
@@ -14,10 +15,15 @@ static void files_refresh(HWND h, const char *path)
     WIN32_FIND_DATAA fd;
     HANDLE hFind;
     size_t plen = strlen(path);
-    if (plen && path[plen-1] == '\\')
-        snprintf(pattern, sizeof(pattern), "%s*", path);       /* already has trailing slash */
-    else
-        snprintf(pattern, sizeof(pattern), "%s\\*", path);     /* add one */
+    size_t cap = sizeof(pattern) - 3;
+    (void)h;
+    if (plen > cap) plen = cap;
+    memcpy(pattern, path, plen);
+    if (plen && pattern[plen-1] == '\\') {
+        pattern[plen]='*'; pattern[plen+1]='\0';
+    } else {
+        pattern[plen]='\\'; pattern[plen+1]='*'; pattern[plen+2]='\0';
+    }
     hFind = FindFirstFileA(pattern, &fd);
     off += snprintf(buf+off,sizeof(buf)-off,"Directory: %s\r\n", path);
     off += snprintf(buf+off,sizeof(buf)-off,"----------------------------------------\r\n");
