@@ -15,6 +15,7 @@ COLORREF  g_colText = 0, g_colBg = 0, g_colAccent = 0, g_colPanel = 0, g_colBord
 
 /* ---------------- app registry ---------------- */
 SimApp g_apps[] = {
+    { APP_FULL,     "Full Sim",     "The complete 66-release Tester", "W", RGB(0,120,180), 1, app_open_full },
     { APP_FILES,    "Files",        "Browse folders",        "F", RGB(0,122,204), 1, app_open_files },
     { APP_EDIT,     "Notepad",      "Edit plain text",       "N", RGB(220,180,80), 1, app_open_edit },
     { APP_PAINT,    "Paint",        "Draw on a canvas",      "P", RGB(200,90,140),  1, app_open_paint },

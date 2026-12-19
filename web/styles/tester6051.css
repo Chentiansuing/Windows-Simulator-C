@@ -1,0 +1,28 @@
+/* Tester 26310.6051 — Important & Extensive Fixes / Fix Verification */
+.tester6051-app{font-size:11.5px;color:inherit}
+.tester6051-app h2{font-size:17px;margin:0 0 4px}
+.tester6051-app h3{font-size:11.5px;margin:0 0 8px;color:#334155}
+.tester6051-app p{font-size:10px;color:#7b8798;margin:0;line-height:1.55}
+.v6051-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.v6051-head h2{margin:0}
+.v6051-chip{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(124,58,237,.12);color:#6d28d9;font-size:10px;font-weight:800;letter-spacing:.4px}
+.v6051-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:9px 0}
+.v6051-stat{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.42)}
+.v6051-stat b{display:block;font-size:14px;line-height:1.3;word-break:break-all}
+.v6051-stat span{font-size:9px;color:#7b8798}
+body[data-theme=dark] .v6051-stat{background:rgba(255,255,255,.04)}
+.v6051-tools{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}
+.v6051-btn{height:28px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;font-size:9.5px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.v6051-btn:hover{background:rgba(124,58,237,.08)}
+.v6051-btn.primary{background:#7c3aed;border-color:#7c3aed;color:#fff;font-weight:700}
+.v6051-btn.primary:hover{background:#6d28d9}
+.v6051-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.v6051-panel{min-width:0;padding:10px 11px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.42)}
+body[data-theme=dark] .v6051-panel{background:rgba(255,255,255,.04)}
+.v6051-check{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.v6051-check b{font-size:10.5px}
+.v6051-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;font-size:8.5px;font-weight:800;letter-spacing:.3px}
+.v6051-badge.ok{background:rgba(15,157,88,.14);color:#0b7a44}
+.v6051-badge.bad{background:rgba(220,38,38,.14);color:#b91c1c}
+.v6051-note{margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(124,58,237,.08);color:#6d28d9;font-size:9.5px;line-height:1.55}
+body[data-theme=dark] .v6051-note{color:#c4b5fd}

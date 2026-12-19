@@ -1,0 +1,126 @@
+/* ============================================================
+   34.0 Beta 1 — A large update
+   Aero 3.0 / Aero Center / Explorer tabs / Diagnostics
+   ============================================================ */
+
+/* ---------- Beta 1 标识 ---------- */
+.version-badge::after{
+  content:"β1"; position:absolute; right:-4px; top:-7px;
+  padding:1px 5px; border-radius:8px; background:linear-gradient(135deg,#8b5cf6,#0067c0);
+  color:#fff; font-size:8px; font-weight:700;
+}
+.version-badge{position:relative;}
+
+/* ---------- Aero 3.0 材质 ---------- */
+body[data-aero-mode="glass"] .app-window{
+  background:rgba(246,250,255,.68) !important;
+  backdrop-filter:blur(28px) saturate(185%) !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+}
+body[data-aero-mode="acrylic"] .app-window{
+  background:rgba(240,245,252,.58) !important;
+  backdrop-filter:blur(46px) saturate(150%) !important;
+}
+body[data-aero-mode="mica"] .app-window{
+  background:rgba(224,233,246,.80) !important;
+  backdrop-filter:blur(12px) saturate(115%) !important;
+}
+body[data-aero-mode="aurora"] .app-window{
+  background:linear-gradient(135deg,rgba(101,184,255,.30),rgba(176,107,255,.30),rgba(255,158,196,.30)) !important;
+  background-size:220% 220% !important;
+  backdrop-filter:blur(34px) saturate(175%) !important;
+  border:1px solid rgba(255,255,255,.68) !important;
+  animation:v34bAurora 12s ease infinite;
+}
+body[data-aero-mode="solid"] .app-window{background:#fff !important; backdrop-filter:none !important;}
+body[data-theme="dark"][data-aero-mode="aurora"] .app-window{
+  background:linear-gradient(135deg,rgba(30,70,130,.62),rgba(80,40,120,.62),rgba(120,40,80,.62)) !important;
+}
+@keyframes v34bAurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+body.v14-still [data-aero-mode="aurora"] .app-window{animation:none;}
+
+body[data-aero-mode="aurora"] :is(.taskbar,.start-menu,.quick-panel,.notif-center){
+  background:linear-gradient(120deg,rgba(101,184,255,.34),rgba(176,107,255,.34),rgba(255,158,196,.34)) !important;
+  backdrop-filter:blur(40px) saturate(170%) !important;
+}
+body[data-aero-mode="glass"] :is(.taskbar,.start-menu,.quick-panel,.notif-center),
+body[data-aero-mode="acrylic"] :is(.taskbar,.start-menu,.quick-panel,.notif-center),
+body[data-aero-mode="mica"] :is(.taskbar,.start-menu,.quick-panel,.notif-center){
+  background:rgba(240,248,255,.56) !important;
+  backdrop-filter:blur(34px) saturate(170%) !important;
+}
+body[data-theme="dark"][data-aero-mode="glass"] :is(.taskbar,.start-menu,.quick-panel,.notif-center),
+body[data-theme="dark"][data-aero-mode="acrylic"] :is(.taskbar,.start-menu,.quick-panel,.notif-center),
+body[data-theme="dark"][data-aero-mode="mica"] :is(.taskbar,.start-menu,.quick-panel,.notif-center),
+body[data-theme="dark"][data-aero-mode="aurora"] :is(.taskbar,.start-menu,.quick-panel,.notif-center){
+  background:rgba(30,37,48,.70) !important;
+}
+
+/* ---------- Aero 深度与辉光 ---------- */
+body.v34b-depth-1 .app-window{box-shadow:0 8px 24px rgba(8,20,42,.18) !important;}
+body.v34b-depth-2 .app-window{box-shadow:0 20px 56px rgba(8,20,42,.26) !important;}
+body.v34b-depth-3 .app-window{box-shadow:0 30px 90px rgba(8,20,42,.36),0 0 0 1px rgba(0,103,192,.25) !important;}
+body.v34b-glow .tb-btn.running::after{box-shadow:0 0 10px var(--accent);}
+
+/* ---------- Aero Center ---------- */
+.v34b-center h2,.v34b-diag h2{font-size:17px; margin:0 0 4px;}
+.v34b-center p,.v34b-diag p{font-size:11.5px; color:#7b8798; margin:0;}
+.v34b-channel{padding:4px 9px; border-radius:999px; background:linear-gradient(135deg,#8b5cf6,#0067c0); color:#fff; font-size:9px; font-weight:700; letter-spacing:.1em;}
+.v34b-build{display:flex; justify-content:space-between; gap:10px; margin-top:14px; padding:10px 12px; border-radius:9px; background:rgba(139,92,246,.10); font-size:11px;}
+.v34b-build span{color:#8b98aa;}
+.v34b-build b{color:#8b5cf6;}
+.v34b-section{margin-top:16px;}
+.v34b-section > b{display:block; font-size:12px; margin-bottom:8px;}
+.v34b-materials{display:grid; grid-template-columns:repeat(5,1fr); gap:7px;}
+.v34b-material{display:flex; flex-direction:column; gap:5px; padding:8px; border:1px solid rgba(20,42,70,.14); border-radius:9px; background:transparent; color:inherit; font-size:10.5px; cursor:pointer;}
+body[data-theme="dark"] .v34b-material{border-color:rgba(255,255,255,.14);}
+.v34b-material.on{border-color:var(--accent); background:rgba(0,103,192,.10);}
+.v34b-mat-card{height:42px; border-radius:6px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);}
+.v34b-glass .v34b-mat-card{background:linear-gradient(135deg,rgba(120,190,255,.72),rgba(255,255,255,.24));}
+.v34b-acrylic .v34b-mat-card{background:linear-gradient(135deg,rgba(190,140,255,.58),rgba(120,190,255,.42));}
+.v34b-mica .v34b-mat-card{background:linear-gradient(135deg,rgba(210,225,245,.9),rgba(170,195,225,.7));}
+.v34b-aurora .v34b-mat-card{background:linear-gradient(135deg,#65b8ff,#b06bff,#ff9ec4); background-size:220% 220%; animation:v34bAurora 8s ease infinite;}
+.v34b-solid .v34b-mat-card{background:#e8edf4;}
+.v34b-depth,.v34b-depth-btns{display:flex; gap:6px;}
+.v34b-depth button,.v34b-depth-btns button{flex:1; height:30px; border:1px solid rgba(20,42,70,.14); border-radius:8px; background:transparent; color:inherit; font-size:11px; cursor:pointer;}
+body[data-theme="dark"] .v34b-depth button{border-color:rgba(255,255,255,.14);}
+.v34b-depth button.on{background:var(--accent); color:#fff; border-color:var(--accent);}
+.v34b-tune{display:flex; align-items:center; gap:9px; padding:9px 11px; border-radius:9px; background:rgba(0,0,0,.03); font-size:11px;}
+body[data-theme="dark"] .v34b-tune{background:rgba(255,255,255,.05);}
+.v34b-tune label{width:64px;}
+.v34b-tune input{flex:1;}
+.v34b-tune b{width:38px; text-align:right; color:var(--accent);}
+.v34b-switch{display:flex; align-items:center; gap:8px; margin-top:9px; font-size:11px;}
+
+/* ---------- 诊断中心 ---------- */
+.v34b-score{padding:5px 11px; border-radius:999px; background:rgba(15,123,63,.14); color:#0f7b3f; font-size:12px; font-weight:700;}
+.v34b-list{border:1px solid rgba(20,42,70,.13); border-radius:10px; overflow:hidden; margin-top:14px;}
+body[data-theme="dark"] .v34b-list{border-color:rgba(255,255,255,.12);}
+.v34b-row{display:flex; align-items:center; gap:9px; padding:8px 11px; border-bottom:1px solid rgba(20,42,70,.10); font-size:11.5px;}
+.v34b-row:last-child{border-bottom:0;}
+.v34b-row i{width:8px; height:8px; border-radius:50%; flex:none;}
+.v34b-row i.ok{background:#0f9d58;}
+.v34b-row i.bad{background:#d93025;}
+.v34b-row span{flex:1;}
+.v34b-row b{font-size:10px; color:#8b98aa;}
+
+/* ---------- Explorer 标签页 ---------- */
+.v34b-tabs{display:flex; align-items:center; gap:2px; height:34px; padding:4px 6px 0; border-bottom:1px solid rgba(20,42,70,.10); background:rgba(255,255,255,.45); flex:none;}
+body[data-theme="dark"] .v34b-tabs{border-bottom-color:rgba(255,255,255,.10); background:rgba(255,255,255,.04);}
+.v34b-tab{display:flex; align-items:center; gap:6px; min-width:92px; max-width:170px; height:28px; padding:0 7px 0 10px; border:0; border-radius:7px 7px 0 0; background:transparent; color:inherit; font-size:11px; cursor:pointer;}
+.v34b-tab.on{background:rgba(255,255,255,.82);}
+body[data-theme="dark"] .v34b-tab.on{background:rgba(255,255,255,.10);}
+.v34b-tab i{font-style:normal; color:#8b98aa;}
+.v34b-new{width:26px; height:26px; border:0; border-radius:6px; background:transparent; color:#6b7888; font-size:16px; cursor:pointer;}
+.app-window[data-type="explorer"] .win-body{display:flex; flex-direction:column; overflow:hidden;}
+.v34b-explorer-wrap{flex:1; min-height:0; display:flex; flex-direction:column; overflow:hidden;}
+
+/* ---------- 命令历史 ---------- */
+.cmd-item[data-group="recent"] b::after{content:""; display:inline-block; width:5px; height:5px; margin-left:6px; border-radius:50%; background:#8b5cf6;}
+
+/* ---------- 静默反馈 ---------- */
+.set-live-preview.v34b-pulse{animation:v34bPulse .5s ease;}
+@keyframes v34bPulse{0%{box-shadow:0 0 0 0 rgba(15,157,88,.30)}100%{box-shadow:0 0 0 8px rgba(15,157,88,0)}}
+body.v14-still .set-live-preview.v34b-pulse{animation:none;}
+
+@media (max-width:640px){.v34b-materials{grid-template-columns:repeat(3,1fr);}}

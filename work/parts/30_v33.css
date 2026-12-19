@@ -1,0 +1,64 @@
+/* ============================================================
+   v33.0 — More like original, act like real
+   Windows 11 右键菜单 / 桌面图标尺寸 / 贴靠悬停反馈
+   ============================================================ */
+
+/* ---------- 右键菜单 ---------- */
+.v33-menu{
+  position:fixed; z-index:120; min-width:210px; padding:5px;
+  border-radius:10px; background:rgba(249,251,255,.82);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 20px 50px rgba(8,18,36,.30), inset 0 1px 0 rgba(255,255,255,.7);
+  -webkit-backdrop-filter:blur(32px) saturate(170%); backdrop-filter:blur(32px) saturate(170%);
+  opacity:0; visibility:hidden; transform:scale(.96) translateY(-4px); transform-origin:top left;
+  transition:opacity .12s, transform .12s, visibility .12s;
+  font-size:11.5px; color:#2b3440;
+}
+body[data-theme="dark"] .v33-menu{
+  background:rgba(34,40,52,.86); border-color:rgba(255,255,255,.14); color:#e3eaf3;
+}
+.v33-menu.open{opacity:1; visibility:visible; transform:none;}
+.v33-menu-title{padding:6px 10px 5px; font-size:10px; color:#8b98aa; font-weight:600;}
+.v33-menu-inner{position:relative;}
+.v33-item{
+  width:100%; display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:7px 10px; border:0; border-radius:6px; background:transparent;
+  color:inherit; font:inherit; text-align:left; cursor:pointer;
+}
+.v33-item:hover{background:rgba(0,103,192,.10);}
+.v33-item span{color:#8b98aa;}
+.v33-sep{height:1px; margin:4px 6px; background:rgba(20,42,70,.12);}
+body[data-theme="dark"] .v33-sep{background:rgba(255,255,255,.12);}
+.v33-sub-wrap{position:relative;}
+.v33-sub{
+  position:absolute; left:100%; top:-5px; min-width:150px; padding:5px;
+  border-radius:9px; background:rgba(249,251,255,.88);
+  border:1px solid rgba(255,255,255,.75); box-shadow:0 14px 36px rgba(8,18,36,.26);
+  opacity:0; visibility:hidden; transform:translateX(-4px); transition:.12s;
+}
+body[data-theme="dark"] .v33-sub{background:rgba(34,40,52,.92); border-color:rgba(255,255,255,.14);}
+.v33-sub-wrap:hover > .v33-sub{opacity:1; visibility:visible; transform:none;}
+
+/* ---------- 桌面图标尺寸 ---------- */
+.dicon{transition:transform .14s, opacity .14s;}
+#deskIcons[data-size="large"] .dicon > span:first-child{transform:scale(1.25);}
+#deskIcons[data-size="small"] .dicon > span:first-child{transform:scale(.78);}
+#deskIcons[data-size="small"] .dicon{width:72px;}
+.v33-new-ic{
+  display:grid; place-items:center; width:42px; height:42px; border-radius:9px;
+  background:linear-gradient(135deg,#0067c0,#5c2d91); color:#fff; font-weight:700; font-size:15px;
+}
+.v33-refresh .dicon{animation:v33Refresh .38s ease both;}
+@keyframes v33Refresh{from{opacity:.2; transform:translateY(5px);}to{opacity:1; transform:none;}}
+
+/* ---------- 贴靠悬停反馈 ---------- */
+.snap-picker{
+  transition:opacity .12s, transform .12s;
+}
+.snap-picker.open{box-shadow:0 20px 60px rgba(8,18,36,.34) !important;}
+body.v14-still .snap-picker{transform:none !important;}
+body.v33-locked .taskbar{cursor:default;}
+
+@media (max-width: 560px){
+  .v33-menu{min-width:190px;}
+}

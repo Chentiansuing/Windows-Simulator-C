@@ -1,0 +1,12 @@
+<!-- ===== Tester 26310.6051 — Important & Extensive Fixes ===== -->
+      <h1 class="dlg-h" data-i18n="wn6051_title">Tester 26310.6051 重要修复更新</h1>
+      <p class="dlg-sub" data-i18n="wn_desc6051">修复屏幕共享资源泄漏、文件读取错误处理、天气请求悬挂、会话数据损坏与定时器后台空转等多项重要问题。</p>
+      <div class="wn-group" data-i18n="wn_v6051">资源释放 · 错误处理 · 请求中止 · 数据自愈 · 边界防护</div>
+      <div class="wn-item"><b data-i18n="wn6051_media">屏幕共享释放</b><span data-i18n="wn6051_media_d">截屏工具在取消、失败或用户停止共享时统一停止媒体轨道，并加入 8 秒兜底超时，彻底消除“正在共享屏幕”指示器无法关闭的泄漏。</span></div>
+      <div class="wn-item"><b data-i18n="wn6051_reader">文件读取容错</b><span data-i18n="wn6051_reader_d">真实文件查看与 Base64 文件读取补全 onerror 回调与异常捕获，读取失败不再静默无响应。</span></div>
+      <div class="wn-item"><b data-i18n="wn6051_fetch">请求超时中止</b><span data-i18n="wn6051_fetch_d">天气 API 使用 AbortController，超时真正中止底层请求，避免请求悬挂占用网络资源。</span></div>
+      <div class="wn-item"><b data-i18n="wn6051_weather">天气数据健壮性</b><span data-i18n="wn6051_weather_d">按各数组最短长度取界并校验字段类型，API 返回缺字段时不再因 undefined 抛错。</span></div>
+      <div class="wn-item"><b data-i18n="wn6051_install">定时器后台空转</b><span data-i18n="wn6051_install_d">安装队列窗口关闭或队列清空时立即停止定时器，避免后台持续空转与反复写入存储。</span></div>
+      <div class="wn-item"><b data-i18n="wn6051_chat">会话数据自愈</b><span data-i18n="wn6051_chat_d">Copilot 历史会话加载时校验结构、裁剪超长文本与消息，损坏数据不再导致页面渲染崩溃。</span></div>
+      <div class="wn-item"><b data-i18n="wn6051_bounds">会话边界防护</b><span data-i18n="wn6051_bounds_d">限制单会话 200 条消息、最多 30 个会话；修复切换会话时 AI 回复错投到新会话的问题。</span></div>
+      <div class="wn-item"><b data-i18n="wn6051_panel">修复验证面板</b><span data-i18n="wn6051_panel_d">新增“修复验证”应用：8 项实时自检、JSON 报告导出、开始菜单磁贴、设置页、命令面板入口与 4 项诊断检查。</span></div>

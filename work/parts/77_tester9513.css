@@ -1,0 +1,41 @@
+.v9513-app{padding:6px 2px}
+.v9513-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.v9513-head h2{font-size:22px;margin:0 0 4px}
+.v9513-head p{margin:0;color:#64748b;font-size:13px}
+.v9513-chip{font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;white-space:nowrap}
+.v9513-sec{background:rgba(255,255,255,.72);border:1px solid rgba(15,23,42,.07);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.v9513-sec h3{font-size:14px;margin:0 0 12px;color:#334155}
+.v9513-kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(15,23,42,.05);font-size:13px}
+.v9513-kv:last-child{border-bottom:0}
+.v9513-kv span{color:#64748b}
+.v9513-kv b{color:#0f172a;font-weight:600;word-break:break-all;text-align:right}
+.v9513-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.v9513-note{font-size:12px;color:#475569;background:rgba(29,78,216,.06);border-left:3px solid #1d4ed8;border-radius:8px;padding:9px 11px;margin-top:8px}
+.v9513-empty{padding:18px;text-align:center;border:1px dashed #cbd5e1;border-radius:10px;color:#94a3b8;font-size:12px;background:rgba(248,250,252,.7)}
+.v9513-profile{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;padding:12px;border-radius:12px;border:1px solid #dbe3ec;background:#fff}
+.v9513-profile.on{border-color:#1d4ed8;box-shadow:0 0 0 2px rgba(29,78,216,.1)}
+.v9513-avatar{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:700;color:#fff;background:linear-gradient(135deg,#1d4ed8,#7c3aed)}
+.v9513-profile b{font-size:14px;color:#0f172a}
+.v9513-profile p{margin:2px 0;font-size:12px;color:#475569}
+.v9513-profile small{font-size:11px;color:#64748b}
+.v9513-form{display:flex;flex-direction:column;gap:8px}
+.v9513-form input,.v9513-aihint{border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-size:12px;background:#fff;color:#0f172a}
+.v9513-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}
+.v9513-tag{font-size:11px;font-family:Consolas,monospace;padding:3px 8px;border-radius:999px;background:#eef2ff;color:#3730a3}
+.v9513-tag.hot{background:#ecfdf5;color:#047857;font-weight:600}
+.v9513-audit{font-family:Consolas,monospace;font-size:11px;line-height:1.5;background:#0f172a;color:#93c5fd;border-radius:10px;padding:12px;overflow:auto;max-height:260px;margin:0}
+
+/* AI mail fill bar injected into the mailhub composer */
+.v9513-aibar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:10px;border-radius:10px;border:1px solid #c7d2fe;background:linear-gradient(135deg,#eef2ff,#faf5ff)}
+.v9513-aihint{flex:1 1 220px;min-width:180px}
+.v9513-aibtn{border:0;border-radius:8px;padding:8px 12px;background:linear-gradient(135deg,#1d4ed8,#7c3aed);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.v9513-aiout{flex:1 1 100%;display:none;flex-direction:column;gap:4px;font-size:12px;color:#334155}
+.v9513-aiout:not(:empty){display:flex;border-top:1px dashed #c7d2fe;padding-top:8px;margin-top:2px}
+.v9513-aiout b{color:#4338ca}
+.v9513-aiout span{color:#0f172a}
+.v9513-aiout small{color:#64748b}
+.v9513-aiapply{align-self:flex-start;border:0;border-radius:7px;padding:5px 10px;background:#059669;color:#fff;font-size:11px;font-weight:600;cursor:pointer}
+
+/* Start-menu cleanup: promoted high-frequency tiles, retired ones hidden. */
+#startMenu .sm-app.v9513-frequent{box-shadow:inset 0 0 0 2px rgba(29,78,216,.35);border-radius:12px}
+#startMenu .sm-app.v9513-retired{display:none!important}

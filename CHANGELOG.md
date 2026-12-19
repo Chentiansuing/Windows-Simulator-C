@@ -1,17 +1,20 @@
 # Changelog — Windows Simulator line
 
-This file carries the complete version history of the Windows Simulator project. The browser-based line (`README`/`work` repository) ended at `36.0.26350.2013`; `26350.5613` is the native C rewrite in its own repository.
+This file carries the complete version history of the Windows Simulator project. `26350.5613` is the C-shell edition in its own repository; it bundles all 66 releases of the browser line as working code.
 
-## 26350.5613 — Native C Rewrite (this repository)
+## 26350.5613 — C shell + complete bundled simulator (this repository)
 
-- Entire simulator rebuilt from scratch in pure C with the Win32 API — no browser, no Python, no dependencies.
-- Native desktop shell: gradient wallpaper, app-tile grid, double-click to launch, right-click theme toggle.
-- Working Start menu with live search over all apps; taskbar with pinned apps and clock.
-- Light/dark theme engine that repaints every window.
-- 15 real interactive apps: Files, Notepad, Paint, Terminal (command interpreter), Calculator, Settings, Task Manager, Sticky Notes, Weather, Arcade, Fetch, World Clock, Diagnostics, What's New, About.
+- **Full Tester simulator bundled verbatim** in `web/` — all 66 releases, 59 merged JS modules, ~40 localhost APIs, 11 offline languages, every subsystem (AI, devices, Wi-Fi, games, compiler, gestures, rollback, …). Nothing rewritten or trimmed.
+- `web/serve.py` (1419-line backend) kept byte-for-byte unchanged — the proven, bug-free API layer. Verified: 15/15 GET endpoints + all static assets return 200.
+- Native Win32 C shell: gradient wallpaper, app-tile grid, double-click to launch, right-click theme toggle.
+- Working Start menu with live search; taskbar with pinned apps and clock.
+- **C launcher** (`src/launcher.c`): locates Python, spawns the backend hidden, polls the port, opens the browser; `Full Sim` tile and `run_full_simulator.bat` boot the whole thing in one step.
+- 15 lightweight native apps: Files, Notepad, Paint, Terminal, Calculator, Settings, Task Manager, Sticky Notes, Weather, Arcade, Fetch, World Clock, Diagnostics, What's New, About.
+- Rebuild sources (`work/`: `all.js`, `all.py`, `build_multi.py`, 217 parts) and 176 archived pre-merge sources included — the full simulator can be rebuilt from source.
+- Compiles cleanly with GCC 16.2.0 (C99, `-Wall -Wextra -Wpedantic`, 0 warnings / 0 errors); Win32 smoke test passed.
 - Hidden `--dark` mode retained from the 26340 line.
 
-## Browser-based line (carried forward in spirit)
+## Browser-based line (carried forward as working code in `web/`)
 
 - **26350.2013 — Power Tools Edition**: mouse gestures, global search, real-image Paint, Ctrl+C/V/S/Z, version rollback, mini compiler, syntax checker.
 - **26350.0124 — [Danger Update]**: merged 172 sources into `all.py` / `all.js`, archived originals by extension, unified centers into System Center.

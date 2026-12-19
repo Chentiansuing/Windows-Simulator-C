@@ -1,0 +1,83 @@
+/* ============================================================
+   v31.0 — Windows 11 Restoration Complete
+   Bloom 壁纸 / 更贴近原版的外壳细节 / 运行对话框
+   ============================================================ */
+
+/* ---------- 原版 Bloom 壁纸 ---------- */
+.wall{background-image:url(../assets/wallpapers/bloom-1.svg) !important; background-size:cover !important; background-position:center !important;}
+.wall::before,.wall::after,.wall .petal,.wall .v14-aurora,.wall .v14-spot{display:none !important;}
+#wall[data-wall="1"]{background-image:url(../assets/wallpapers/bloom-1.svg) !important;}
+#wall[data-wall="2"]{background-image:url(../assets/wallpapers/bloom-2.svg) !important;}
+#wall[data-wall="3"]{background-image:url(../assets/wallpapers/bloom-3.svg) !important;}
+#wall[data-wall="4"]{background-image:url(../assets/wallpapers/bloom-4.svg) !important;}
+#wall[data-wall="5"]{background-image:url(../assets/wallpapers/bloom-5.svg) !important;}
+#wall[data-wall="6"]{background-image:url(../assets/wallpapers/bloom-6.svg) !important;}
+#wall[data-wall="7"]{background-image:url(../assets/wallpapers/bloom-7.svg) !important;}
+.set-wall[data-wall]{
+  background-size:cover !important; background-position:center !important;
+  border-radius:7px; border:2px solid transparent;
+}
+.set-wall[data-wall="1"]{background-image:url(../assets/wallpapers/bloom-1.svg) !important;}
+.set-wall[data-wall="2"]{background-image:url(../assets/wallpapers/bloom-2.svg) !important;}
+.set-wall[data-wall="3"]{background-image:url(../assets/wallpapers/bloom-3.svg) !important;}
+.set-wall[data-wall="4"]{background-image:url(../assets/wallpapers/bloom-4.svg) !important;}
+.set-wall[data-wall="5"]{background-image:url(../assets/wallpapers/bloom-5.svg) !important;}
+.set-wall[data-wall="6"]{background-image:url(../assets/wallpapers/bloom-6.svg) !important;}
+.set-wall[data-wall="7"]{background-image:url(../assets/wallpapers/bloom-7.svg) !important;}
+.set-wall.on{border-color:var(--accent) !important; box-shadow:0 0 0 2px rgba(0,103,192,.22);}
+
+/* ---------- 外壳细节 ---------- */
+body[data-shell="win11"] .taskbar{background:rgba(249,251,255,.86) !important;}
+body[data-theme="dark"][data-shell="win11"] .taskbar{background:rgba(32,32,32,.90) !important;}
+body[data-shell="win11"] .tb-center{gap:1px;}
+body[data-shell="win11"] .tb-btn{width:42px; height:42px; border-radius:9px;}
+body[data-shell="win11"] #startBtn{color:#0b6cc4;}
+body[data-shell="win11"] #startBtn:hover{background:rgba(0,103,192,.10);}
+body[data-shell="win11"] .tb-btn.running::after{width:5px; height:3px; bottom:3px;}
+body[data-shell="win11"] .start-menu{
+  width:min(640px, calc(100vw - 32px));
+  border-radius:12px !important; padding:24px 28px 0;
+  box-shadow:0 24px 70px rgba(8,18,36,.36) !important;
+}
+body[data-theme="dark"][data-shell="win11"] .start-menu{background:rgba(32,32,32,.94) !important;}
+body[data-shell="win11"] .sm-search{height:36px; border-radius:18px; margin-bottom:16px;}
+body[data-shell="win11"] .sm-app{border-radius:8px;}
+body[data-shell="win11"] .sm-foot{height:62px; margin-left:-28px; margin-right:-28px; padding:0 28px;}
+body[data-shell="win11"] .app-window{border-radius:10px !important;}
+body[data-shell="win11"] .app-window .win-bar{height:34px;}
+body[data-shell="win11"] .app-window .win-btn{height:34px; width:44px;}
+body[data-shell="win11"] .notif-center,
+body[data-shell="win11"] .quick-panel,
+body[data-shell="win11"] .widgets-panel{border-radius:12px !important;}
+
+/* 运行对话框 */
+.v31-run{
+  --v31-line:rgba(20,42,70,.13);
+  padding:18px 20px 20px; min-height:100%; background:#fff; color:#2b3440; font-size:12.5px;
+}
+body[data-theme="dark"] .v31-run{--v31-line:rgba(255,255,255,.12); background:#1e242e; color:#e3eaf3;}
+.v31-run h2{font-size:16px; margin:0 0 4px;}
+.v31-run p{margin:0 0 12px; color:#8b98aa; font-size:11px;}
+.v31-run-row{display:flex; align-items:center; gap:8px;}
+.v31-run-row input{
+  flex:1; height:36px; padding:0 11px; border:1px solid var(--v31-line); border-radius:7px;
+  background:rgba(255,255,255,.85); color:inherit; outline:none;
+}
+body[data-theme="dark"] .v31-run-row input{background:rgba(0,0,0,.22);}
+.v31-run-row input:focus{border-color:var(--accent);}
+.v31-run-row .btn{height:36px;}
+.v31-run-list{margin-top:10px; border:1px solid var(--v31-line); border-radius:8px; overflow:hidden;}
+.v31-run-item{
+  width:100%; display:flex; align-items:center; gap:9px; padding:8px 10px;
+  border:0; border-bottom:1px solid var(--v31-line); background:transparent; color:inherit;
+  text-align:left; font-size:11.5px; cursor:pointer;
+}
+.v31-run-item:last-child{border-bottom:0;}
+.v31-run-item:hover,.v31-run-item.on{background:rgba(0,103,192,.10);}
+.v31-run-item span{flex:1;}
+.v31-run-item kbd{font:inherit; font-size:10px; color:#8b98aa;}
+
+@media (max-width: 560px){
+  body[data-shell="win11"] .start-menu{width:calc(100vw - 16px); padding:18px 18px 0;}
+  body[data-shell="win11"] .sm-foot{margin-left:-18px; margin-right:-18px; padding:0 18px;}
+}

@@ -1,0 +1,28 @@
+/* Dev 26320.3104 Feature Update */
+.f3104-app h2{font-size:17px;margin:0 0 4px}
+.f3104-app p{font-size:11.5px;color:#7b8798;margin:0}
+.f3104-chip{padding:5px 10px;border-radius:999px;background:rgba(0,103,192,.12);color:var(--accent);font-size:10px;font-weight:700}
+.f3104-tabs{display:flex;gap:6px;margin:13px 0 10px}
+.f3104-tabs button{height:27px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:10px}
+.f3104-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.f3104-hero{padding:17px;border-radius:14px;background:linear-gradient(120deg,#0067c0,#8b5cf6);color:#fff}
+.f3104-hero span{font-size:9px;letter-spacing:.14em;opacity:.85}
+.f3104-hero b{display:block;margin-top:5px;font-size:23px}
+.f3104-hero p{margin:5px 0 0;color:#fff;opacity:.9;font-size:10px}
+.f3104-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:11px}
+.f3104-card{padding:11px;border:1px solid var(--line);border-radius:10px;background:transparent;text-align:left;font-size:10px}
+.f3104-card:hover{background:rgba(0,103,192,.06)}
+.f3104-card span{display:block;margin:5px 0;color:#7b8798;font-size:9px;line-height:1.5}
+.f3104-card em{font-style:normal;font-size:9px;color:#0f9d58}
+.f3104-card em.review{color:#b7791f}
+.f3104-list{display:flex;flex-direction:column;gap:7px}
+.f3104-list article{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid var(--line);border-radius:9px}
+.f3104-list article > span{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:7px;background:rgba(0,103,192,.1);color:var(--accent);font-size:10px;font-weight:700}
+.f3104-list article > div{flex:1}
+.f3104-list b{font-size:10.5px}
+.f3104-list p{margin:4px 0 0;font-size:9.5px}
+.f3104-list button{height:24px;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:9px}
+.f3104-rollout{display:flex;flex-direction:column;gap:7px}
+.f3104-rollout > div{padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:10.5px}
+.f3104-rollout span{display:block;margin-bottom:5px;font-size:9px;color:#7b8798}
+.f3104-switch{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:10.5px}

@@ -1,0 +1,236 @@
+/* Windows 11 Setup Simulator 23.0.0 — 高级系统工具：设备 / 磁盘 / 注册表 / 终端 / 服务 */
+/* ============================================================
+   v23.0 样式：与 v22.0 同一套 Fluent 卡片、徽章与按钮语言
+   ============================================================ */
+
+/* ---------- 通用 ---------- */
+.v23-wrap{display:flex; flex-direction:column; gap:10px; overflow:auto; padding:2px;}
+.v23-head{display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+.v23-head h3{margin:0; font-size:14px; color:#1f2a37;}
+.v23-sub{font-size:10.5px; color:#8a919c; line-height:1.6;}
+.v23-list{display:flex; flex-direction:column; gap:8px;}
+.v23-row{
+  display:flex; align-items:center; gap:10px; padding:9px 11px;
+  border:1px solid rgba(0,0,0,.08); border-radius:8px; background:#fff;
+}
+.v23-row.sel{border-color:var(--accent); box-shadow:0 0 0 1px var(--accent) inset;}
+.v23-row .meta{flex:1; min-width:0;}
+.v23-row .meta b{display:block; font-size:12px; color:#1f2a37;}
+.v23-row .meta span{display:block; font-size:10.5px; color:#8a919c; margin-top:2px;}
+.v23-badge{
+  flex:none; font-size:10px; border-radius:8px; padding:1px 8px;
+  border:1px solid rgba(15,123,63,.35); color:#0f7b3f;
+}
+.v23-badge.gray{border-color:rgba(0,0,0,.15); color:#6b7280;}
+.v23-badge.warn{border-color:rgba(196,61,61,.4); color:#c43d3d;}
+.v23-badge.blue{border-color:rgba(0,103,192,.4); color:#0067c0;}
+.v23-actions{display:flex; gap:6px; flex:none; flex-wrap:wrap; justify-content:flex-end;}
+.v23-btn{
+  height:28px; border-radius:6px; cursor:pointer; font-size:11px; font-family:inherit;
+  border:1px solid rgba(0,0,0,.1); background:#fff; color:#3d4a58; padding:0 10px;
+}
+.v23-btn:hover{border-color:var(--accent); color:var(--accent); background:#f2f8ff;}
+.v23-btn.primary{background:var(--accent); border-color:var(--accent); color:#fff;}
+.v23-btn.primary:hover{filter:brightness(1.08); color:#fff;}
+.v23-btn.danger:hover{border-color:#c43d3d; color:#c43d3d; background:#fdf2f2;}
+.v23-empty{
+  text-align:center; color:#8a919c; font-size:11px; padding:18px 0;
+  border:1px dashed rgba(0,0,0,.12); border-radius:8px;
+}
+.v23-detail{
+  border:1px solid rgba(0,0,0,.08); border-radius:8px; background:#fafbfc;
+  padding:9px 12px; display:flex; flex-direction:column; gap:5px;
+}
+.v23-detail-title{font-size:12px; font-weight:600; color:#1f2a37; margin-bottom:2px;}
+.v23-detail-row{display:flex; gap:10px; font-size:10.5px; line-height:1.5;}
+.v23-detail-row span{flex:none; width:104px; color:#8a919c;}
+.v23-detail-row b{font-weight:500; color:#3d4a58; word-break:break-all;}
+.v23-form{
+  display:flex; flex-direction:column; gap:8px; padding:10px;
+  border:1px solid rgba(0,103,192,.22); border-radius:8px; background:rgba(0,103,192,.05);
+}
+.v23-form label{display:flex; flex-direction:column; gap:4px; font-size:10.5px; color:#4a5a6b;}
+.v23-form .inp{height:29px; font-size:11px;}
+.v23-form-acts{display:flex; gap:8px; justify-content:flex-end;}
+.v23-dev-acts{display:flex; gap:5px; flex:none; flex-wrap:wrap; justify-content:flex-end;}
+
+/* 状态小圆点（复用于设备与服务） */
+.v23-dev-dot{flex:none; width:9px; height:9px; border-radius:50%; background:#0f7b3f;}
+.v23-dev-dot.disabled{background:#9aa3af;}
+.v23-dev-dot.error{background:#c43d3d;}
+
+/* ---------- 设备管理器 ---------- */
+.v23-dev-tree{
+  display:flex; flex-direction:column; gap:5px; padding:5px;
+  border:1px solid rgba(0,0,0,.08); border-radius:8px; background:#fff;
+}
+.v23-dev-cat-h{
+  display:flex; align-items:center; gap:8px; width:100%; height:32px;
+  border:0; background:transparent; cursor:pointer; font-family:inherit;
+  font-size:11.5px; color:#3d4a58; text-align:left; padding:0 6px;
+}
+.v23-dev-cat-h:hover{background:#f2f6fb; border-radius:6px;}
+.v23-dev-cat-h .arw,.v23-dev-cat-h>span:first-child{display:inline-block; width:11px; color:#8a919c; transition:transform .16s;}
+.v23-dev-cat-h>span:first-child.open{transform:rotate(90deg);}
+.v23-dev-cat-h b{font-weight:600;}
+.v23-dev-cat-h .cnt{margin-left:auto; font-size:10px; color:#8a919c;}
+.v23-dev-items{display:flex; flex-direction:column; gap:3px; padding:2px 0 5px 30px;}
+.v23-dev-row{
+  display:flex; align-items:center; gap:8px; min-height:32px; padding:4px 7px;
+  border-radius:6px; font-size:11px; color:#3d4a58;
+}
+.v23-dev-row:hover{background:#f2f6fb;}
+.v23-dev-row.sel{background:rgba(0,103,192,.09);}
+.v23-dev-row .nm{flex:1; min-width:0; cursor:pointer; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+
+/* ---------- 磁盘管理 ---------- */
+.v23-disk{border:1px solid rgba(0,0,0,.08); border-radius:8px; background:#fff; padding:9px 11px;}
+.v23-disk-h{display:flex; align-items:center; gap:9px; margin-bottom:8px; font-size:11.5px; color:#1f2a37;}
+.v23-disk-h b{font-weight:600;}
+.v23-disk-online{margin-left:auto; font-size:10.5px; color:#0f7b3f;}
+.v23-disk-bar{display:flex; gap:3px; height:48px;}
+.v23-disk-seg{
+  min-width:0; border:1px solid rgba(0,103,192,.35); border-radius:4px;
+  background:linear-gradient(180deg,#e9f3ff 0%,#d5e8ff 100%); cursor:pointer;
+  color:#1f4f80; font-family:inherit; font-size:10px; padding:2px; overflow:hidden;
+  display:flex; align-items:center; justify-content:center; text-align:center;
+}
+.v23-disk-seg:hover{border-color:var(--accent);}
+.v23-disk-seg.sel{box-shadow:0 0 0 2px var(--accent) inset;}
+.v23-disk-seg.free{
+  border-style:dashed; border-color:rgba(0,0,0,.2); color:#7a8490;
+  background:repeating-linear-gradient(45deg,#f7f8fa,#f7f8fa 6px,#eef0f3 6px,#eef0f3 12px);
+}
+.v23-disk-seg span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.v23-disk-panel{
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+  border:1px solid rgba(0,0,0,.08); border-radius:8px; background:#fff; padding:9px 11px; font-size:11px;
+}
+.v23-disk-panel b{color:#1f2a37;}
+.v23-disk-info{flex:1; min-width:180px; color:#8a919c; font-size:10.5px;}
+.v23-disk-actions{display:flex; gap:6px; flex-wrap:wrap;}
+
+/* ---------- 注册表编辑器 ---------- */
+.v23-reg-note{
+  font-size:10.5px; color:#5b6b7d; background:rgba(255,193,84,.16);
+  border:1px solid rgba(255,193,84,.35); border-radius:6px; padding:6px 10px;
+}
+.v23-reg{display:grid; grid-template-columns:minmax(200px,42%) 1fr; gap:9px; min-height:260px; flex:1;}
+.v23-reg-left,.v23-reg-right{
+  border:1px solid rgba(0,0,0,.08); border-radius:8px; background:#fff;
+  display:flex; flex-direction:column; min-width:0; overflow:hidden;
+}
+.v23-reg-search{height:29px; margin:7px; font-size:11px; flex:none;}
+.v23-reg-tree{overflow:auto; padding:0 5px 7px; flex:1;}
+.v23-reg-node{
+  display:flex; align-items:center; gap:4px; width:100%; min-height:25px;
+  border:0; border-radius:5px; background:transparent; cursor:pointer;
+  font-family:inherit; font-size:10.5px; color:#3d4a58; text-align:left; white-space:nowrap;
+}
+.v23-reg-node:hover{background:#f2f6fb;}
+.v23-reg-node.sel{background:rgba(0,103,192,.1); color:#0067c0;}
+.v23-reg-node .arw{width:11px; color:#8a919c; flex:none;}
+.v23-reg-node .ico{color:#5c2d91; flex:none;}
+.v23-reg-path{
+  padding:8px 10px; font-size:10.5px; color:#0067c0; word-break:break-all;
+  border-bottom:1px solid rgba(0,0,0,.07); background:#f8fbff;
+}
+.v23-reg-vhead,.v23-reg-vrow{
+  display:grid; grid-template-columns:minmax(70px,1fr) 78px minmax(90px,1.3fr) auto;
+  gap:6px; align-items:center; padding:6px 9px; font-size:10.5px;
+}
+.v23-reg-vhead{color:#8a919c; border-bottom:1px solid rgba(0,0,0,.07);}
+.v23-reg-values{overflow:auto; flex:1;}
+.v23-reg-vrow{border-bottom:1px solid rgba(0,0,0,.05); color:#3d4a58;}
+.v23-reg-vrow:hover{background:#f8fbff;}
+.v23-reg-vrow .vn{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.v23-reg-vrow .vt{color:#5c2d91; font-size:10px;}
+.v23-reg-vrow .vd{color:#6b7280; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.v23-reg-form{margin:7px; flex:none;}
+
+/* ---------- Windows 终端 ---------- */
+.v23-term{flex:1; min-height:0; gap:7px;}
+.v23-term-bar{display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+.v23-term-tabs{display:flex; gap:3px; flex:1; min-width:0; overflow:auto;}
+.v23-term-tab{
+  display:flex; align-items:center; gap:6px; height:28px; padding:0 5px 0 10px;
+  border:1px solid rgba(0,0,0,.1); border-bottom:0; border-radius:6px 6px 0 0;
+  background:#e9edf2; color:#4a5a6b; font-size:10.5px; cursor:pointer; white-space:nowrap;
+}
+.v23-term-tab.on{background:#0c0c0c; color:#eee;}
+.v23-term-tab button{
+  border:0; background:transparent; color:inherit; font-size:14px; cursor:pointer;
+  line-height:1; padding:0 3px; border-radius:4px;
+}
+.v23-term-tab button:hover{background:rgba(255,255,255,.2);}
+.v23-term-screen{
+  flex:1; min-height:180px; overflow:auto; border-radius:7px; padding:11px 13px;
+  background:#0c0c0c; color:#d4d4d4; font:11.5px/1.65 Consolas,"Cascadia Mono",monospace;
+  box-shadow:0 6px 20px rgba(0,0,0,.18) inset;
+}
+.v23-term-line{white-space:pre-wrap; word-break:break-word;}
+.v23-term-line.cmd{color:#fff;}
+.v23-term-line.muted{color:#9aa3af;}
+.v23-term-line.err{color:#f48771;}
+.v23-term-input-row{
+  display:flex; align-items:center; gap:7px; border-radius:6px; padding:0 11px;
+  height:34px; background:#1a1a1a; color:#4ec9b0; font:11.5px Consolas,"Cascadia Mono",monospace;
+}
+.v23-term-input-row input{
+  flex:1; min-width:0; border:0; outline:0; background:transparent;
+  color:#eee; font:11.5px Consolas,"Cascadia Mono",monospace;
+}
+
+/* ---------- 服务 ---------- */
+.v23-ev-filters{display:flex; gap:6px; flex-wrap:wrap;}
+.v23-ev-filters button{
+  height:26px; border-radius:13px; border:1px solid rgba(0,0,0,.12); background:#fff;
+  color:#4a5a6b; font-size:10.5px; font-family:inherit; padding:0 12px; cursor:pointer;
+}
+.v23-ev-filters button.on{background:var(--accent); border-color:var(--accent); color:#fff;}
+
+/* ---------- 深色主题 ---------- */
+body[data-theme="dark"] .v23-row,
+body[data-theme="dark"] .v23-dev-tree,
+body[data-theme="dark"] .v23-disk,
+body[data-theme="dark"] .v23-disk-panel,
+body[data-theme="dark"] .v23-detail,
+body[data-theme="dark"] .v23-reg-left,
+body[data-theme="dark"] .v23-reg-right{background:#2b2b2b; border-color:rgba(255,255,255,.1);}
+body[data-theme="dark"] .v23-head h3,
+body[data-theme="dark"] .v23-row .meta b,
+body[data-theme="dark"] .v23-detail-title,
+body[data-theme="dark"] .v23-disk-h b,
+body[data-theme="dark"] .v23-disk-panel b{color:#e8e8e8;}
+body[data-theme="dark"] .v23-row .meta span,
+body[data-theme="dark"] .v23-sub,
+body[data-theme="dark"] .v23-detail-row span,
+body[data-theme="dark"] .v23-disk-info,
+body[data-theme="dark"] .v23-reg-vhead{color:#a9a9a9;}
+body[data-theme="dark"] .v23-detail-row b,
+body[data-theme="dark"] .v23-reg-vrow{color:#d8d8d8;}
+body[data-theme="dark"] .v23-btn,
+body[data-theme="dark"] .v23-ev-filters button{background:#2b2b2b; border-color:rgba(255,255,255,.12); color:#d8d8d8;}
+body[data-theme="dark"] .v23-btn:hover{background:#333;}
+body[data-theme="dark"] .v23-btn.primary,
+body[data-theme="dark"] .v23-ev-filters button.on{background:var(--accent); color:#fff;}
+body[data-theme="dark"] .v23-empty{border-color:rgba(255,255,255,.15);}
+body[data-theme="dark"] .v23-dev-cat-h:hover,
+body[data-theme="dark"] .v23-dev-row:hover,
+body[data-theme="dark"] .v23-reg-node:hover,
+body[data-theme="dark"] .v23-reg-vrow:hover{background:#333;}
+body[data-theme="dark"] .v23-disk-seg{
+  background:linear-gradient(180deg,#26353f 0%,#1f2c35 100%); border-color:rgba(86,156,214,.5); color:#bcd7f2;
+}
+body[data-theme="dark"] .v23-disk-seg.free{
+  background:repeating-linear-gradient(45deg,#2a2a2a,#2a2a2a 6px,#333 6px,#333 12px); color:#9aa3af;
+}
+body[data-theme="dark"] .v23-reg-path{background:#242424; border-color:rgba(255,255,255,.08);}
+body[data-theme="dark"] .v23-form{background:rgba(0,103,192,.12); border-color:rgba(0,103,192,.35);}
+body[data-theme="dark"] .v23-form label{color:#c8c8c8;}
+body[data-theme="dark"] .v23-form .inp{background:#242424; color:#e8e8e8; border-color:rgba(255,255,255,.15);}
+body[data-theme="dark"] .v23-reg-note{color:#d8b26a;}
+body[data-theme="dark"] .v23-term-tab{background:#333; color:#c8c8c8; border-color:rgba(255,255,255,.12);}
+body[data-theme="dark"] .v23-term-tab.on{background:#0c0c0c; color:#eee;}
+body[data-theme="dark"] .v23-dev-row.sel,
+body[data-theme="dark"] .v23-reg-node.sel{background:rgba(86,156,214,.2);}

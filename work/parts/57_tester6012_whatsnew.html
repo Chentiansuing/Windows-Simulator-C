@@ -1,0 +1,11 @@
+<!-- ===== Tester 26310.6012 — Reliability & Security Update ===== -->
+      <h1 class="dlg-h" data-i18n="wn6012_title">Tester 26310.6012 稳定性与安全更新</h1>
+      <p class="dlg-sub" data-i18n="wn_desc6012">大规模稳定性与兼容性改进，修复调试监视器代码执行风险、外链协议绕过、浏览器外部链接与损坏本地数据问题。</p>
+      <div class="wn-group" data-i18n="wn_v6012">安全 · 稳定 · 兼容性 · 修复中心</div>
+      <div class="wn-item"><b data-i18n="wn6012_security">安全修复</b><span data-i18n="wn6012_security_d">Debugging API 的监视表达式不再交给 eval 执行，改为只允许数字、四则运算、括号与常量的安全算术求值器；非法表达式会被拦截并记录。</span></div>
+      <div class="wn-item"><b data-i18n="wn6012_links">外链加固</b><span data-i18n="wn6012_links_d">Edge 模拟浏览器和真实浏览器模块的“外部打开”链接现在只接受 http/https，全部补上 noopener 与 noreferrer，阻止 javascript: / data: 协议进入外链。</span></div>
+      <div class="wn-item"><b data-i18n="wn6012_url">URL 规范化</b><span data-i18n="wn6012_url_d">地址栏输入非 http/https 协议时统一回退到安全首页；iframe 缺少 sandbox 时可在修复中心一键补齐。</span></div>
+      <div class="wn-item"><b data-i18n="wn6012_data">数据自愈</b><span data-i18n="wn6012_data_d">修复中心扫描 win11_ / windows11_ 本地存储项，识别损坏 JSON 并提供一键重置，避免损坏数据导致页面启动中断。</span></div>
+      <div class="wn-item"><b data-i18n="wn6012_hub">修复中心</b><span data-i18n="wn6012_hub_d">新增独立应用窗口：实时六项安全检查、一键修复、JSON 报告导出、开始菜单磁贴、设置页、命令面板入口与 4 项诊断。</span></div>
+      <div class="wn-item"><b data-i18n="wn6012_changes">大量更改</b><span data-i18n="wn6012_changes_d">版本标识统一升级到 36.0.26310.6012；标题、欢迎页、关于、构建信息、包描述与调试器启动脚本同步更新，界面文案覆盖 11 种语言。</span></div>
+      <div class="wn-item"><b data-i18n="wn6012_note">说明</b><span data-i18n="wn6012_note_d">修复中心只改动当前浏览器中的本地数据；一键重置仅针对已确认损坏的存储键，不会删除有效配置。</span></div>

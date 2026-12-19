@@ -1,0 +1,65 @@
+/* ============================================================
+   v23.1 — 开始菜单重置
+   精简默认固定项、分类应用列表、固定管理与恢复默认
+   ============================================================ */
+.start-menu.v231-ready{
+  height:auto; min-height:430px; padding-bottom:0;
+}
+.start-menu.v231-ready .sm-grid{
+  grid-template-columns:repeat(6,1fr); gap:8px 2px; margin-bottom:20px;
+}
+.start-menu.v231-ready .sm-row{margin-bottom:12px;}
+.v231-tools{display:flex; align-items:center; gap:8px; margin-left:auto;}
+.v231-count{font-size:11px; color:#6a6a6a; white-space:nowrap;}
+.v231-reset{
+  border:1px solid rgba(0,0,0,.10); background:rgba(255,255,255,.68);
+  color:#333; border-radius:6px; padding:4px 9px; font-size:11px; cursor:pointer;
+  transition:background .15s, border-color .15s;
+}
+.v231-reset:hover{background:rgba(0,103,192,.10); border-color:rgba(0,103,192,.35);}
+.v231-list.v231-list{
+  flex:1 1 auto; min-height:0; overflow:auto;
+  margin:-2px -8px 12px; padding:0 8px;
+}
+.v231-cats{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+.v231-cat{
+  border:1px solid transparent; background:rgba(0,0,0,.055); color:#3a3a3a;
+  border-radius:14px; padding:5px 11px; font-size:11px; cursor:pointer;
+  transition:background .15s, color .15s;
+}
+.v231-cat:hover{background:rgba(0,0,0,.10);}
+.v231-cat.on{background:var(--accent,#0067c0); color:#fff;}
+.v231-cat.on:hover{background:var(--accent,#0067c0);}
+.v231-hint{font-size:11px; color:#6a6a6a; margin:0 4px 8px;}
+.v231-rows{display:flex; flex-direction:column; gap:1px;}
+.v231-row{
+  display:flex; align-items:center; gap:10px; padding:7px 9px; border-radius:6px;
+  font-size:12px; color:#2b2b2b; cursor:pointer;
+}
+.v231-row:hover{background:rgba(0,0,0,.055);}
+.v231-row .v231-name{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.v231-pin{
+  flex-shrink:0; width:26px; height:26px; border:0; border-radius:5px; background:transparent;
+  color:#9a9a9a; font-size:16px; line-height:1; cursor:pointer;
+}
+.v231-pin:hover{background:rgba(0,0,0,.08); color:#555;}
+.v231-pin.on{color:#d18b00;}
+.v231-pin.on:hover{color:#b57400;}
+.v231-empty{padding:28px 8px; text-align:center; font-size:12px; color:#6a6a6a;}
+
+body[data-theme="dark"] .v231-count,
+body[data-theme="dark"] .v231-hint,
+body[data-theme="dark"] .v231-empty{color:#a9b4c2;}
+body[data-theme="dark"] .v231-reset{
+  background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.14); color:#e4e9f0;
+}
+body[data-theme="dark"] .v231-reset:hover{background:rgba(255,255,255,.14);}
+body[data-theme="dark"] .v231-cat{background:rgba(255,255,255,.08); color:#dce3ec;}
+body[data-theme="dark"] .v231-cat:hover{background:rgba(255,255,255,.14);}
+body[data-theme="dark"] .v231-cat.on,
+body[data-theme="dark"] .v231-cat.on:hover{background:var(--accent,#5aa1e8); color:#0e1620;}
+body[data-theme="dark"] .v231-row{color:#e4e9f0;}
+body[data-theme="dark"] .v231-row:hover{background:rgba(255,255,255,.08);}
+body[data-theme="dark"] .v231-pin{color:#8c9aab;}
+body[data-theme="dark"] .v231-pin:hover{background:rgba(255,255,255,.10); color:#dce3ec;}
+body[data-theme="dark"] .v231-pin.on{color:#f0b429;}

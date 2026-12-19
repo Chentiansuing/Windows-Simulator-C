@@ -1,0 +1,44 @@
+/* 26350.0123 — Alpha Labs Edition. Non-invasive experiment styles. */
+.wn-item.v26350-item{background:linear-gradient(135deg,rgba(124,58,237,.12),rgba(219,39,119,.10));border-left:3px solid #db2777;padding-left:10px;border-radius:6px}
+.a26350-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.a26350-title{font-size:18px;font-weight:650}
+.a26350-sub{font-size:12px;opacity:.72;flex:1 1 100%;margin-top:-4px}
+.a26350-badge{font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff;background:linear-gradient(90deg,#7c3aed,#db2777);padding:3px 8px;border-radius:10px}
+.a26350-tag{font-size:10px;opacity:.6;border:1px solid currentColor;padding:2px 7px;border-radius:8px}
+.a26350-section{margin:14px 0}
+.a26350-sec-h{font-size:13px;font-weight:650;margin-bottom:8px;opacity:.85}
+.a26350-list,.a26350-chs,.a26350-tms{display:grid;gap:6px}
+.a26350-row{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid rgba(128,128,128,.22);border-radius:7px;cursor:pointer}
+.a26350-row:hover{background:rgba(124,58,237,.07)}
+.a26350-row .a26350-state{margin-left:auto;font-size:11px;font-style:normal;opacity:.65}
+.a26350-btns{display:flex;gap:8px;margin-top:10px}
+.a26350-note{font-size:11px;opacity:.68;margin-top:14px;padding:8px 10px;border-radius:7px;background:rgba(219,39,119,.07);border:1px dashed rgba(219,39,119,.32)}
+.a26350-ch{display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid rgba(128,128,128,.22);border-radius:7px}
+.a26350-ch.is-current{border-color:#7c3aed;background:rgba(124,58,237,.08)}
+.a26350-ch-name{font-weight:600;min-width:96px}
+.a26350-ch-build{font-family:ui-monospace,monospace;font-size:12px;opacity:.72}
+.a26350-risk{font-size:10px;padding:2px 7px;border-radius:8px;background:rgba(128,128,128,.16)}
+.a26350-risk.r-low{color:#047857;background:rgba(4,120,87,.14)}
+.a26350-risk.r-med{color:#b45309;background:rgba(180,83,9,.14)}
+.a26350-risk.r-high{color:#b91c1c;background:rgba(185,28,28,.14)}
+.a26350-risk.r-exp{color:#7c3aed;background:rgba(124,58,237,.16)}
+.a26350-ch button{margin-left:auto;padding:3px 9px;font-size:11px}
+.a26350-ch-current{font-size:12px;margin-bottom:10px}
+.a26350-tm-row{display:flex;justify-content:space-between;padding:6px 9px;border-bottom:1px solid rgba(128,128,128,.14)}
+.a26350-tm-row b{font-family:ui-monospace,monospace;font-size:12px}
+.a26350-pre{font-family:ui-monospace,monospace;font-size:11px;max-height:190px;overflow:auto;background:rgba(128,128,128,.08);padding:10px;border-radius:7px}
+.a26350-tm-wait{font-size:12px;opacity:.6;padding:8px 0}
+/* Live experiment classes applied to <body> by the lab. */
+body.a26350-fluent .win{box-shadow:0 10px 34px rgba(124,58,237,.22)}
+body.a26350-dense .sm-app{padding-top:5px;padding-bottom:5px}
+body.a26350-glow [class*="taskbar"]{filter:drop-shadow(0 0 5px rgba(124,58,237,.45))}
+body.a26350-ai [class*="copilot"]{outline:1px dashed rgba(219,39,119,.5)}
+body.a26350-motion *{transition-duration:.28s!important}
+body.a26350-contrast{filter:contrast(1.16)}
+/* 26350.0124 Danger Update — unified System Center. */
+.vsh-wrap{scrollbar-width:thin}
+.vsh-app:hover{background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.45);transform:translateY(-1px)}
+.vsh-app:active{transform:translateY(0)}
+.vsh-app .vsh-ico{font-size:14px;flex:0 0 auto}
+.vsh-summary b{color:#7c3aed}
+.vsh-group h3{letter-spacing:.2px}

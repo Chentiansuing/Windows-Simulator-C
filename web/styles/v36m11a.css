@@ -1,0 +1,36 @@
+/* ============================================================
+   36.0 Build 35a — Milestone 1.1a
+   ============================================================ */
+.version-badge::after{content:"35a·M1.1a"; position:absolute; right:-6px; top:-8px; padding:1px 5px; border-radius:8px; background:linear-gradient(135deg,#0f9d58,#8b5cf6); color:#fff; font-size:7px; font-weight:700;}
+.version-badge{position:relative;}
+.v36m11a-app h2,.v36m11a-history-app h2{font-size:17px;margin:0 0 4px}
+.v36m11a-app p,.v36m11a-history-app p{font-size:11.5px;color:#7b8798;margin:0}
+.v36m11a-chip{padding:5px 10px;border-radius:999px;background:rgba(15,157,88,.12);color:#0f9d58;font-size:10px;font-weight:700}
+.v36m11a-tabs{display:flex;gap:6px;margin:14px 0 10px}
+.v36m11a-tabs button{height:27px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:10px}
+.v36m11a-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.v36m11a-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:9.5px;color:var(--muted)}
+.v36m11a-toolbar button{height:28px;padding:0 11px;border:0;border-radius:8px;background:var(--accent);color:#fff;font-size:10px}
+.v36m11a-checks{display:flex;flex-direction:column;gap:6px}
+.v36m11a-check{display:flex;align-items:center;gap:9px;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:10.5px}
+.v36m11a-check > span{width:20px;height:20px;flex:none;display:grid;place-items:center;border-radius:6px;background:rgba(15,157,88,.12);color:#0f9d58;font-size:10px;font-weight:700}
+.v36m11a-check.fail > span{background:rgba(196,49,43,.12);color:#c4312b}
+.v36m11a-check b{flex:1;font-weight:500}
+.v36m11a-check em{font-style:normal;font-size:9px;color:var(--muted)}
+.v36m11a-empty{padding:30px;text-align:center;font-size:10.5px;color:var(--muted)}
+.v36m11a-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.v36m11a-summary > div{padding:13px;border:1px solid var(--line);border-radius:11px;background:rgba(15,157,88,.06)}
+.v36m11a-summary span{display:block;font-size:9.5px;color:var(--muted)}
+.v36m11a-summary b{display:block;margin-top:6px;font-size:18px;color:var(--accent)}
+.v36m11a-summary button{grid-column:1/-1;height:30px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:10px}
+.v36m11a-timeline{display:flex;flex-direction:column;gap:8px}
+.v36m11a-event{display:flex;align-items:center;gap:11px;padding:11px 12px;border:1px solid var(--line);border-radius:10px}
+.v36m11a-event > span{width:34px;height:26px;flex:none;display:grid;place-items:center;border-radius:7px;background:rgba(139,92,246,.12);color:#8b5cf6;font-size:10px;font-weight:700}
+.v36m11a-event > div{flex:1}
+.v36m11a-event b{font-size:10.5px}
+.v36m11a-event p{margin:4px 0 0;font-size:9.5px;color:var(--muted)}
+.v36m11a-event em{padding:3px 8px;border-radius:999px;background:rgba(15,157,88,.12);color:#0f9d58;font-size:9px;font-style:normal}
+.v36m11a-event.review em{background:rgba(240,165,0,.16);color:#b7791f}
+.v36m11a-notes{display:block;margin-top:12px;font-size:10.5px}
+.v36m11a-notes textarea{display:block;width:100%;min-height:80px;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;resize:vertical;font-size:10.5px}
+@media(max-width:640px){.v36m11a-summary{grid-template-columns:1fr}}

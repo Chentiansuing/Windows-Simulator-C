@@ -1,0 +1,178 @@
+# -*- coding: utf-8 -*-
+"""v23.1 语言包：开始菜单重置（精简固定项 / 分类 / 固定管理 / 恢复默认）"""
+import json, io, os
+
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'web', 'locales')
+
+V231 = {
+    "zh-CN": {
+        "version_v231": "23.1",
+        "wn231_title": "23.1 有什么新功能",
+        "wn_desc231": "23.1 重设开始菜单：固定区只保留常用应用，所有应用按分类整理，支持固定、取消固定与一键恢复默认。",
+        "wn_v231": "23.1 新增",
+        "wn_start_reset": "开始菜单重置",
+        "wn_start_reset_d": "默认固定项精简为 12 个常用应用，菜单更短，启动更快。",
+        "wn_categories": "应用分类与搜索",
+        "wn_categories_d": "所有应用按系统、效率、创意、设置和工具分类，输入关键词即时筛选。",
+        "wn_pin_control": "固定与恢复默认",
+        "wn_pin_control_d": "在应用列表中固定或取消固定磁贴，随时一键恢复默认布局。",
+        "welcome_body_v231": "安装已完成。23.1 重设了开始菜单：常用应用一目了然，所有应用分类可查。",
+        "v231_count": "{n} 个应用",
+        "v231_reset": "恢复默认",
+        "v231_reset_done": "已恢复默认开始菜单布局",
+        "v231_pin": "固定到开始菜单",
+        "v231_unpin": "从开始菜单取消固定",
+        "v231_pinned_msg": "已固定到开始菜单",
+        "v231_unpinned_msg": "已取消固定",
+        "v231_hint": "点击星标可固定或取消固定应用",
+        "v231_search_results": "搜索结果",
+        "v231_empty": "没有找到匹配的应用",
+        "v231_cat_all": "全部",
+        "v231_cat_system": "系统",
+        "v231_cat_productivity": "效率",
+        "v231_cat_creative": "创意",
+        "v231_cat_settings": "设置",
+        "v231_cat_tools": "工具",
+        "help_ctrl_a": "Ctrl+A — 跳过安装，直接到桌面",
+        "toast_skip_desktop": "已跳过安装，进入桌面"
+    },
+    "zh-TW": {
+        "version_v231": "23.1",
+        "wn231_title": "23.1 有什麼新功能",
+        "wn_desc231": "23.1 重新設計開始功能表：固定區只保留常用應用程式，所有應用程式依分類整理，支援固定、取消固定與一鍵還原。",
+        "wn_v231": "23.1 新增",
+        "wn_start_reset": "開始功能表重設",
+        "wn_start_reset_d": "預設固定項目精簡為 12 個常用應用程式，功能表更短、更容易瀏覽。",
+        "wn_categories": "應用程式分類與搜尋",
+        "wn_categories_d": "所有應用程式依系統、效率、創意、設定和工具分類，並可即時篩選。",
+        "wn_pin_control": "固定與還原",
+        "wn_pin_control_d": "在應用程式清單中固定或取消固定磚，隨時一鍵還原預設配置。",
+        "welcome_body_v231": "安裝已完成。23.1 重新設計了開始功能表，常用應用程式一目了然。",
+        "v231_count": "{n} 個應用程式",
+        "v231_reset": "還原預設",
+        "v231_reset_done": "已還原預設開始功能表配置",
+        "v231_pin": "固定到開始",
+        "v231_unpin": "從開始取消固定",
+        "v231_pinned_msg": "已固定到開始",
+        "v231_unpinned_msg": "已取消固定",
+        "v231_hint": "按一下星號可固定或取消固定應用程式",
+        "v231_search_results": "搜尋結果",
+        "v231_empty": "沒有找到符合的應用程式",
+        "v231_cat_all": "全部",
+        "v231_cat_system": "系統",
+        "v231_cat_productivity": "效率",
+        "v231_cat_creative": "創意",
+        "v231_cat_settings": "設定",
+        "v231_cat_tools": "工具",
+        "help_ctrl_a": "Ctrl+A — 略過安裝，直接到桌面",
+        "toast_skip_desktop": "已略過安裝，進入桌面"
+    },
+    "en-US": {
+        "version_v231": "23.1",
+        "wn231_title": "What's new in 23.1",
+        "wn_desc231": "23.1 resets the Start menu: only your most-used apps stay pinned, all apps are organized by category, and you can pin, unpin or restore the default layout.",
+        "wn_v231": "New in 23.1",
+        "wn_start_reset": "Start menu reset",
+        "wn_start_reset_d": "The pinned area is trimmed to 12 essential apps, so the menu is shorter and faster to scan.",
+        "wn_categories": "Categories and search",
+        "wn_categories_d": "All apps are grouped into System, Productivity, Creative, Settings and Tools, with instant keyword filtering.",
+        "wn_pin_control": "Pinning and reset",
+        "wn_pin_control_d": "Pin or unpin tiles from the app list, and restore the default layout at any time.",
+        "welcome_body_v231": "Setup is complete. 23.1 resets the Start menu — your favorite apps at a glance, every app one click away.",
+        "v231_count": "{n} apps",
+        "v231_reset": "Restore default",
+        "v231_reset_done": "Default Start menu layout restored",
+        "v231_pin": "Pin to Start",
+        "v231_unpin": "Unpin from Start",
+        "v231_pinned_msg": "Pinned to Start",
+        "v231_unpinned_msg": "Removed from Start",
+        "v231_hint": "Click the star to pin or unpin an app",
+        "v231_search_results": "Search results",
+        "v231_empty": "No matching apps",
+        "v231_cat_all": "All",
+        "v231_cat_system": "System",
+        "v231_cat_productivity": "Productivity",
+        "v231_cat_creative": "Creative",
+        "v231_cat_settings": "Settings",
+        "v231_cat_tools": "Tools",
+        "help_ctrl_a": "Ctrl+A — Skip setup and go to the desktop",
+        "toast_skip_desktop": "Setup skipped. Welcome to the desktop"
+    },
+    "ja-JP": {
+        "version_v231": "23.1",
+        "wn231_title": "23.1 の新機能",
+        "wn_desc231": "23.1 ではスタート メニューを再設計しました。よく使うアプリだけを固定し、すべてのアプリをカテゴリ別に整理。固定・固定解除・既定レイアウトへの復元に対応します。",
+        "wn_v231": "23.1 の新機能",
+        "wn_start_reset": "スタート メニューの再設計",
+        "wn_start_reset_d": "固定アプリを 12 個に絞り、メニューを短く見やすくしました。",
+        "wn_categories": "カテゴリと検索",
+        "wn_categories_d": "すべてのアプリを「システム」「生産性」「クリエイティブ」「設定」「ツール」に分類し、キーワードで瞬時に絞り込めます。",
+        "wn_pin_control": "固定と復元",
+        "wn_pin_control_d": "アプリ一覧からピン留め／ピン留め解除ができ、いつでも既定の配置に戻せます。",
+        "welcome_body_v231": "インストールが完了しました。23.1 でスタート メニューを再設計し、よく使うアプリをすぐ見つけられるようにしました。",
+        "v231_count": "{n} 件",
+        "v231_reset": "既定に戻す",
+        "v231_reset_done": "既定のスタート メニューに戻しました",
+        "v231_pin": "スタートに固定",
+        "v231_unpin": "固定を解除",
+        "v231_pinned_msg": "スタートに固定しました",
+        "v231_unpinned_msg": "固定を解除しました",
+        "v231_hint": "星をクリックするとアプリを固定または固定解除できます",
+        "v231_search_results": "検索結果",
+        "v231_empty": "一致するアプリがありません",
+        "v231_cat_all": "すべて",
+        "v231_cat_system": "システム",
+        "v231_cat_productivity": "生産性",
+        "v231_cat_creative": "クリエイティブ",
+        "v231_cat_settings": "設定",
+        "v231_cat_tools": "ツール",
+        "help_ctrl_a": "Ctrl+A — セットアップをスキップしてデスクトップへ",
+        "toast_skip_desktop": "セットアップをスキップし、デスクトップに移動しました"
+    },
+    "ko-KR": {
+        "version_v231": "23.1",
+        "wn231_title": "23.1의 새로운 기능",
+        "wn_desc231": "23.1에서는 시작 메뉴를 재설계했습니다. 자주 쓰는 앱만 고정하고 모든 앱을 범주별로 정리했으며, 고정·고정 해제·기본 레이아웃 복원을 지원합니다.",
+        "wn_v231": "23.1新增",
+        "wn_start_reset": "시작 메뉴 재설계",
+        "wn_start_reset_d": "고정 앱을 12개로 줄여 메뉴가 짧아지고 찾기 쉬워졌습니다.",
+        "wn_categories": "범주와 검색",
+        "wn_categories_d": "모든 앱을 시스템, 생산성, 창작, 설정, 도구로 분류하고 검색어로 바로 필터링할 수 있습니다.",
+        "wn_pin_control": "고정과 복원",
+        "wn_pin_control_d": "앱 목록에서 고정하거나 고정을 해제하고, 언제든 기본 레이아웃으로 돌릴 수 있습니다.",
+        "welcome_body_v231": "설치가 완료되었습니다. 23.1에서 시작 메뉴를 재설계해 자주 쓰는 앱을 한눈에 볼 수 있습니다.",
+        "v231_count": "{n}개",
+        "v231_reset": "기본값으로 복원",
+        "v231_reset_done": "기본 시작 메뉴로 복원했습니다",
+        "v231_pin": "시작에 고정",
+        "v231_unpin": "고정 해제",
+        "v231_pinned_msg": "시작에 고정했습니다",
+        "v231_unpinned_msg": "고정을 해제했습니다",
+        "v231_hint": "별표를 클릭해 앱을 고정하거나 고정을 해제하세요",
+        "v231_search_results": "검색 결과",
+        "v231_empty": "일치하는 앱이 없습니다",
+        "v231_cat_all": "전체",
+        "v231_cat_system": "시스템",
+        "v231_cat_productivity": "생산성",
+        "v231_cat_creative": "창작",
+        "v231_cat_settings": "설정",
+        "v231_cat_tools": "도구",
+        "help_ctrl_a": "Ctrl+A — 설치를 건너뛰고 바탕 화면으로 이동",
+        "toast_skip_desktop": "설치를 건너뛰고 바탕 화면으로 이동했습니다"
+    }
+}
+
+
+def apply():
+    for code, data in V231.items():
+        path = os.path.join(BASE, code + '.json')
+        with io.open(path, 'r', encoding='utf-8') as f:
+            cur = json.load(f)
+        cur.update(data)
+        with io.open(path, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(cur, ensure_ascii=False, indent=2))
+        print(code, len(cur))
+
+
+if __name__ == '__main__':
+    apply()

@@ -1,0 +1,53 @@
+/* ============================================================
+   v31.2 — Settings Apply Fix
+   壁纸内联数据 URI / Aero 可见反馈 / 设置页实时预览
+   ============================================================ */
+
+/* 内联壁纸数据（构建时由 generate_wallpapers.py 注入） */
+/*__WALLPAPER_DATA__*/
+
+/* ---------- Aero 开关可见反馈 ---------- */
+body[data-shell="win11"][data-aero="on"] .taskbar{
+  background:rgba(243,247,252,.62) !important;
+  -webkit-backdrop-filter:blur(24px) saturate(160%) !important;
+  backdrop-filter:blur(24px) saturate(160%) !important;
+  border-top-color:rgba(255,255,255,.62) !important;
+}
+body[data-theme="dark"][data-shell="win11"][data-aero="on"] .taskbar{
+  background:rgba(32,32,32,.72) !important;
+  border-top-color:rgba(255,255,255,.12) !important;
+}
+body[data-shell="win11"][data-aero="off"] .taskbar{
+  background:#f3f7fb !important;
+  -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important;
+  border-top-color:#d8e0ea !important;
+}
+body[data-theme="dark"][data-shell="win11"][data-aero="off"] .taskbar{
+  background:#202020 !important;
+  border-top-color:#3a3a3a !important;
+}
+
+/* ---------- 设置页实时预览 ---------- */
+.set-live-preview{
+  display:flex; align-items:center; gap:12px; margin:0 0 14px; padding:10px;
+  border:1px solid var(--v26-border, rgba(20,42,70,.13)); border-radius:11px;
+  background:rgba(0,0,0,.03);
+}
+body[data-theme="dark"] .set-live-preview{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.12);}
+.set-preview-wall{
+  width:128px; height:72px; flex:none; border-radius:8px;
+  background-size:cover !important; background-position:center !important;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);
+}
+.set-preview-info{min-width:0; display:flex; flex-direction:column; gap:3px;}
+.set-preview-info b{font-size:12px; margin-bottom:2px;}
+.set-preview-info span{font-size:10.5px; color:#7b8798; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+body[data-theme="dark"] .set-preview-info span{color:#a4b0bf;}
+.set-preview-info em{font-style:normal; color:var(--accent); font-weight:600;}
+
+@media (max-width: 560px){
+  .set-live-preview{align-items:flex-start;}
+  .set-preview-wall{width:96px; height:56px;}
+  .set-preview-info span{white-space:normal;}
+}

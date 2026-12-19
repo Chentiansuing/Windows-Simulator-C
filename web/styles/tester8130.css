@@ -1,0 +1,49 @@
+.v8130-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.v8130-head h2{font-size:22px;margin:0 0 4px}
+.v8130-head p{margin:0;color:#64748b;font-size:13px}
+.v8130-chip,.v8130-bwifi b{font-size:11px;font-weight:700;letter-spacing:.08em;padding:5px 10px;border-radius:999px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff}
+.v8130-sec{background:rgba(255,255,255,.7);border:1px solid rgba(15,23,42,.07);border-radius:14px;padding:16px 18px;margin-bottom:16px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+.v8130-sec h3{font-size:14px;margin:0 0 12px;color:#334155}
+.v8130-kv{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid rgba(15,23,42,.05);font-size:13px}
+.v8130-kv:last-child{border-bottom:0}
+.v8130-kv span{color:#64748b}
+.v8130-kv b{color:#0f172a;font-weight:600;word-break:break-word;text-align:right}
+.v8130-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.v8130-note{font-size:12px;color:#64748b;background:rgba(124,58,237,.06);border-radius:8px;padding:8px 10px;margin-top:8px}
+.v8130-game-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.v8130-game-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:14px;border-radius:13px;border:1px solid rgba(15,23,42,.08);background:#fff;cursor:pointer;text-align:left;transition:transform .15s,box-shadow .15s}
+.v8130-game-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.1)}
+.v8130-game-mark{font-size:11px;font-weight:800;color:#fff;background:#6d28d9;border-radius:7px;padding:3px 7px}
+.v8130-game-card b{font-size:14px;color:#0f172a}
+.v8130-game-card small{color:#64748b;font-size:11px}
+.v8130-game-bar{display:flex;align-items:center;gap:10px;font-size:12px;color:#475569;margin-bottom:10px}
+.v8130-game-bar b{color:#7c3aed;font-size:16px}
+.v8130-spacer{flex:1}
+.v8130-board{min-height:220px;display:flex;align-items:center;justify-content:center;background:#f8fafc;border-radius:10px;padding:12px;overflow:auto}
+.v8130-hint{font-size:11px;color:#94a3b8;margin-top:8px}
+.v8130-grid{display:grid;grid-template-columns:repeat(var(--n),18px);grid-auto-rows:18px;gap:2px}
+.v8130-grid-4{grid-template-columns:repeat(4,44px);grid-auto-rows:44px;gap:4px}
+.v8130-grid-8{grid-template-columns:repeat(8,26px);grid-auto-rows:26px;gap:2px}
+.v8130-cell{display:flex;align-items:center;justify-content:center;background:#e2e8f0;border-radius:3px;font-size:13px;font-weight:700;color:#0f172a}
+.v8130-num{background:#f1f5f9;border-radius:6px}
+.v8130-snake{background:#22c55e;border-radius:4px}
+.v8130-snake.head{background:#16a34a;box-shadow:0 0 0 2px #14532d}
+.v8130-food{background:#ef4444;border-radius:50%;width:12px;height:12px}
+.v8130-mine-cell{cursor:pointer;background:#cbd5e1}
+.v8130-tetris{display:flex;flex-direction:column;gap:1px}
+.v8130-trow{display:flex;gap:1px}
+.v8130-trow i{width:16px;height:16px;background:#e2e8f0;border-radius:2px}
+.v8130-trow i.on{background:#8b5cf6}
+.v8130-form label{display:block;font-size:12px;color:#475569;margin:8px 0}
+.v8130-form input{display:block;width:100%;max-width:320px;padding:7px 10px;border:1px solid #cbd5e1;border-radius:7px;font-size:13px;margin-top:4px}
+.v8130-nets{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;color:#64748b}
+.v8130-net{border:1px solid #c4b5fd;background:#f5f3ff;color:#5b21b6;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:11px}
+.v8130-modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+.v8130-mode{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px;border-radius:11px;border:1px solid rgba(15,23,42,.08);background:#fff;cursor:pointer}
+.v8130-mode.on{border-color:#7c3aed;box-shadow:0 0 0 2px rgba(124,58,237,.15)}
+.v8130-mode b{font-size:13px;color:#0f172a}
+.v8130-mode small{font-size:11px;color:#64748b}
+.v8130-links{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.v8130-link{border:0;border-radius:9px;padding:9px 14px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-size:12px;font-weight:600;cursor:pointer}
+.v8130-bwifi{display:flex;align-items:center;gap:8px;padding:7px 12px;margin-bottom:10px;background:rgba(37,99,235,.07);border-radius:9px;font-size:12px;color:#475569}
+.v8130-bwifi button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px;margin-left:auto}

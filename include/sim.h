@@ -48,7 +48,8 @@ extern int     g_appCount;
 enum {
     APP_FILES=1, APP_EDIT, APP_PAINT, APP_TERMINAL, APP_CALC,
     APP_SETTINGS, APP_ABOUT, APP_TASKS, APP_NOTES, APP_WEATHER,
-    APP_GAMES, APP_FETCH, APP_CLOCK, APP_DIAG, APP_CHANGELOG
+    APP_GAMES, APP_FETCH, APP_CLOCK, APP_DIAG, APP_CHANGELOG,
+    APP_FULL                 /* the complete 66-release Tester web simulator */
 };
 
 /* ---------------- theme ---------------- */
@@ -80,6 +81,14 @@ void  sim_window_close_all(void);
 void  sim_app_register(const char *cls, WNDPROC proc, HBRUSH brush);
 HWND  sim_app_create(const char *cls, const char *title, int w, int h);
 void  sim_app_default_paint(HDC hdc, HWND hwnd, const char *title);
+
+/* ---------------- full-simulator launcher (C shell -> Python backend) ---------------- */
+void  app_open_full(void);               /* desktop tile: boot full simulator */
+int   sim_launcher_start(HWND parent);   /* boot web/serve.py + open browser; 1=ok */
+void  sim_launcher_stop(void);           /* terminate the spawned server */
+int   sim_launcher_is_running(void);
+DWORD sim_launcher_pid(void);
+int   sim_launcher_port(void);
 
 /* ---------------- utilities ---------------- */
 char *sim_fmt(const char *fmt, ...);

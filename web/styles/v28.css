@@ -1,0 +1,132 @@
+/* ============================================================
+   v28.0 — SUPER FULL UPDATE
+   真实文件查看 / 文件分析 / 文本工具 / 颜色工作室 / 服务器文件
+   ============================================================ */
+.v28-app{
+  --v28-line:rgba(20,42,70,.12);
+  --v28-soft:rgba(0,103,192,.06);
+  --v28-ink:#2b3440;
+  font-size:12.5px; color:var(--v28-ink); padding:18px 20px 22px; min-height:100%;
+  background:#fff;
+}
+body[data-theme="dark"] .v28-app{
+  --v28-line:rgba(255,255,255,.12);
+  --v28-soft:rgba(90,161,232,.10);
+  --v28-ink:#e3eaf3;
+  background:#1e242e;
+}
+.v28-app h2{font-size:17px; font-weight:600; margin:0 0 4px;}
+.v28-app p{margin:0; font-size:11.5px; color:#7b8798;}
+body[data-theme="dark"] .v28-app p{color:#a4b0bf;}
+.v28-head{display:flex; align-items:center; justify-content:space-between; gap:14px; margin-bottom:14px;}
+.v28-head-actions{display:flex; gap:7px; flex-wrap:wrap;}
+.v28-head-actions .btn{height:30px; padding:0 12px; font-size:11.5px;}
+.v28-hidden{display:none !important;}
+.v28-section{margin-top:16px;}
+.v28-section > b{display:block; font-size:12px; font-weight:600; margin-bottom:9px;}
+.v28-empty{padding:24px; text-align:center; color:#8b98aa; font-size:12px; line-height:1.8;}
+.v28-empty .btn{margin-left:8px;}
+.v28-stat{text-align:right;}
+.v28-stat b{display:block; font-size:20px; color:var(--accent);}
+.v28-stat span{font-size:10px; color:#8b98aa;}
+
+/* 文件选择区 */
+.v28-drop{
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px;
+  min-height:64px; padding:12px; margin-bottom:12px; border:1px dashed rgba(0,103,192,.38);
+  border-radius:10px; background:var(--v28-soft); text-align:center; transition:background .15s, border-color .15s;
+}
+.v28-drop.over{background:rgba(0,103,192,.12); border-color:var(--accent);}
+.v28-drop b{font-size:12px;}
+.v28-drop span{font-size:10.5px; color:#8b98aa;}
+.v28-file-grid{display:grid; grid-template-columns:minmax(190px, 42%) 1fr; gap:12px; min-height:260px;}
+.v28-file-list{
+  overflow:auto; max-height:420px; padding:5px; border:1px solid var(--v28-line); border-radius:9px;
+}
+.v28-file-item{
+  width:100%; display:flex; align-items:center; gap:9px; padding:7px 8px; margin-bottom:4px;
+  border:0; border-radius:7px; background:transparent; color:var(--v28-ink); text-align:left; cursor:pointer;
+}
+.v28-file-item:hover,.v28-file-item.on{background:var(--v28-soft);}
+.v28-file-ic{
+  flex:none; width:30px; height:26px; display:grid; place-items:center; border-radius:6px;
+  background:linear-gradient(135deg,#0067c0,#5c2d91); color:#fff; font-size:8px; font-weight:700;
+}
+.v28-file-meta{min-width:0; flex:1;}
+.v28-file-meta b{display:block; font-size:11.5px; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.v28-file-meta small{display:block; margin-top:2px; font-size:10px; color:#8b98aa;}
+.v28-more{padding:9px; text-align:center; font-size:10.5px; color:#8b98aa;}
+.v28-file-preview{
+  overflow:auto; max-height:420px; padding:11px; border:1px solid var(--v28-line); border-radius:9px;
+  background:rgba(0,0,0,.02); display:flex; flex-direction:column; gap:8px;
+}
+body[data-theme="dark"] .v28-file-preview{background:rgba(255,255,255,.03);}
+.v28-file-preview > span{margin:auto; color:#8b98aa; font-size:11.5px;}
+.v28-preview-head{display:flex; justify-content:space-between; gap:10px; padding-bottom:7px; border-bottom:1px solid var(--v28-line);}
+.v28-preview-head b{font-size:11.5px; word-break:break-all;}
+.v28-preview-head span{font-size:10px; color:#8b98aa; white-space:nowrap;}
+.v28-preview-text{
+  margin:0; padding:9px; border-radius:7px; background:rgba(255,255,255,.72);
+  font:11px/1.55 Consolas,"Microsoft YaHei UI",monospace; white-space:pre-wrap; word-break:break-word;
+  user-select:text; max-height:330px; overflow:auto;
+}
+body[data-theme="dark"] .v28-preview-text{background:rgba(0,0,0,.22); color:#dbe4f0;}
+.v28-preview-img{max-width:100%; max-height:300px; align-self:center; border-radius:7px;}
+.v28-preview-binary{padding:18px; text-align:center; color:#8b98aa; font-size:11px;}
+
+/* 文件分析 */
+.v28-summary{display:grid; grid-template-columns:repeat(2,1fr); gap:9px;}
+.v28-summary > div{padding:12px; border:1px solid var(--v28-line); border-radius:9px; background:var(--v28-soft);}
+.v28-summary b{display:block; font-size:18px; color:var(--accent);}
+.v28-summary span{display:block; margin-top:3px; font-size:10px; color:#8b98aa;}
+.v28-bar-row{display:grid; grid-template-columns:70px 1fr 38px; align-items:center; gap:8px; padding:5px 0; font-size:11px;}
+.v28-bar-row b{text-align:right; font-weight:600; color:#6b7888;}
+body[data-theme="dark"] .v28-bar-row b{color:#9aa8b8;}
+.v28-bar{height:7px; border-radius:4px; background:rgba(0,0,0,.07); overflow:hidden;}
+body[data-theme="dark"] .v28-bar{background:rgba(255,255,255,.09);}
+.v28-bar i{display:block; height:100%; border-radius:4px; background:linear-gradient(90deg,var(--accent),#5aa1e8);}
+.v28-rank{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid var(--v28-line); font-size:11px;}
+.v28-rank span{white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.v28-rank b{color:#6b7888; white-space:nowrap;}
+body[data-theme="dark"] .v28-rank b{color:#9aa8b8;}
+
+/* 文本工具 */
+.v28-texttools textarea{
+  width:100%; min-height:210px; resize:vertical; padding:11px; border:1px solid var(--v28-line);
+  border-radius:9px; background:rgba(255,255,255,.8); color:var(--v28-ink);
+  font:12px/1.6 Consolas,"Microsoft YaHei UI",monospace; user-select:text; outline:none;
+}
+.v28-texttools textarea:focus{border-color:var(--accent);}
+body[data-theme="dark"] .v28-texttools textarea{background:rgba(0,0,0,.22);}
+.v28-text-stats{display:flex; gap:14px; padding:8px 2px; font-size:10.5px; color:#8b98aa;}
+.v28-btn-row{display:flex; flex-wrap:wrap; gap:7px;}
+.v28-btn-row .btn{height:30px; padding:0 11px; font-size:11px;}
+
+/* 颜色工作室 */
+.v28-color-main{
+  display:flex; align-items:center; gap:16px; padding:16px; border:1px solid var(--v28-line);
+  border-radius:11px; background:var(--v28-soft);
+}
+.v28-color-main input[type=color]{
+  width:86px; height:86px; padding:0; border:0; border-radius:14px; background:transparent; cursor:pointer;
+}
+.v28-color-main b{display:block; font-size:21px; letter-spacing:.04em;}
+.v28-color-main span{display:block; margin:3px 0 10px; font-size:11px; color:#8b98aa;}
+.v28-color-main .btn{height:29px; padding:0 12px; font-size:11px;}
+.v28-palette{display:grid; grid-template-columns:repeat(7,1fr); gap:7px;}
+.v28-swatch{height:48px; border:0; border-radius:9px; cursor:pointer; box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);}
+.v28-swatch:hover{transform:translateY(-2px);}
+
+/* 服务器文件 */
+.v28-server-info{
+  margin-bottom:10px; padding:7px 10px; border-radius:7px; background:var(--v28-soft);
+  font-size:10.5px; color:#6b7888; word-break:break-all;
+}
+body[data-theme="dark"] .v28-server-info{color:#9aa8b8;}
+
+@media (max-width: 640px){
+  .v28-file-grid{grid-template-columns:1fr;}
+  .v28-palette{grid-template-columns:repeat(4,1fr);}
+  .v28-head{align-items:flex-start; flex-direction:column;}
+}
+body.v14-still .v28-swatch:hover{transform:none;}

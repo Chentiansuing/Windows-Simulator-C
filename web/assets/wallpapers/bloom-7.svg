@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1a1208"/>
+      <stop offset="1" stop-color="#5b3a12"/>
+    </linearGradient>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc978" stop-opacity=".08"/>
+      <stop offset=".45" stop-color="#ffc978" stop-opacity=".95"/>
+      <stop offset=".7" stop-color="#ffffff" stop-opacity=".72"/>
+      <stop offset="1" stop-color="#ff7f6b" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff7f6b" stop-opacity=".12"/>
+      <stop offset=".55" stop-color="#ff7f6b" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#ffc978" stop-opacity=".28"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="46%" r="60%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".38"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#bg)"/>
+  <ellipse cx="960" cy="500" rx="820" ry="600" fill="url(#glow)"/>
+  <path d="M-180 860 C 260 560, 620 980, 1010 560 S 1640 170, 2100 430"
+        stroke="url(#r1)" stroke-width="330" fill="none" filter="url(#soft)" opacity=".86"/>
+  <path d="M-140 780 C 330 470, 700 860, 1080 470 S 1680 130, 2070 350"
+        stroke="url(#r1)" stroke-width="150" fill="none" opacity=".88"/>
+  <path d="M-100 1010 C 420 720, 760 1090, 1160 720 S 1730 420, 2040 610"
+        stroke="url(#r2)" stroke-width="110" fill="none" filter="url(#soft)" opacity=".7"/>
+  <path d="M80 1080 C 560 820, 890 1120, 1300 820 S 1740 600, 1940 720"
+        stroke="url(#r2)" stroke-width="46" fill="none" opacity=".55"/>
+</svg>

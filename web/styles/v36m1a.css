@@ -1,0 +1,43 @@
+/* ============================================================
+   36.0 Build 32a — Milestone 1a
+   ============================================================ */
+.version-badge::after{content:"32a·M1a"; position:absolute; right:-6px; top:-8px; padding:1px 5px; border-radius:8px; background:linear-gradient(135deg,#8b5cf6,#0f9d58); color:#fff; font-size:7px; font-weight:700;}
+.version-badge{position:relative;}
+.v36m1a-app h2,.v36m1a-gates-app h2{font-size:17px;margin:0 0 4px}
+.v36m1a-app p,.v36m1a-gates-app p{font-size:11.5px;color:#7b8798;margin:0}
+.v36m1a-chip{padding:5px 10px;border-radius:999px;background:rgba(139,92,246,.12);color:#8b5cf6;font-size:10px;font-weight:700}
+.v36m1a-tabs{display:flex;gap:6px;margin:14px 0 10px;flex-wrap:wrap}
+.v36m1a-tabs button{height:27px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:10px}
+.v36m1a-tabs button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.v36m1a-hero{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px;border-radius:13px;background:linear-gradient(120deg,#8b5cf6,#0f9d58);color:#fff}
+.v36m1a-hero span{font-size:9px;letter-spacing:.12em;opacity:.85}
+.v36m1a-hero b{display:block;margin-top:4px;font-size:20px}
+.v36m1a-hero p{margin:4px 0 0;color:#fff;opacity:.85;font-size:10px}
+.v36m1a-hero button{height:29px;padding:0 11px;border:0;border-radius:8px;background:rgba(255,255,255,.2);color:#fff;font-size:10px}
+.v36m1a-progress{display:flex;align-items:center;gap:10px;margin-top:12px;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:10.5px}
+.v36m1a-progress > div{flex:1;height:8px;border-radius:999px;background:rgba(100,120,150,.18);overflow:hidden}
+.v36m1a-progress i{display:block;height:100%;background:linear-gradient(90deg,#8b5cf6,#0f9d58)}
+.v36m1a-progress b{font-size:11px;color:var(--accent)}
+.v36m1a-sign{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;padding:12px;border:1px solid var(--line);border-radius:11px}
+.v36m1a-sign.on{border-color:#0f9d58;background:rgba(15,157,88,.07)}
+.v36m1a-sign b{font-size:11px}
+.v36m1a-sign p{margin:4px 0 0;font-size:9.5px}
+.v36m1a-sign button{height:28px;padding:0 11px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:9.5px}
+.v36m1a-gates,.v36m1a-changes{display:flex;flex-direction:column;gap:7px}
+.v36m1a-gate{display:flex;align-items:center;justify-content:space-between;padding:10px 11px;border:1px solid var(--line);border-radius:9px;font-size:10.5px}
+.v36m1a-gate span{padding:3px 8px;border-radius:999px;background:rgba(100,120,150,.12);font-size:9px}
+.v36m1a-gate span.pass{background:rgba(15,157,88,.14);color:#0f9d58}
+.v36m1a-gate span.block{background:rgba(196,49,43,.14);color:#c4312b}
+.v36m1a-change{display:flex;gap:10px;align-items:flex-start;padding:10px 11px;border:1px solid var(--line);border-radius:9px}
+.v36m1a-change > span{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:7px;background:rgba(139,92,246,.12);color:#8b5cf6;font-size:10px;font-weight:700}
+.v36m1a-change b{font-size:10.5px}
+.v36m1a-change p{margin:4px 0 0;font-size:9.5px;color:#7b8798;line-height:1.5}
+.v36m1a-gate-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:9px}
+.v36m1a-gate-card{padding:12px;border:1px solid var(--line);border-radius:11px}
+.v36m1a-gate-card b{font-size:10.5px}
+.v36m1a-gate-card p{margin:5px 0 9px;font-size:9.5px;color:#7b8798;line-height:1.5}
+.v36m1a-gate-ops{display:flex;gap:5px}
+.v36m1a-gate-ops button{height:23px;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:transparent;font-size:9px}
+.v36m1a-gate-ops button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.v36m1a-notes{display:block;margin-top:12px;font-size:10.5px}
+.v36m1a-notes textarea{display:block;width:100%;min-height:80px;margin-top:6px;padding:9px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:inherit;resize:vertical;font-size:10.5px}

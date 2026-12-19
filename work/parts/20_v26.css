@@ -1,0 +1,229 @@
+/* ============================================================
+   v26.0 — UI UPDATE
+   统一玻璃质感、柔和层级、清晰焦点与可选紧凑密度。
+   本层最后加载，只做视觉覆盖；不新增常驻定时器。
+   ============================================================ */
+:root{
+  --v26-radius:14px;
+  --v26-border:rgba(20,42,70,.13);
+  --v26-border-strong:rgba(20,42,70,.20);
+  --v26-highlight:rgba(255,255,255,.86);
+  --v26-glass:rgba(248,251,255,.86);
+  --v26-glass-soft:rgba(255,255,255,.62);
+  --v26-shadow:0 18px 52px rgba(16,32,58,.18), 0 2px 8px rgba(16,32,58,.08);
+}
+body[data-theme="dark"]{
+  --v26-border:rgba(255,255,255,.11);
+  --v26-border-strong:rgba(255,255,255,.18);
+  --v26-highlight:rgba(255,255,255,.10);
+  --v26-glass:rgba(28,35,46,.90);
+  --v26-glass-soft:rgba(255,255,255,.06);
+  --v26-shadow:0 20px 56px rgba(0,0,0,.42), 0 2px 8px rgba(0,0,0,.22);
+}
+
+/* ---------- 安装与 OOBE 对话框 ---------- */
+.dialog{
+  border-radius:var(--v26-radius) !important;
+  border:1px solid var(--v26-border);
+  box-shadow:var(--v26-shadow) !important;
+  background:var(--v26-glass) !important;
+}
+.dialog::after{
+  content:""; position:absolute; top:0; left:12%; right:12%; height:1px;
+  background:linear-gradient(90deg, transparent, var(--v26-highlight), transparent);
+  pointer-events:none;
+}
+.dialog__bar{
+  height:44px; padding-left:20px;
+  border-bottom:1px solid var(--v26-border);
+}
+.dialog__body{padding-top:24px;}
+.dialog__foot{padding:16px 26px 20px;}
+h1.dlg-h{letter-spacing:.2px;}
+.btn{
+  height:36px; border-radius:7px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55);
+}
+.btn:hover{transform:translateY(-1px);}
+.btn:active{transform:translateY(0);}
+.btn.primary{
+  background:linear-gradient(180deg, var(--accent-hover), var(--accent));
+  border-color:var(--accent);
+  box-shadow:0 2px 8px rgba(0,103,192,.22), inset 0 1px 0 rgba(255,255,255,.24);
+}
+.btn.primary:hover{background:linear-gradient(180deg, var(--accent), var(--accent-press));}
+.btn.primary:active{background:var(--accent-press);}
+.inp, select.inp{border-radius:6px; background:rgba(255,255,255,.94);}
+.opt{border-radius:9px;}
+.opt.sel{border-radius:9px;}
+.switch-row{border-radius:9px;}
+.terms{border-radius:8px; background:rgba(255,255,255,.60);}
+body[data-theme="dark"] .terms{background:rgba(255,255,255,.04);}
+
+/* ---------- 桌面外壳 ---------- */
+.taskbar{
+  height:50px;
+  background:linear-gradient(180deg, rgba(250,252,255,.88), rgba(238,244,252,.82)) !important;
+  border-top:1px solid var(--v26-highlight) !important;
+  box-shadow:0 -6px 24px rgba(18,34,58,.16);
+}
+body[data-theme="dark"] .taskbar{
+  background:linear-gradient(180deg, rgba(32,39,50,.92), rgba(22,28,37,.88)) !important;
+  border-top-color:rgba(255,255,255,.12) !important;
+  box-shadow:0 -6px 24px rgba(0,0,0,.28);
+}
+.tb-btn{width:42px; height:42px; border-radius:10px; transition:background .14s, transform .12s;}
+.tb-btn:hover{background:var(--v26-glass-soft);}
+body[data-theme="dark"] .tb-btn:hover{background:rgba(255,255,255,.10);}
+.tb-btn.running::after{bottom:3px; width:6px; height:3px; background:var(--accent);}
+.tb-win{height:36px; border-radius:9px;}
+.tb-win:hover{background:var(--v26-glass-soft);}
+body[data-theme="dark"] .tb-win:hover{background:rgba(255,255,255,.10);}
+.tb-win.active{box-shadow:inset 0 -2px 0 var(--accent);}
+.tray{height:36px; border-radius:10px;}
+.tray:hover{background:var(--v26-glass-soft);}
+body[data-theme="dark"] .tray:hover{background:rgba(255,255,255,.10);}
+.dicon:hover{background:rgba(255,255,255,.18); border-color:rgba(255,255,255,.24);}
+.dicon.sel{background:rgba(0,103,192,.36); border-color:rgba(255,255,255,.48);}
+
+/* ---------- 开始菜单 ---------- */
+.start-menu{
+  bottom:58px;
+  border-radius:18px !important;
+  border:1px solid var(--v26-border);
+  background:var(--v26-glass) !important;
+  box-shadow:0 30px 84px rgba(10,24,44,.34), inset 0 1px 0 var(--v26-highlight) !important;
+  padding:26px 32px 0;
+}
+body[data-theme="dark"] .start-menu{
+  border-color:rgba(255,255,255,.13);
+  box-shadow:0 30px 84px rgba(0,0,0,.52) !important;
+}
+.sm-search{
+  height:38px; border-radius:19px; margin-bottom:18px;
+  background:var(--v26-glass-soft);
+  border:1px solid var(--v26-border);
+  transition:border-color .15s, box-shadow .15s;
+}
+.sm-search:focus-within{border-color:var(--accent) !important; box-shadow:0 0 0 3px rgba(0,103,192,.14);}
+body[data-theme="dark"] .sm-search input{color:#e7eef7;}
+body[data-theme="dark"] .sm-search input::placeholder{color:#9aa8b8;}
+.sm-row b{letter-spacing:.1px;}
+.sm-grid{gap:8px 2px; margin-bottom:18px;}
+.sm-app{border-radius:10px; padding:13px 4px 11px; transition:background .14s, transform .14s;}
+.sm-app:hover{background:rgba(0,103,192,.08); transform:translateY(-1px);}
+body[data-theme="dark"] .sm-app:hover{background:rgba(90,161,232,.14);}
+.sm-app .tile{border-radius:9px; box-shadow:0 3px 9px rgba(12,26,48,.18);}
+.sm-allapp{border-radius:9px;}
+.sm-allapp:hover{background:rgba(0,103,192,.08);}
+body[data-theme="dark"] .sm-allapp:hover{background:rgba(90,161,232,.14);}
+.sm-foot{
+  height:64px; margin-left:-32px; margin-right:-32px; padding:0 32px;
+  background:rgba(255,255,255,.42);
+}
+body[data-theme="dark"] .sm-foot{background:rgba(255,255,255,.04);}
+.sm-user, .sm-power, .sm-link{border-radius:9px;}
+.sm-avatar{box-shadow:0 2px 8px rgba(0,103,192,.24);}
+
+/* ---------- 应用窗口 ---------- */
+.app-window{
+  border:1px solid var(--v26-border);
+  border-radius:var(--v26-radius) !important;
+  box-shadow:0 24px 64px rgba(12,26,48,.30), inset 0 1px 0 var(--v26-highlight) !important;
+}
+.app-window.focused{
+  border-color:var(--v26-border-strong);
+  box-shadow:0 28px 72px rgba(12,26,48,.38), inset 0 1px 0 var(--v26-highlight), inset 0 0 0 1px rgba(0,103,192,.14) !important;
+}
+body[data-theme="dark"] .app-window{
+  border-color:rgba(255,255,255,.12);
+  box-shadow:0 24px 64px rgba(0,0,0,.48) !important;
+}
+.app-window .win-bar{
+  height:38px;
+  background:linear-gradient(180deg, rgba(255,255,255,.92), rgba(241,246,252,.90)) !important;
+  border-bottom:1px solid var(--v26-border);
+}
+.app-window.focused .win-bar{
+  background:linear-gradient(180deg, #ffffff, #f2f6fc) !important;
+}
+body[data-theme="dark"] .app-window .win-bar,
+body[data-theme="dark"] .app-window.focused .win-bar{
+  background:linear-gradient(180deg, #303845, #252c37) !important;
+}
+.app-window .win-btn{width:44px; height:38px; border-radius:0;}
+.app-window .win-btn.close:hover{background:#e81123; color:#fff;}
+.app-window .win-body{background:#fff;}
+body[data-theme="dark"] .app-window .win-body{background:#1e242e;}
+
+/* ---------- 通知与快捷面板 ---------- */
+.notif-center{
+  bottom:58px; border-radius:var(--v26-radius);
+  border:1px solid var(--v26-border);
+  background:var(--v26-glass) !important;
+  box-shadow:var(--v26-shadow) !important;
+  padding:18px;
+}
+body[data-theme="dark"] .notif-center{border-color:rgba(255,255,255,.13);}
+.notif-center .nc-tile{border-radius:11px; border-color:var(--v26-border); background:var(--v26-glass-soft);}
+.notif-center .nc-tile:hover{background:rgba(255,255,255,.92);}
+body[data-theme="dark"] .notif-center .nc-tile:hover{background:rgba(255,255,255,.10);}
+.notif-center .nc-notif{border-radius:10px; border-color:var(--v26-border); background:rgba(255,255,255,.86);}
+body[data-theme="dark"] .notif-center .nc-notif{background:rgba(255,255,255,.05); border-color:rgba(255,255,255,.09);}
+.toast-win{
+  bottom:62px; border-radius:var(--v26-radius);
+  border:1px solid var(--v26-border);
+  background:var(--v26-glass) !important;
+  box-shadow:var(--v26-shadow) !important;
+}
+.quick-panel, .power-menu, .ctx-menu{
+  border-radius:var(--v26-radius) !important;
+  border:1px solid var(--v26-border);
+  box-shadow:var(--v26-shadow) !important;
+}
+.widgets-panel{border-radius:var(--v26-radius) !important; border:1px solid var(--v26-border);}
+
+/* ---------- 设置页与焦点可读性 ---------- */
+.settings__row{border-bottom-color:var(--v26-border);}
+.set-block > i{color:#6b7888;}
+body[data-theme="dark"] .set-block > i{color:#a4b0bf;}
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, [tabindex]:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+
+/* ---------- 紧凑密度（设置 → 个性化） ---------- */
+body[data-density="compact"] .taskbar{height:42px;}
+body[data-density="compact"] .tb-btn{width:38px; height:38px;}
+body[data-density="compact"] .tb-win{height:32px;}
+body[data-density="compact"] .tray{height:30px;}
+body[data-density="compact"] .start-menu{bottom:48px; padding:18px 26px 0;}
+body[data-density="compact"] .sm-search{height:32px; margin-bottom:12px;}
+body[data-density="compact"] .sm-grid{gap:2px 0; margin-bottom:12px;}
+body[data-density="compact"] .sm-app{padding:8px 3px 6px; gap:4px;}
+body[data-density="compact"] .sm-app .tile{width:27px; height:27px;}
+body[data-density="compact"] .sm-foot{height:50px; margin-left:-26px; margin-right:-26px; padding:0 26px;}
+body[data-density="compact"] .dialog__body{padding:18px 28px 6px;}
+body[data-density="compact"] .dialog__foot{padding:12px 20px 16px;}
+body[data-density="compact"] .btn{height:32px;}
+body[data-density="compact"] .settings__row{padding:9px 0;}
+body[data-density="compact"] .set-block{margin-bottom:12px;}
+body[data-density="compact"] .app-window .win-bar{height:30px;}
+body[data-density="compact"] .app-window .win-btn{height:30px;}
+body[data-density="compact"] .notif-center,
+body[data-density="compact"] .toast-win{bottom:50px;}
+
+/* ---------- 动效尊重 ---------- */
+body.v14-still .sm-app:hover,
+body.v14-still .btn:hover{transform:none;}
+@media (prefers-reduced-motion: reduce){
+  .sm-app, .btn, .tb-btn, .taskbar, .start-menu, .app-window{transition:none !important;}
+  .sm-app:hover, .btn:hover{transform:none !important;}
+}
+
+/* ---------- 窄屏适配 ---------- */
+@media (max-width: 720px){
+  .start-menu{width:min(94vw, 560px);}
+  .sm-grid{grid-template-columns:repeat(5, 1fr);}
+  .notif-center{width:min(94vw, 380px);}
+}

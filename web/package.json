@@ -1,0 +1,12 @@
+{
+  "name": "windows-simulator-tester",
+  "version": "36.0.26350.2013",
+  "private": true,
+  "description": "Windows Simulator Tester 26350.2013 — Power Tools Edition: mouse gestures, global search, real-image Paint, Ctrl+C/V/S/Z, version rollback, mini compiler and syntax check",
+  "scripts": {
+    "start": "serve -l 8765 ."
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  }
+}

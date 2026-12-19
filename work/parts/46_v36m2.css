@@ -1,0 +1,33 @@
+/* ============================================================
+   36.0 Build 60a — Milestone 2 tools
+   ============================================================ */
+.version-badge::after{content:"60a·M2"; position:absolute; right:-6px; top:-8px; padding:1px 5px; border-radius:8px; background:linear-gradient(135deg,#0f9d58,#e3008c); color:#fff; font-size:7px; font-weight:700;}
+.version-badge{position:relative;}
+.v36m2-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0}
+.v36m2-toolbar button,.v36m2-upload{height:28px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:10px;display:inline-flex;align-items:center;cursor:pointer}
+.v36m2-toolbar button:hover,.v36m2-upload:hover{background:rgba(0,103,192,.08)}
+.v36m2-toolbar input[type="color"]{width:38px;height:28px;border:1px solid var(--line);border-radius:8px;background:transparent}
+.v36m2-toolbar input[type="range"]{width:110px;accent-color:var(--accent)}
+.v36m2-chip{padding:5px 10px;border-radius:999px;background:rgba(15,157,88,.12);color:#0f9d58;font-size:10px;font-weight:700}
+.v36m2-hint{font-size:9.5px;color:var(--muted)}
+.v36m2-snip-stage{position:relative;padding:10px;border:1px dashed var(--line);border-radius:11px;background:rgba(100,120,150,.05)}
+.v36m2-snip-stage canvas,.v36m2-paint canvas{display:block;width:100%;height:auto;border-radius:8px;background:#fff}
+.v36m2-snip-stage .v36m2-hint{margin-top:8px;text-align:center}
+.v36m2-org-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.v36m2-org-item{padding:11px 6px;border:1px solid var(--line);border-radius:10px;text-align:center;font-size:9.5px}
+.v36m2-org-item span{display:block;font-size:24px;margin-bottom:6px}
+.v36m2-org-item svg{width:28px;height:28px}
+.v36m2-video-layout{display:grid;grid-template-columns:minmax(260px,1.4fr) minmax(180px,1fr);gap:10px}
+.v36m2-video video{display:block;width:100%;max-height:280px;border-radius:10px;background:#111}
+.v36m2-video canvas{display:block;width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px}
+.v36m2-tasks{padding:11px;border:1px solid var(--line);border-radius:10px}
+.v36m2-tasks > b{display:block;margin-bottom:8px;font-size:11px}
+.v36m2-tasks #v36m2TaskList{display:flex;flex-direction:column;gap:5px;margin-bottom:9px;font-size:9.5px}
+.v36m2-tasks #v36m2TaskList > div{padding:6px 8px;border-radius:6px;background:rgba(0,103,192,.07)}
+.v36m2-tasks button{display:block;width:100%;height:26px;margin-top:5px;border:1px solid var(--line);border-radius:7px;background:transparent;font-size:9.5px}
+.v36m2-cut-row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.v36m2-cut-row label{display:flex;align-items:center;gap:7px;font-size:10px}
+.v36m2-cut-row input[type="range"]{width:170px;accent-color:var(--accent)}
+.v36m2-cut video{max-height:220px}
+.v36m2-np-btn{border-color:rgba(0,103,192,.35)!important;color:var(--accent)}
+@media(max-width:640px){.v36m2-video-layout{grid-template-columns:1fr}.v36m2-cut-row label{width:100%}}

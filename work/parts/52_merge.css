@@ -1,0 +1,18 @@
+/* Merged Tester build */
+.merge-app h2{font-size:17px;margin:0 0 4px}
+.merge-app p{font-size:11.5px;color:#7b8798;margin:0}
+.merge-chip{padding:5px 10px;border-radius:999px;background:rgba(227,0,140,.12);color:#e3008c;font-size:10px;font-weight:700}
+.merge-hero{margin-top:13px;padding:17px;border-radius:14px;background:linear-gradient(120deg,#e3008c,#8b5cf6 55%,#0067c0);color:#fff}
+.merge-hero span{font-size:9px;letter-spacing:.12em;opacity:.85}
+.merge-hero b{display:block;margin-top:5px;font-size:23px}
+.merge-hero p{margin:5px 0 0;font-size:10px;opacity:.9}
+.merge-section{margin-top:12px;padding:11px;border:1px solid var(--line);border-radius:11px}
+.merge-section > b{display:block;margin-bottom:8px;font-size:11px}
+.merge-rows{display:flex;flex-direction:column;gap:5px}
+.merge-row{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;background:rgba(0,103,192,.06);font-size:10px}
+.merge-row span{min-width:70px;color:#7b8798}
+.merge-row b{flex:1;font-size:10.5px}
+.merge-row em{font-style:normal;font-size:9px;color:var(--accent)}
+.merge-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:6px}
+.merge-actions button{height:27px;border:1px solid var(--line);border-radius:8px;background:transparent;font-size:9.5px}
+.merge-actions button:hover{background:rgba(0,103,192,.07)}

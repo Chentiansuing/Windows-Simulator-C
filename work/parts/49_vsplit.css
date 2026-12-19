@@ -1,0 +1,15 @@
+/* Windows Simulator Tester — build 26310.4123 */
+.version-badge::after{content:"4123"; position:absolute; right:-6px; top:-8px; padding:1px 5px; border-radius:8px; background:linear-gradient(135deg,#0067c0,#0f9d58); color:#fff; font-size:7px; font-weight:700;}
+.version-badge{position:relative;}
+.v-split-app h2{font-size:17px;margin:0 0 4px}
+.v-split-app p{font-size:11.5px;color:#7b8798;margin:0}
+.v-split-chip{padding:5px 10px;border-radius:999px;background:rgba(0,103,192,.12);color:var(--accent);font-size:10px;font-weight:700}
+.v-split-hero{margin-top:13px;padding:18px;border-radius:14px;background:linear-gradient(120deg,#0067c0,#0f9d58);color:#fff}
+.v-split-hero span{font-size:9px;letter-spacing:.12em;opacity:.85}
+.v-split-hero b{display:block;margin-top:5px;font-size:24px}
+.v-split-hero p{margin:5px 0 0;font-size:10px;opacity:.85}
+.v-split-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:11px}
+.v-split-grid > div{padding:11px;border:1px solid var(--line);border-radius:10px}
+.v-split-grid span{display:block;font-size:9.5px;color:#7b8798}
+.v-split-grid b{display:block;margin-top:5px;font-size:12px}
+@media(max-width:640px){.v-split-grid{grid-template-columns:1fr}}

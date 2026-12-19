@@ -1,0 +1,80 @@
+/* Tester 26310.4123 — Connectivity / UI / Performance / Debugging API */
+.v4123-app h2{font-size:17px;margin:0 0 4px}
+.v4123-app h3{font-size:11.5px;margin:0 0 8px;color:#334155}
+.v4123-app h4{font-size:10px;margin:0 0 6px;color:#0067c0;letter-spacing:.4px}
+.v4123-app p{font-size:11.5px;color:#7b8798;margin:0}
+.v4123-chip{padding:5px 10px;border-radius:999px;background:rgba(0,103,192,.12);color:#0067c0;font-size:9.5px;font-weight:700;white-space:nowrap}
+.v4123-chip.chip-blue{background:rgba(0,103,192,.12);color:#0067c0}
+.v4123-chip.chip-green{background:rgba(15,157,88,.12);color:#0f9d58}
+.v4123-chip.chip-pink{background:rgba(227,0,140,.12);color:#e3008c}
+.v4123-statbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.v4123-stat{min-width:82px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(0,103,192,.035)}
+.v4123-stat b{display:block;font-size:15px;line-height:1.2}
+.v4123-stat span{display:block;margin-top:2px;font-size:8.5px;color:#7b8798}
+.v4123-stat.good b{color:#0f9d58}
+.v4123-stat.bad b{color:#e3008c}
+.v4123-btn,.v4123-tools button,.v4123-argrows button,.v4123-termline button{
+  height:27px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit;
+  font-size:9.5px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;text-decoration:none}
+.v4123-tools button:hover,.v4123-argrows button:hover,.v4123-termline button:hover{background:rgba(0,103,192,.08)}
+.v4123-tools button.primary,.v4123-termline button.primary{background:#0067c0;border-color:#0067c0;color:#fff;font-weight:700}
+.v4123-tools button.primary:hover,.v4123-termline button.primary:hover{background:#0057a4}
+.v4123-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:10px 0}
+.v4123-tools input[type="text"],.v4123-tools input:not([type]),.v4123-termline input,.v4123-panel textarea{
+  height:27px;padding:0 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;font-size:9.5px;min-width:120px}
+.v4123-panel textarea{height:auto;min-height:72px;padding:8px 9px;resize:vertical;width:100%;font-family:ui-monospace,Consolas,monospace}
+.v4123-note{margin:8px 0;padding:8px 10px;border-radius:8px;background:rgba(0,103,192,.06);color:#4b5c70;font-size:9px;line-height:1.55}
+.v4123-result{margin:8px 0;padding:9px 11px;border-radius:9px;font-size:9.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;display:none}
+.v4123-result.good{display:block;background:rgba(15,157,88,.1);color:#0b7a44}
+.v4123-result.bad{display:block;background:rgba(227,0,140,.1);color:#b3006f}
+.v4123-grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0}
+.v4123-panel{padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:rgba(255,255,255,.42);min-width:0}
+.v4123-panel.wide{grid-column:1/-1}
+.v4123-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:9.5px;min-width:0}
+.v4123-row:last-child{border-bottom:0}
+.v4123-row b{display:block;font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v4123-row small{display:block;color:#7b8798;font-size:8.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v4123-dot{width:6px;height:6px;border-radius:50%;background:#0f9d58;flex:none}
+.v4123-empty{color:#7b8798;font-size:9px;padding:8px 0}
+.v4123-rowlist{max-height:120px;overflow:auto;margin-top:6px}
+
+/* Debugging API terminal */
+.v4123-term{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:rgba(16,24,40,.035)}
+.v4123-termline{display:flex;align-items:center;gap:6px;padding:8px;border-bottom:1px solid var(--line)}
+.v4123-termline span{font-family:ui-monospace,Consolas,monospace;color:#0067c0;font-weight:700}
+.v4123-termline input{flex:1;min-width:150px;font-family:ui-monospace,Consolas,monospace}
+.v4123-console{height:210px;overflow:auto;padding:8px 10px;font:9.5px/1.7 ui-monospace,Consolas,monospace;background:rgba(16,24,40,.04)}
+.v4123-console div{padding:1px 0;white-space:pre-wrap;word-break:break-word}
+.v4123-console span{color:#8a94a6;margin-right:8px}
+.v4123-console .c4-ok{color:#0b7a44}
+.v4123-console .c4-warn{color:#a86a00}
+.v4123-console .c4-err{color:#b3006f}
+.v4123-console .c4-debug{color:#8a94a6}
+.v4123-console .c4-info{color:#334155}
+.v4123-arggroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.v4123-arggroup{padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.35)}
+.v4123-argrows{display:flex;flex-wrap:wrap;gap:5px}
+.v4123-argrows button{height:22px;padding:0 7px;font-size:8.5px;font-family:ui-monospace,Consolas,monospace}
+.v4123-opts{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:9.5px}
+.v4123-opts label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.v4123-opts input{accent-color:#0067c0}
+
+/* 全局 UI 升级层（只做视觉增强，不改变布局结构） */
+body.v4123-ui .app-window{border-radius:var(--v26-radius,14px);transition:box-shadow .18s ease,border-color .18s ease}
+body.v4123-ui .app-window:focus-within{box-shadow:0 20px 54px rgba(16,32,58,.22),0 0 0 1px rgba(0,103,192,.28)}
+body.v4123-ui button:focus-visible,body.v4123-ui input:focus-visible,body.v4123-ui textarea:focus-visible{
+  outline:2px solid rgba(0,103,192,.55);outline-offset:1px}
+body[data-theme="dark"].v4123-ui .v4123-panel{background:rgba(255,255,255,.04)}
+body[data-theme="dark"].v4123-ui .v4123-app h3{color:#cbd5e1}
+body.v4123-ui.v4123-contrast .v4123-app h3,body.v4123-ui.v4123-contrast .v4123-app p{color:inherit}
+body.v4123-ui.v4123-contrast .v4123-stat,body.v4123-ui.v4123-contrast .v4123-panel{border-width:2px}
+body.v4123-ui.v4123-compact .v4123-stat{padding:5px 8px;min-width:72px}
+body.v4123-ui.v4123-compact .v4123-panel{padding:7px 9px}
+body.v4123-ui.v4123-compact .v4123-console{height:170px}
+body.v4123-ui.v4123-noaero .app-window{backdrop-filter:none}
+body.v4123-ui.v4123-noanimate *,body.v4123-ui.v4123-noanimate *::before,body.v4123-ui.v4123-noanimate *::after{
+  animation-duration:.001ms!important;transition-duration:.001ms!important}
+body.v4123-ui.v4123-hidetaskbar .taskbar{display:none}
+@media (prefers-reduced-motion:reduce){
+  body.v4123-ui *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+}

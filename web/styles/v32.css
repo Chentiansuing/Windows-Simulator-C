@@ -1,0 +1,147 @@
+/* ============================================================
+   v32.0 — Aero 2.0
+   玻璃 / 亚克力 / 云母 / 纯色材质 + 更多视觉元素
+   ============================================================ */
+
+/* ---------- 材质：应用窗口 ---------- */
+body[data-aero-mode="glass"] .app-window{
+  background:rgba(246,250,255,.68) !important;
+  -webkit-backdrop-filter:blur(28px) saturate(185%) !important;
+  backdrop-filter:blur(28px) saturate(185%) !important;
+  border:1px solid rgba(255,255,255,.72) !important;
+  box-shadow:0 22px 70px rgba(8,20,42,.28) !important;
+}
+body[data-theme="dark"][data-aero-mode="glass"] .app-window{
+  background:rgba(30,38,52,.66) !important;
+  border-color:rgba(255,255,255,.16) !important;
+}
+body[data-aero-mode="acrylic"] .app-window{
+  background:rgba(240,245,252,.58) !important;
+  -webkit-backdrop-filter:blur(46px) saturate(150%) !important;
+  backdrop-filter:blur(46px) saturate(150%) !important;
+  border:1px solid rgba(255,255,255,.52) !important;
+}
+body[data-theme="dark"][data-aero-mode="acrylic"] .app-window{background:rgba(26,32,44,.62) !important;}
+body[data-aero-mode="mica"] .app-window{
+  background:rgba(224,233,246,.80) !important;
+  -webkit-backdrop-filter:blur(12px) saturate(115%) !important;
+  backdrop-filter:blur(12px) saturate(115%) !important;
+  border:1px solid rgba(255,255,255,.50) !important;
+}
+body[data-theme="dark"][data-aero-mode="mica"] .app-window{background:rgba(34,40,52,.82) !important;}
+body[data-aero-mode="solid"] .app-window{
+  background:#fff !important; -webkit-backdrop-filter:none !important;
+  backdrop-filter:none !important; border-color:rgba(20,42,70,.12) !important;
+}
+body[data-theme="dark"][data-aero-mode="solid"] .app-window{background:#1e242e !important;}
+
+/* ---------- 材质：任务栏与浮层 ---------- */
+body[data-aero-mode="glass"] .taskbar,
+body[data-aero-mode="glass"] .start-menu,
+body[data-aero-mode="glass"] .quick-panel,
+body[data-aero-mode="glass"] .notif-center,
+body[data-aero-mode="glass"] .widgets-panel{
+  background:rgba(240,248,255,.48) !important;
+  -webkit-backdrop-filter:blur(30px) saturate(190%) !important;
+  backdrop-filter:blur(30px) saturate(190%) !important;
+  border-color:rgba(255,255,255,.66) !important;
+}
+body[data-aero-mode="acrylic"] .taskbar,
+body[data-aero-mode="acrylic"] .start-menu,
+body[data-aero-mode="acrylic"] .quick-panel,
+body[data-aero-mode="acrylic"] .notif-center,
+body[data-aero-mode="acrylic"] .widgets-panel{
+  background:rgba(238,244,252,.60) !important;
+  -webkit-backdrop-filter:blur(52px) saturate(160%) !important;
+  backdrop-filter:blur(52px) saturate(160%) !important;
+}
+body[data-aero-mode="mica"] .taskbar,
+body[data-aero-mode="mica"] .start-menu,
+body[data-aero-mode="mica"] .quick-panel,
+body[data-aero-mode="mica"] .notif-center,
+body[data-aero-mode="mica"] .widgets-panel{
+  background:rgba(226,235,247,.76) !important;
+  -webkit-backdrop-filter:blur(14px) saturate(120%) !important;
+  backdrop-filter:blur(14px) saturate(120%) !important;
+}
+body[data-aero-mode="solid"] .taskbar,
+body[data-aero-mode="solid"] .start-menu,
+body[data-aero-mode="solid"] .quick-panel,
+body[data-aero-mode="solid"] .notif-center,
+body[data-aero-mode="solid"] .widgets-panel{
+  background:#f3f7fb !important; -webkit-backdrop-filter:none !important; backdrop-filter:none !important;
+}
+body[data-theme="dark"][data-aero-mode="glass"] :is(.taskbar,.start-menu,.quick-panel,.notif-center,.widgets-panel),
+body[data-theme="dark"][data-aero-mode="acrylic"] :is(.taskbar,.start-menu,.quick-panel,.notif-center,.widgets-panel),
+body[data-theme="dark"][data-aero-mode="mica"] :is(.taskbar,.start-menu,.quick-panel,.notif-center,.widgets-panel){
+  background:rgba(30,37,48,.68) !important; border-color:rgba(255,255,255,.14) !important;
+}
+body[data-theme="dark"][data-aero-mode="solid"] :is(.taskbar,.start-menu,.quick-panel,.notif-center,.widgets-panel){background:#202020 !important;}
+
+/* ---------- 强调色染色 ---------- */
+body[data-aero-mode="glass"] .app-window .win-bar,
+body[data-aero-mode="acrylic"] .app-window .win-bar{
+  background:linear-gradient(90deg, var(--accent), transparent 78%) !important;
+  opacity:.14; mix-blend-mode:multiply;
+}
+body[data-theme="dark"][data-aero-mode="glass"] .app-window .win-bar,
+body[data-theme="dark"][data-aero-mode="acrylic"] .app-window .win-bar{mix-blend-mode:screen; opacity:.22;}
+
+/* ---------- 更多视觉元素：辉光与描边 ---------- */
+body.v32-glow-on .app-window.focused{
+  box-shadow:0 0 0 1px rgba(0,103,192,.30), 0 28px 80px rgba(8,20,42,.34) !important;
+}
+body.v32-glow-on .tb-btn.running::after{
+  background:var(--accent); box-shadow:0 0 8px var(--accent);
+}
+.v32-glow-orb{
+  position:fixed; width:220px; height:220px; border-radius:50%; pointer-events:none;
+  background:radial-gradient(circle, var(--accent), transparent 70%); opacity:.16; filter:blur(40px);
+}
+
+/* ---------- Aero Studio ---------- */
+.v32-studio h2{font-size:17px; margin:0 0 4px;}
+.v32-studio p{font-size:11.5px; color:#7b8798; margin:0;}
+.v32-section{margin-top:18px;}
+.v32-section > b{display:block; font-size:12px; margin-bottom:9px;}
+.v32-materials{display:grid; grid-template-columns:repeat(4,1fr); gap:8px;}
+.v32-material{
+  display:flex; flex-direction:column; gap:6px; padding:9px;
+  border:1px solid rgba(20,42,70,.12); border-radius:10px; background:transparent;
+  color:inherit; text-align:left; cursor:pointer;
+}
+body[data-theme="dark"] .v32-material{border-color:rgba(255,255,255,.12);}
+.v32-material.on{border-color:var(--accent); background:rgba(0,103,192,.10);}
+.v32-material-card{height:54px; border-radius:7px; box-shadow:inset 0 0 0 1px rgba(255,255,255,.42);}
+.v32-glass .v32-material-card{background:linear-gradient(135deg,rgba(120,190,255,.72),rgba(255,255,255,.24)); backdrop-filter:blur(12px);}
+.v32-acrylic .v32-material-card{background:linear-gradient(135deg,rgba(190,140,255,.58),rgba(120,190,255,.42)); backdrop-filter:blur(20px);}
+.v32-mica .v32-material-card{background:linear-gradient(135deg,rgba(210,225,245,.9),rgba(170,195,225,.7)); backdrop-filter:blur(4px);}
+.v32-solid .v32-material-card{background:#e8edf4;}
+.v32-material b{font-size:11.5px;}
+.v32-material small{font-size:10px; color:#8b98aa; line-height:1.4;}
+.v32-tune-row{display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:9px; background:rgba(0,0,0,.03);}
+body[data-theme="dark"] .v32-tune-row{background:rgba(255,255,255,.05);}
+.v32-tune-row label{font-size:11px; width:64px;}
+.v32-tune-row input{flex:1;}
+.v32-tune-row b{width:38px; text-align:right; font-size:11px; color:var(--accent);}
+.v32-switch{display:flex; align-items:center; gap:8px; margin-top:10px; font-size:11px;}
+.v32-samples{display:flex; flex-wrap:wrap; align-items:center; gap:9px;}
+.v32-sample-card{
+  width:100%; max-width:340px; padding:12px; border-radius:10px;
+  background:rgba(240,245,252,.58); border:1px solid rgba(255,255,255,.55);
+  backdrop-filter:blur(28px) saturate(160%);
+}
+.v32-sample-card b{display:block; font-size:12px;}
+.v32-sample-card span{display:block; margin-top:3px; font-size:10.5px; color:#7b8798;}
+.v32-sample-pill{
+  padding:7px 14px; border-radius:999px; background:rgba(255,255,255,.55);
+  border:1px solid rgba(255,255,255,.7); font-size:11px; backdrop-filter:blur(18px);
+}
+.v32-sample-badge{
+  padding:6px 10px; border-radius:7px; font-size:9px; font-weight:700; letter-spacing:.1em;
+  color:#fff; background:linear-gradient(135deg,var(--accent),#8b5cf6);
+}
+
+@media (max-width: 640px){
+  .v32-materials{grid-template-columns:repeat(2,1fr);}
+}

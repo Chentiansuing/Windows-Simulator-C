@@ -1,0 +1,1147 @@
+<!-- ===== 磁盘分区 ===== -->
+<section class="screen" id="s-disk">
+  <div class="dialog dialog--wide">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="setup_title">Windows 11 安装程序</div>
+      <div class="winctl"><button class="close" data-close-setup title="关闭"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 1l8 8M9 1l-8 8" stroke="currentColor" stroke-width="1.2"/></svg></button></div>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" style="font-size:22px;" data-i18n="title_disk">你想将 Windows 安装在哪里？</h1>
+      <p class="dlg-sub" style="margin-bottom:16px;" data-i18n="sub_disk">你可以选择现有分区，或新建分区。安装前请确认重要数据已备份。</p>
+      <!-- v10.0：分区布局图 -->
+      <div class="diskmap" id="diskMapWrap">
+        <div class="diskmap__head">
+          <b data-i18n="diskmap_title">分区布局</b>
+          <span data-i18n="diskmap_hint">点击色块可直接选择对应分区</span>
+        </div>
+        <div class="diskmap__bar" id="diskMap"></div>
+      </div>
+      <div class="disk-table">
+        <div class="disk-row head">
+          <div data-i18n="disk_col1">名称</div><div data-i18n="disk_col2">总大小</div><div data-i18n="disk_col3">可用空间</div><div data-i18n="disk_col4">类型</div>
+        </div>
+        <div id="diskRows"></div>
+      </div>
+      <div class="disk-tools">
+        <button class="link" id="btnRefresh" data-i18n="disk_link1">刷新</button>
+        <button class="link" id="btnDelete" data-i18n="disk_link2">删除</button>
+        <button class="link" id="btnFormat" data-i18n="disk_link3">格式化</button>
+        <span class="sep"></span>
+        <button class="link" id="btnNew" data-i18n="disk_link4">新建</button>
+        <button class="link" id="btnExtend" data-i18n="disk_extend">扩展</button>
+        <button class="link" id="btnGpt" data-i18n="disk_gpt_convert">转换成 GPT</button>
+        <button class="link" id="btnDriver" data-i18n="disk_link5">加载驱动程序</button>
+        <button class="link" id="btnCleanup" data-i18n="cl_title">磁盘清理</button>
+      </div>
+      <div class="disk-info" id="diskInfo">请选择一个分区。</div>
+      <div class="disk-tip" data-i18n="disk_tip">提示：选择"主分区"后点击"下一步"即可开始安装；未分配的空间需要先点击"新建"。</div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" data-go="type" data-i18n="btn_back">上一步</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="diskNext" data-enter="1" disabled data-i18n="btn_next">下一步</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 重启提示 ===== -->
+<section class="screen" id="s-restart">
+  <div class="restart-card">
+    <h2 data-i18n="rst_title">Windows 需要重启才能继续</h2>
+    <p data-i18n-html="rst_body">你的电脑将在 <span id="restartCount">10</span> 秒后自动重启。</p>
+    <div class="restart-num" id="restartNum">10</div>
+    <p style="color:#8b8b8b;" data-i18n="rst_sub">重启期间请不要关闭电脑或拔出电源。</p>
+    <div style="margin-top:26px; display:flex; justify-content:center;">
+      <button class="btn primary" id="btnRestartNow" data-i18n="rst_now">立即重启</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 重启后准备 ===== -->
+<section class="screen dark" id="s-prepare1">
+  <div class="boot">
+    <svg class="boot__logo" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="#ffffff"><rect x="2" y="2" width="27" height="27" rx="1.5"/><rect x="35" y="2" width="27" height="27" rx="1.5"/><rect x="2" y="35" width="27" height="27" rx="1.5"/><rect x="35" y="35" width="27" height="27" rx="1.5"/></g>
+    </svg>
+    <div class="boot__spin"></div>
+    <div class="boot__msg" data-i18n="boot_prepare">正在准备 Windows</div>
+    <div class="boot__hint" data-i18n="boot_hint">请不要关闭你的计算机</div>
+  </div>
+</section>
+
+<!-- ===== OOBE：区域 ===== -->
+<section class="screen oobe" id="s-region">
+  <div class="oobe-card">
+    <h1 data-i18n="oobe_region_title">让我们为你设置区域</h1>
+    <p class="sub" data-i18n="oobe_region_sub">选择你所在的国家或地区，以便 Windows 使用合适的日期、时间和内容设置。</p>
+    <div class="fld">
+      <label class="fld__label" for="regionSel" data-i18n="oobe_country">国家或地区</label>
+      <select class="inp" id="regionSel">
+        <option>中国</option><option>中国香港特别行政区</option><option>中国台湾</option>
+        <option>新加坡</option><option>日本</option><option>美国</option><option>英国</option>
+      </select>
+    </div>
+    <div class="oobe-foot">
+      <div class="right"><button class="btn primary" data-go="keyboard" data-enter="1" data-i18n="oobe_yes">是</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OOBE：键盘 ===== -->
+<section class="screen oobe" id="s-keyboard">
+  <div class="oobe-card">
+    <h1 data-i18n="oobe_kb_title">你想使用哪种键盘布局？</h1>
+    <p class="sub" data-i18n="oobe_kb_sub">我们会根据你的区域推荐一种布局。你也可以添加其他布局。</p>
+    <div id="kbList">
+      <div class="opt sel" data-kb="微软拼音"><span class="radio"></span><div><div class="opt__t" data-i18n="kb_pinyin">微软拼音</div><div class="opt__d" data-i18n="kb_pinyin_d">中文（简体）· 推荐</div></div></div>
+      <div class="opt" data-kb="微软五笔"><span class="radio"></span><div><div class="opt__t" data-i18n="kb_wubi">微软五笔</div><div class="opt__d" data-i18n="kb_wubi_d">中文（简体）</div></div></div>
+      <div class="opt" data-kb="美式键盘"><span class="radio"></span><div><div class="opt__t" data-i18n="kb_us">美式键盘</div><div class="opt__d" data-i18n="kb_us_d">英语（美国）</div></div></div>
+    </div>
+    <div class="oobe-foot">
+      <button class="link" data-go="keyboard2" data-i18n="oobe_skip">跳过</button>
+      <div class="right"><button class="btn primary" data-go="keyboard2" data-enter="1" data-i18n="oobe_yes">是</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OOBE：第二键盘 ===== -->
+<section class="screen oobe" id="s-keyboard2">
+  <div class="oobe-card">
+    <h1 data-i18n="kb2_title">是否要添加第二种键盘布局？</h1>
+    <p class="sub" data-i18n="kb2_sub">如果你经常使用多种语言输入，可以再添加一种键盘布局。你可以稍后在"设置"中添加。</p>
+    <div id="kb2List">
+      <div class="opt sel" data-kb2="不添加"><span class="radio"></span><div><div class="opt__t" data-i18n="oobe_skip">跳过</div><div class="opt__d" data-i18n="kb2_skip_d">暂时只使用当前键盘布局</div></div></div>
+      <div class="opt" data-kb2="美式键盘"><span class="radio"></span><div><div class="opt__t" data-i18n="kb_us">美式键盘</div><div class="opt__d" data-i18n="kb_us_d">英语（美国）</div></div></div>
+    </div>
+    <div class="oobe-foot">
+      <div class="right"><button class="btn primary" data-go="network" data-enter="1" data-i18n="btn_next">下一步</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OOBE：网络 ===== -->
+<section class="screen oobe" id="s-network">
+  <div class="oobe-card">
+    <h1 data-i18n="oobe_net_title">让我们将你连接到网络</h1>
+    <p class="sub" data-i18n="oobe_net_sub">连接后即可使用 Microsoft 账户、应用商店和云服务。选择一个可用的无线网络。</p>
+    <div id="wifiList">
+      <div class="wifi" data-ssid="HUAWEI-8F2C" data-lock="1">
+        <div class="wifi__l">
+          <span class="wifi__bars"><i></i><i></i><i></i><i></i></span>
+          <div><div>HUAWEI-8F2C</div><div class="wifi__meta" data-i18n="net_sec">安全 · WPA2</div></div>
+        </div>
+        <span class="wifi__meta" data-i18n="net_str">信号强</span>
+      </div>
+      <div class="wifi" data-ssid="TP-LINK_5G" data-lock="1">
+        <div class="wifi__l">
+          <span class="wifi__bars"><i></i><i></i><i></i><i></i></span>
+          <div><div>TP-LINK_5G</div><div class="wifi__meta" data-i18n="net_sec">安全 · WPA2</div></div>
+        </div>
+        <span class="wifi__meta" data-i18n="net_good">信号良好</span>
+      </div>
+      <div class="wifi" data-ssid="ChinaNet-Guest">
+        <div class="wifi__l">
+          <span class="wifi__bars"><i></i><i></i><i></i><i></i></span>
+          <div><div>ChinaNet-Guest</div><div class="wifi__meta" data-i18n="net_open">开放网络</div></div>
+        </div>
+        <span class="wifi__meta" data-i18n="net_fair">信号一般</span>
+      </div>
+    </div>
+    <div class="wifi-status" id="wifiStatus"></div>
+    <div class="wifi-scan-row">
+      <button class="link" id="wifiScan" data-i18n="wifi_scan">重新扫描</button>
+    </div>
+    <div class="oobe-foot">
+      <button class="link" data-go="limited" data-i18n="oobe_no_net">我没有 Internet 连接</button>
+      <div class="right"><button class="btn primary" id="netNext" data-enter="1" data-go="hello" disabled data-i18n="btn_next">下一步</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== OOBE：受限设置 ===== -->
+<section class="screen oobe" id="s-limited">
+  <div class="oobe-card">
+    <h1 data-i18n="limited_title">受限设置</h1>
+    <p class="sub" data-i18n="limited_sub">你当前未连接到 Internet。你可以继续执行受限设置，稍后再连接网络。部分功能（如 Microsoft Store 和云同步）在联网前不可用。</p>
+    <div class="oobe-warn" data-i18n="limited_warn">继续执行受限设置后，你需要使用本地账户登录此设备。</div>
+    <div class="oobe-foot">
+      <button class="link" data-go="network" data-i18n="btn_back">上一步</button>
+      <div class="right"><button class="btn primary" data-go="device" data-i18n="limited_continue">继续执行受限设置</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0：启动系统检查 ===== -->
+<section class="screen" id="s-bootcheck">
+  <div class="dialog">
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="boot_check">检查系统要求</h1>
+      <p class="dlg-sub" data-i18n="boot_checking">正在检查你的电脑...</p>
+      <div id="bootCheck" style="margin-top:16px; display:flex; flex-direction:column; gap:10px;">
+        <div class="boot-item"><b data-i18n="boot_mincpu">CPU：需要 2 核 1 GHz+</b><span class="bi-ic">✓</span></div>
+        <div class="boot-item"><b data-i18n="boot_minram">内存：需要 4 GB</b><span class="bi-ic">✓</span></div>
+        <div class="boot-item"><b data-i18n="boot_minstor">存储：需要 64 GB 可用空间</b><span class="bi-ic">✓</span></div>
+        <div class="boot-item"><b data-i18n="boot_secure">安全启动：已启用 ✓</b><span class="bi-ic">✓</span></div>
+        <div class="boot-item"><b data-i18n="boot_tpm">TPM 2.0：已启用 ✓</b><span class="bi-ic">✓</span></div>
+      </div>
+      <div id="bootPass" style="margin-top:16px; display:none;">
+        <div style="color:#0f7b3f; font-weight:600; font-size:14px;" data-i18n="boot_pass">✓ 电脑满足 Windows 11 的要求</div>
+        <div class="dlg-sub" style="margin-top:4px;" data-i18n="boot_pass_desc">一切就绪，可以继续安装。</div>
+        <div class="speed-pick">
+          <b data-i18n="speed_title">安装速度</b>
+          <div class="speed-chips" id="speedChips">
+            <button class="chip on" data-speed="standard" data-i18n="speed_standard">标准（真实体验）</button>
+            <button class="chip" data-speed="fast" data-i18n="speed_fast">快速</button>
+            <button class="chip" data-speed="demo" data-i18n="speed_demo">演示</button>
+          </div>
+          <div class="speed-hint" data-i18n="speed_hint">选择安装过程的模拟速度。</div>
+        </div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" id="scanOpen" data-i18n="scan_detail">查看详细报告</button>
+      <div class="spacer"></div>
+      <button class="btn" id="bootSkip" data-go="lang" data-i18n="btn_next">下一步</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0：安装进度（增强版） ===== -->
+<section class="screen" id="s-install" style="display:flex; align-items:center; justify-content:center;">
+  <div class="install">
+    <div class="install__brand">
+      <span class="logo"><i></i><i></i><i></i><i></i></span>
+      <span data-i18n="inst_brand">Windows 11</span>
+    </div>
+    <div class="pct"><span id="instPct">0</span><em>%</em></div>
+    <div class="bar"><i id="instBar"></i></div>
+    <div class="install__stage" id="instStage" data-i18n="inst_stage_prep">准备安装程序</div>
+    <div class="install__hint" data-i18n-html="inst_hint">正在安装到 <span id="instTarget">主分区</span> · 请不要关闭你的计算机。</div>
+    <!-- v7.0：安装信息栏 -->
+    <div id="instInfoBar" style="display:none; margin-top:22px; font-size:11.5px; color:#3d4a58; display:flex; gap:28px; justify-content:center;">
+      <div><b data-i18n="inst_speed">速度</b> <span id="instSpeed">—</span></div>
+      <div><b data-i18n="inst_used">已用时间</b> <span id="instUsed">00:00</span></div>
+      <div><b data-i18n="inst_remain">剩余时间</b> <span id="instRemain">—</span></div>
+    </div>
+    <!-- v10.0：性能监视器 -->
+    <div class="perf" id="instPerf" style="display:none;"></div>
+    <div style="margin-top:14px; display:flex; gap:10px; justify-content:center; align-items:center;">
+      <button class="btn" id="instPause" style="min-width:96px;" disabled data-i18n="inst_pause">暂停</button>
+      <button class="btn" id="instCancel" style="min-width:96px;" disabled data-i18n="inst_cancel">取消</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0：安装错误页 ===== -->
+<section class="screen" id="s-installerr">
+  <div class="dialog" style="max-width:560px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="err_title">安装遇到了问题</div>
+    </div>
+    <div class="dialog__body" style="text-align:center; padding-top:10px;">
+      <div style="width:64px; height:64px; margin:6px auto 10px; border-radius:50%; background:#ffe8e8; display:flex; align-items:center; justify-content:center; color:#c42b1c; font-size:28px; font-weight:700;">!</div>
+      <h1 id="errTitle" class="dlg-h" style="font-size:20px;"></h1>
+      <p class="dlg-sub" id="errDesc"></p>
+      <div id="errCode" style="margin:18px auto; padding:10px 16px; background:rgba(0,0,0,.05); border-radius:5px; font-family:Consolas,monospace; font-size:13px; letter-spacing:.5px; max-width:280px;"></div>
+      <div style="margin-top:10px; text-align:left; font-size:12.5px;">
+        <b data-i18n="err_recommend">推荐操作</b>
+        <ul style="margin:6px 0 0 18px; color:#5a5a5a; line-height:1.8;">
+          <li data-i18n="err_recommend_1">检查安装介质是否损坏</li>
+          <li data-i18n="err_recommend_2">确认硬盘没有坏扇区</li>
+          <li data-i18n="err_recommend_3">重新启动安装程序并以管理员身份运行</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" id="errDump" data-i18n="err_dump">查看错误日志</button>
+      <div class="spacer"></div>
+      <button class="btn" id="errCustom" data-i18n="err_custom">返回自定义安装</button>
+      <button class="btn primary" id="errRetry" data-i18n="err_try_again">重试安装</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0：Windows Hello PIN ===== -->
+<section class="screen oobe" id="s-hello">
+  <div class="oobe-card">
+    <h1 data-i18n="hello_pin_create">创建 PIN</h1>
+    <p class="sub" data-i18n="hello_pin_desc">你的 PIN 仅与此设备关联，比密码更安全。点击确定后即可继续。</p>
+    <div class="fld">
+      <label class="fld__label" for="helloPin" data-i18n="hello_pin_ph">输入 PIN</label>
+      <input class="inp mono" id="helloPin" type="text" inputmode="numeric" maxlength="20" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="fld">
+      <label class="fld__label" for="helloPin2" data-i18n="hello_pin_retype">再次输入 PIN</label>
+      <input class="inp mono" id="helloPin2" type="text" inputmode="numeric" maxlength="20" autocomplete="off" spellcheck="false">
+    </div>
+    <div id="helloErr" class="oobe-warn" style="display:none;"></div>
+    <div class="oobe-foot">
+      <button class="link" data-go="face" id="helloFace" data-i18n="face_title">使用面部识别</button>
+      <button class="link" data-go="cloud" id="helloSkip" data-i18n="hello_skip_warn">跳过（不推荐）</button>
+      <div class="right"><button class="btn primary" id="helloNext" data-enter="1" disabled data-i18n="hello_pin_next">确定</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0：OneDrive 云备份 ===== -->
+<section class="screen oobe" id="s-cloud">
+  <div class="oobe-card">
+    <h1 data-i18n="cloud_title">让你的文件、设置和 Microsoft Store 应用在所有设备上跟随你</h1>
+    <p class="sub" data-i18n="cloud_desc">登录 Microsoft 账户以启用 OneDrive 和云同步。</p>
+    <div class="cloud-box">
+      <div class="cloud-item"><div class="cloud-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#v14-folder"/></svg></div><div><b data-i18n="cloud_files">自动保存文件到 OneDrive</b></div></div>
+      <div class="cloud-item"><div class="cloud-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#v14-settings"/></svg></div><div><b data-i18n="cloud_settings">跨设备同步设置</b></div></div>
+      <div class="cloud-item"><div class="cloud-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#v14-store"/></svg></div><div><b data-i18n="cloud_apps">自动还原 Microsoft Store 应用</b></div></div>
+    </div>
+    <div class="oobe-foot">
+      <button class="link" data-go="updatesetup" data-i18n="hello_skip">跳过</button>
+      <div class="right"><button class="btn primary" data-go="updatesetup" data-i18n="cloud_signin">登录 Microsoft 账户</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0：安装完成庆祝页（v8.0 增加安装摘要） ===== -->
+<section class="screen oobe" id="s-done">
+  <div class="oobe-card" style="text-align:center;">
+    <div class="done-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#v14-check"/></svg></div>
+    <h1 data-i18n="done_title">一切就绪</h1>
+    <p class="sub" data-i18n="done_desc">Windows 11 已成功安装并准备好使用。</p>
+    <div style="margin-top:12px; font-size:14px; color:#4a5568;"><span id="doneName">Administrator</span> · <span data-i18n="done_hint">建议先查看“开始”菜单，或者打开 Microsoft Store 安装喜欢的应用。</span></div>
+    <div class="sum-card">
+      <div class="sum-head" data-i18n="sum_title">安装摘要</div>
+      <div class="sum-grid">
+        <div><span data-i18n="sum_edition">版本</span><b id="sumEdition">—</b></div>
+        <div><span data-i18n="sum_device">设备名称</span><b id="sumDevice">—</b></div>
+        <div><span data-i18n="sum_partition">安装位置</span><b id="sumPartition">—</b></div>
+        <div><span data-i18n="sum_duration">总耗时</span><b id="sumDuration">—</b></div>
+      </div>
+    </div>
+    <div class="oobe-foot" style="justify-content:center; gap:10px;">
+      <button class="btn" id="v15Report"><span data-i18n="report_btn">导出安装报告</span></button>
+      <button class="btn primary" data-go="desktop" data-i18n="done_start">开始使用</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0 特大更新：版本功能对比表 ===== -->
+<section class="screen" id="s-compare">
+  <div class="dialog dialog--wide">
+    <div class="dialog__bar">
+      <div class="dialog__title">Windows 11 安装程序</div>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="compare_title">版本功能对比</h1>
+      <p class="dlg-sub">查看不同版本的功能差异，帮助你选择最适合的版本。</p>
+      <div class="cmp-table">
+        <div class="cmp-row cmp-head">
+          <div class="cmp-cmp-f" data-i18n="compare_feature">功能</div>
+          <div class="cmp-cmp-h" data-i18n="compare_home">家庭版</div>
+          <div class="cmp-cmp-p" data-i18n="compare_pro">专业版</div>
+          <div class="cmp-cmp-e" data-i18n="compare_ent">企业版</div>
+          <div class="cmp-cmp-ed" data-i18n="compare_edu">教育版</div>
+        </div>
+        <div class="cmp-row"><div data-i18n="feat_desktop">全新桌面与开始菜单</div><span>✓</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_snap">贴靠布局与任务视图</div><span>✓</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_store">Microsoft Store</div><span>✓</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_sandbox">Windows Sandbox</div><span>—</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_remote">远程桌面主机</div><span>—</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_hyperv">Hyper-V 虚拟机</div><span>—</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_bitlocker">BitLocker 设备加密</div><span>—</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_defender">Windows Defender 应用控制</div><span>—</span><span>—</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_mgmt">移动设备管理 (MDM)</div><span>—</span><span>—</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_business">Microsoft 365 商业版支持</div><span>—</span><span>✓</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_assigned">分配访问权限</div><span>—</span><span>—</span><span>✓</span><span>✓</span></div>
+        <div class="cmp-row"><div data-i18n="feat_longterm">长期服务通道 (LTSC)</div><span>—</span><span>—</span><span>✓</span><span>—</span></div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="btn" data-go="edition" data-i18n="compare_back">返回选择</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0 特大更新：网络连接检测过渡页 ===== -->
+<section class="screen oobe" id="s-netcheck">
+  <div class="oobe-card oobe-wait">
+    <div class="wait-spin"></div>
+    <h1 data-i18n="net_checking">正在检查网络连接...</h1>
+    <p class="sub" id="netcheckSub" data-i18n="net_checking">检测 Wi-Fi 和以太网连接，请稍候。</p>
+  </div>
+</section>
+
+<!-- ===== v7.0 特大更新：连接设备 ===== -->
+<section class="screen oobe" id="s-connect">
+  <div class="oobe-card">
+    <h1 data-i18n="connect_title">连接你的设备</h1>
+    <p class="sub" data-i18n="connect_desc">现在连接手机、打印机或其他设备，或稍后在设置中添加。</p>
+    <div class="connect-grid">
+      <div class="connect-card" id="connectPhone">
+        <div class="connect-ic">📱</div>
+        <b data-i18n="connect_phone">连接 Android 或 iPhone</b>
+      </div>
+      <div class="connect-card" id="connectPrinter">
+        <div class="connect-ic">🖨️</div>
+        <b data-i18n="connect_printer">添加打印机或扫描仪</b>
+      </div>
+    </div>
+    <div class="oobe-foot">
+      <button class="link" data-go="bloat" data-i18n="connect_skip">稍后再说</button>
+      <div class="right"><button class="btn primary" data-go="bloat">下一步</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v7.0 特大更新：导入安装配置 ===== -->
+<section class="screen" id="s-hist">
+  <div class="dialog">
+    <div class="dialog__body" style="padding:28px 32px;">
+      <h1 class="dlg-h" data-i18n="hist_title">导入安装配置</h1>
+      <p class="dlg-sub" data-i18n="hist_desc">从上次的安装中恢复设置，快速跳过配置步骤。</p>
+      <div id="histList" style="margin-top:16px;"></div>
+    </div>
+    <div class="dialog__foot">
+      <button class="btn" data-go="key" data-i18n="hist_skip">手动配置</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="histRestoreBtn" disabled data-i18n="hist_restore">恢复此配置</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v8.1：启动欢迎页（立即安装 / 修复计算机 / 导入配置） ===== -->
+<section class="screen dark" id="s-welcome">
+  <div class="welcome">
+    <div class="welcome__center">
+      <svg class="welcome__logo" viewBox="0 0 64 64" aria-hidden="true">
+        <g fill="#ffffff"><rect x="2" y="2" width="27" height="27" rx="1.5"/><rect x="35" y="2" width="27" height="27" rx="1.5"/><rect x="2" y="35" width="27" height="27" rx="1.5"/><rect x="35" y="35" width="27" height="27" rx="1.5"/></g>
+      </svg>
+      <h1 data-i18n="welcome_title">Windows 11 安装程序</h1>
+      <p class="welcome__sub" data-i18n="welcome_sub">欢迎使用 Windows 11 安装程序。你可以立即开始安装，或先修复这台计算机。</p>
+      <button class="btn primary welcome__install" id="welcomeInstall" data-i18n="welcome_install">立即安装</button>
+      <div class="welcome__links">
+        <button class="link" id="welcomeRepair" data-i18n="welcome_repair">修复计算机</button>
+      </div>
+    </div>
+    <div class="welcome__foot">
+      <span data-i18n="welcome_foot">版权所有 © Microsoft Corporation。保留所有权利。</span>
+      <span class="welcome__ver">v12.0</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v8.1：系统还原点创建 ===== -->
+<section class="screen" id="s-restore">
+  <div class="dialog" style="max-width:520px;">
+    <div class="dialog__bar">
+      <div class="dialog__title">Windows 11 安装程序</div>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="restore_title">创建系统还原点</h1>
+      <p class="dlg-sub" data-i18n="restore_desc">建议在安装前创建还原点。如果安装失败或系统出现问题，你可以将电脑还原到当前状态。</p>
+      <div class="switch-row" id="restoreToggleRow" style="margin-top:8px;">
+        <div class="txt"><b data-i18n="restore_toggle">安装前创建系统还原点（推荐）</b></div>
+        <div class="switch on" id="restoreToggle"></div>
+      </div>
+      <div id="restoreProg" style="margin-top:18px; display:none;">
+        <div class="restore-bar"><i id="restoreBar"></i></div>
+        <div class="restore-status" id="restoreStatus">正在创建还原点“安装前”...</div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" id="restoreSkip" data-i18n="restore_skip">跳过</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="restoreNext" data-enter="1" disabled data-i18n="restore_ok">开始安装</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v8.1：设备加密（BitLocker） ===== -->
+<section class="screen oobe" id="s-encrypt">
+  <div class="oobe-card" style="max-width:620px;">
+    <h1 data-i18n="encrypt_title">设备加密</h1>
+    <p class="sub" data-i18n="encrypt_desc">BitLocker 设备加密可以帮助保护你的文件，防止他人在丢失或被盗的设备上访问你的数据。</p>
+    <div class="switch-row" data-access="bitlocker" style="margin-top:6px;">
+      <div class="txt"><b data-i18n="encrypt_toggle">为此设备启用 BitLocker 设备加密</b></div>
+      <div class="switch on" id="encryptToggle"></div>
+    </div>
+    <div class="encrypt-state" id="encryptState" data-i18n="encrypt_on">已开启 · 将使用 XTS-AES 128 位加密</div>
+    <button class="link" id="encryptMore" data-i18n="encrypt_more">了解更多</button>
+    <div class="encrypt-detail" id="encryptDetail" style="display:none;" data-i18n="encrypt_detail">设备加密使用受信任的平台模块（TPM）安全地保管恢复密钥。</div>
+    <div class="oobe-foot">
+      <button class="link" id="encryptBackup" data-i18n="encrypt_backup">备份恢复密钥到 Microsoft 账户</button>
+      <div class="right"><button class="btn primary" data-go="access" data-enter="1" data-i18n="btn_next">下一步</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v8.1：8.1 新功能 ===== -->
+<section class="screen" id="s-whatsnew">
+  <div class="dialog dialog--wide">
+    <div class="dialog__bar">
+      <div class="dialog__title">Windows 11 安装程序</div>
+      <span class="ver-tag" id="wnVerTag">21.0</span>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="wn21_title">21.0 有什么新功能</h1>
+      <p class="dlg-sub" data-i18n="wn_desc21">21.0 让邮件真正可用：通过 SMTP 真实发送邮件，支持账户配置、连接测试与 IMAP 收件箱同步，发送结果如实反馈。</p>
+      <div class="wn-group" data-i18n="wn_v21">21.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_smtp">真实邮件发送</b><span data-i18n="wn_smtp_d">写邮件后通过你自己的 SMTP 服务器真正投递，服务器确认后才进入已发送，不再只是演示动画。</span></div>
+      <div class="wn-item"><b data-i18n="wn_mailcfg">账户配置与连接测试</b><span data-i18n="wn_mailcfg_d">内置 QQ、163、Gmail、Outlook 常见配置，支持自定义服务器与加密方式，一键测试连接是否可用。</span></div>
+      <div class="wn-item"><b data-i18n="wn_imap">IMAP 收件箱同步</b><span data-i18n="wn_imap_d">同步真实收件箱邮件到邮件应用，保留发件人、主题与正文，可随时刷新。</span></div>
+      <div class="wn-item"><b data-i18n="wn_mailstat">真实状态反馈</b><span data-i18n="wn_mailstat_d">未配置、发送中、发送成功与失败原因都如实显示，认证失败、网络错误直接给出提示。</span></div>
+      <h1 class="dlg-h" data-i18n="wn201_title">20.1 有什么新功能</h1>
+      <p class="dlg-sub" data-i18n="wn_desc201">20.1 让安装时设置的密码与 PIN 真正生效：锁屏需要验证凭据才能进入桌面，并可在设置中随时更改。</p>
+      <div class="wn-group" data-i18n="wn_v201">20.1 新增</div>
+      <div class="wn-item"><b data-i18n="wn_cred_pass">密码登录</b><span data-i18n="wn_cred_pass_d">安装时设置的本地账户密码会在锁屏生效，输入错误会提示重试，输入正确才进入桌面。</span></div>
+      <div class="wn-item"><b data-i18n="wn_cred_pin">PIN 登录</b><span data-i18n="wn_cred_pin_d">Windows Hello PIN 现在会被保存，锁屏默认使用 PIN 登录，可随时切换回密码。</span></div>
+      <div class="wn-item"><b data-i18n="wn_cred_opt">登录选项管理</b><span data-i18n="wn_cred_opt_d">设置 &gt; 账户 &gt; 登录选项中查看凭据状态，更改或清除密码与 PIN。</span></div>
+      <h1 class="dlg-h" data-i18n="wn20_title">20.0 有什么新功能</h1>
+      <p class="dlg-sub" data-i18n="wn_desc20">20.0 补齐了捕获、安全与连接能力：截图工具、Windows 安全中心、OneDrive 与地图，并新增附近共享、移动热点和录音机。</p>
+      <div class="wn-group" data-i18n="wn_v20">20.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_snip">截图工具</b><span data-i18n="wn_snip_d">支持矩形、窗口与全屏三种捕获模式，可选 3 秒延迟，捕获后即时出现在最近截图画廊，可一键复制或共享。</span></div>
+      <div class="wn-item"><b data-i18n="wn_security">Windows 安全中心</b><span data-i18n="wn_security_d">统一查看病毒防护、账户保护、防火墙、设备安全与应用控制，一键快速扫描并带进度与结果反馈。</span></div>
+      <div class="wn-item"><b data-i18n="wn_onedrive">OneDrive</b><span data-i18n="wn_onedrive_d">查看同步状态与存储空间用量，暂停或恢复同步，浏览最近同步的文件并按需释放空间。</span></div>
+      <div class="wn-item"><b data-i18n="wn_maps">地图</b><span data-i18n="wn_maps_d">搜索地点并以动画图钉定位，缩放地图、切换路况图层，从收藏夹快速跳转到常用位置。</span></div>
+      <div class="wn-item"><b data-i18n="wn_nearby">附近共享</b><span data-i18n="wn_nearby_d">快捷设置一键开启，自动发现附近设备，选择设备即可发送并显示传输进度。</span></div>
+      <div class="wn-item"><b data-i18n="wn_hotspot">移动热点</b><span data-i18n="wn_hotspot_d">在电脑上共享 Internet 连接，查看网络名称、密码、频段与已连接设备。</span></div>
+      <div class="wn-item"><b data-i18n="wn_recorder">录音机</b><span data-i18n="wn_recorder_d">录制声音并显示实时波形，录音自动保存到列表，可随时回放。</span></div>
+      <h1 class="dlg-h" data-i18n="wn19_title">19.0 有什么新功能</h1>
+      <p class="dlg-sub" data-i18n="wn_desc19">19.0 补齐了输入与辅助能力：语音输入、表情符号面板、颜色滤镜与游戏栏，并新增电源管理、系统还原和手机连接。</p>
+      <div class="wn-group" data-i18n="wn_v19">19.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_voice">语音输入</b><span data-i18n="wn_voice_d">快捷设置一键唤醒，浮动面板显示实时听写，文字自动写入当前光标位置。</span></div>
+      <div class="wn-item"><b data-i18n="wn_emoji">表情符号面板</b><span data-i18n="wn_emoji_d">按分类浏览表情、手势与符号，点击即插入正在编辑的输入框，并保留最近使用。</span></div>
+      <div class="wn-item"><b data-i18n="wn_filter">颜色滤镜</b><span data-i18n="wn_filter_d">为整个桌面套用灰度、反色或色盲辅助滤镜，随时切换并即时生效。</span></div>
+      <div class="wn-item"><b data-i18n="wn_power">电源和电池</b><span data-i18n="wn_power_d">查看电量与预计续航，切换最佳性能、平衡与节能三种电源模式，并查看最近七天用量。</span></div>
+      <div class="wn-item"><b data-i18n="wn_restore">系统还原</b><span data-i18n="wn_restore_d">创建还原点，选择任一还原点即可回滚系统，过程带进度动画与完成提示。</span></div>
+      <div class="wn-item"><b data-i18n="wn_gamebar">游戏栏</b><span data-i18n="wn_gamebar_d">叠加层实时显示帧率、CPU、GPU 与显存占用，支持截图与录制计时。</span></div>
+      <div class="wn-item"><b data-i18n="wn_phone">手机连接</b><span data-i18n="wn_phone_d">在电脑上查看手机短信与照片，收发消息并同步通知。</span></div>
+      <h1 class="dlg-h" data-i18n="wn18_title">18.0 有什么新功能</h1>
+      <p class="dlg-sub" data-i18n="wn_desc18">18.0 把桌面变成真正可用的工作空间：新增 Windows 更新、便笺、专注会话与投影，并补齐实时字幕、放大镜与可配置小组件等辅助功能。</p>
+      <div class="wn-group" data-i18n="wn_v18">18.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_update">Windows 更新</b><span data-i18n="wn_update_d">独立的更新中心，支持检查更新、下载与安装进度、更新历史，安装后在桌面显示待重启横幅，重启即完成升级。</span></div>
+      <div class="wn-item"><b data-i18n="wn_sticky">便笺</b><span data-i18n="wn_sticky_d">桌面上可拖拽的彩色便笺，支持新建、换色、删除与置顶，内容自动保存。</span></div>
+      <div class="wn-item"><b data-i18n="wn_captions">实时字幕</b><span data-i18n="wn_captions_d">快捷设置一键开启，屏幕底部显示模拟实时转写字幕，可调整位置与字号。</span></div>
+      <div class="wn-item"><b data-i18n="wn_magnifier">放大镜</b><span data-i18n="wn_magnifier_d">全屏缩放跟随光标，浮动控制条可调节 100%–400% 缩放比例，辅助查看细节。</span></div>
+      <div class="wn-item"><b data-i18n="wn_widgets2">可配置小组件</b><span data-i18n="wn_widgets2_d">小组件面板支持添加、移除与排序，新增照片、邮件、待办、世界时钟等卡片。</span></div>
+      <div class="wn-item"><b data-i18n="wn_focus2">专注会话</b><span data-i18n="wn_focus2_d">15/30/60 分钟计时会话，自动开启免打扰，完成后弹出庆祝并计入今日成果。</span></div>
+      <div class="wn-item"><b data-i18n="wn_project">投影与多屏幕</b><span data-i18n="wn_project_d">Win+P 风格投影面板，四种模式切换，扩展或仅第二屏幕时显示可拖动的第二屏幕预览。</span></div>
+      <p class="dlg-sub" data-i18n="wn_desc17">17.0 带来了 Copilot 智能助手，并把桌面环境的真实感又推进了一大步。</p>
+      <div class="wn-group" data-i18n="wn_v17">17.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_copilot">Copilot 智能助手</b><span data-i18n="wn_copilot_d">任务栏一键唤出右侧助手面板，能打开应用、切换主题、查询天气、起草邮件，支持建议问题与打字机式回复。</span></div>
+      <div class="wn-item"><b data-i18n="wn_recent">开始菜单推荐</b><span data-i18n="wn_recent_d">「推荐」区域动态显示最近使用的应用与最近打开的文件，点击即可直接打开。</span></div>
+      <div class="wn-item"><b data-i18n="wn_ctx2">桌面右键菜单 2.0</b><span data-i18n="wn_ctx2_d">桌面空白处右键新增查看、排序方式、新建子菜单；桌面图标右键支持打开、固定、重命名与删除。</span></div>
+      <div class="wn-item"><b data-i18n="wn_snap2">贴靠布局智能填充</b><span data-i18n="wn_snap2_d">把窗口贴靠到一侧后，自动列出其余窗口供你选择并填充到剩余区域。</span></div>
+      <div class="wn-item"><b data-i18n="wn_tv2">任务视图 2.0</b><span data-i18n="wn_tv2_d">虚拟桌面缩略图显示独立壁纸，可重命名桌面，每个桌面能设置不同壁纸并随切换即时生效。</span></div>
+      <div class="wn-item"><b data-i18n="wn_tray">系统托盘隐藏图标</b><span data-i18n="wn_tray_d">任务栏右侧新增隐藏图标展开按钮，可查看 OneDrive、安全中心等后台图标。</span></div>
+      <div class="wn-item"><b data-i18n="wn_boot">OEM 开机动画</b><span data-i18n="wn_boot_d">重启或关机时显示品牌 Logo 与启动转圈，再进入锁屏，流程更接近真实 Windows。</span></div>
+      <h1 class="dlg-h" data-i18n="wn16_title">16.0 有什么新功能</h1>
+      <p class="dlg-sub" data-i18n="wn_desc16">16.0 补充了邮件、日历与待办，并把个性化做到了可实时预览的程度。</p>
+      <div class="wn-group" data-i18n="wn_v16">16.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_mail">邮件应用重写</b><span data-i18n="wn_mail_d">收件箱、已发送、草稿与收藏四个文件夹，支持写信、校验、发送动画与自动回复。</span></div>
+      <div class="wn-item"><b data-i18n="wn_cal">日历</b><span data-i18n="wn_cal_d">月视图、今天高亮、逐日添加事件，事件会显示在日期格上。</span></div>
+      <div class="wn-item"><b data-i18n="wn_todo">待办</b><span data-i18n="wn_todo_d">添加、勾选、删除任务，按全部/未完成/已完成筛选。</span></div>
+      <div class="wn-item"><b data-i18n="wn_pers">个性化中心</b><span data-i18n="wn_pers_d">主题预设、强调色、壁纸、任务栏对齐、图标大小、标签、透明效果与界面密度，全部即时生效。</span></div>
+      <div class="wn-item"><b data-i18n="wn_prefs">个性化偏好持久化</b><span data-i18n="wn_prefs_d">所选主题与界面偏好会被保存，下次打开自动恢复。</span></div>
+      <h1 class="dlg-h" data-i18n="wn151_title">15.1 有什么新功能</h1>
+      <p class="dlg-sub" data-i18n="wn_desc151">15.1 是一个质量更新，修复问题并补齐细节。</p>
+      <div class="wn-group" data-i18n="wn_v151">15.1 更新</div>
+      <div class="wn-item"><b data-i18n="wn_quality">问题修复</b><span data-i18n="wn_quality_d">修复深色模式下设置文字不可读、任务栏图标反色与开关滑块越界的问题。</span></div>
+      <div class="wn-item"><b data-i18n="wn_tmstart">任务管理器启动项</b><span data-i18n="wn_tmstart_d">新增“启动”标签，查看开机启动项及其影响程度，可逐个启用或禁用。</span></div>
+      <div class="wn-item"><b data-i18n="wn_clipfix">剪贴板固定与删除</b><span data-i18n="wn_clipfix_d">常用片段可以固定到顶部，也可以单独删除某一条记录。</span></div>
+      <div class="wn-item"><b data-i18n="wn_ncempty">通知空状态</b><span data-i18n="wn_ncempty_d">有通知时不再显示“没有新通知”，清除后自动回到空状态。</span></div>
+      <div class="wn-group" data-i18n="wn_v15">20.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_tm">任务管理器</b><span data-i18n="wn_tm_d">查看应用与系统进程、实时 CPU / 内存曲线，并可直接结束任务。</span></div>
+      <div class="wn-item"><b data-i18n="wn_clip">剪贴板历史</b><span data-i18n="wn_clip_d">复制过的文本会被记录，随时取回并再次复制。</span></div>
+      <div class="wn-item"><b data-i18n="wn_storage">存储感知</b><span data-i18n="wn_storage_d">扫描临时文件、回收站与更新缓存，一键释放空间。</span></div>
+      <div class="wn-item"><b data-i18n="wn_focus">专注助手</b><span data-i18n="wn_focus_d">开启后暂停通知并显示倒计时，专注结束自动恢复。</span></div>
+      <div class="wn-item"><b data-i18n="wn_setsearch">设置搜索</b><span data-i18n="wn_setsearch_d">在设置窗口直接搜索页面名称，回车就能跳转。</span></div>
+      <div class="wn-item"><b data-i18n="wn_keys">键盘快捷键指南</b><span data-i18n="wn_keys_d">按住 Win 键或点击右下角版本号，查看常用快捷键。</span></div>
+      <div class="wn-item"><b data-i18n="wn_theme2">动态主题</b><span data-i18n="wn_theme2_d">按壁纸配色生成强调色，并根据时间自动切换深色或浅色。</span></div>
+      <div class="wn-item"><b data-i18n="wn_report">安装报告导出</b><span data-i18n="wn_report_d">完成页可把版本、设备、分区与耗时导出为 Markdown 文件。</span></div>
+      <div class="wn-item"><b data-i18n="wn_nc">通知中心清理</b><span data-i18n="wn_nc_d">一键清除全部通知，未读时任务栏显示小圆点。</span></div>
+      <div class="wn-group" data-i18n="wn_v14">14.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_rewrite">界面全面重写</b><span data-i18n="wn_rewrite_d">对话框、表单、安装页与 OOBE 页面采用全新的层次、圆角与光影体系。</span></div>
+      <div class="wn-item"><b data-i18n="wn_motion">全新动效系统</b><span data-i18n="wn_motion_d">弹簧缓动、交错入场、窗口缩放展开与页面交叉淡入，全部只使用 transform 与 opacity。</span></div>
+      <div class="wn-item"><b data-i18n="wn_icons">Fluent 图标包</b><span data-i18n="wn_icons_d">统一的双色调圆角图标，替换桌面、开始菜单、任务栏与窗口标题栏。</span></div>
+      <div class="wn-item"><b data-i18n="wn_perf">渲染性能优化</b><span data-i18n="wn_perf_d">降低毛玻璃模糊半径、限制重绘区域、事件节流并延后非关键任务，动画更稳定。</span></div>
+      <div class="wn-item"><b data-i18n="wn_dock">悬浮任务栏与悬停放大</b><span data-i18n="wn_dock_d">任务栏改为悬浮胶囊造型，指针靠近时图标会像 Dock 一样放大。</span></div>
+      <div class="wn-item"><b data-i18n="wn_wall">极光壁纸与指针视差</b><span data-i18n="wn_wall_d">多层极光缓慢流动，并随鼠标位置产生轻微视差与跟随光斑。</span></div>
+      <div class="wn-item"><b data-i18n="wn_still">精简动效选项</b><span data-i18n="wn_still_d">在“设置 &gt; 个性化”中可切换完整或精简动效，系统级减少动态效果同样生效。</span></div>
+      <div class="wn-group" data-i18n="wn_v11">11.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_image">安装镜像选择</b><span data-i18n="wn_image_d">在三个 Windows 镜像中选择，卡片展示内部版本、大小与发布日期。</span></div>
+      <div class="wn-item"><b data-i18n="wn_preflight">安装前检查清单</b><span data-i18n="wn_preflight_d">TPM、安全启动、处理器、内存等 7 项逐条检查并显示结果。</span></div>
+      <div class="wn-item"><b data-i18n="wn_driver">加载驱动程序</b><span data-i18n="wn_driver_d">磁盘页可加载 Intel RST / NVMe / USB 驱动，加载后出现新的分区。</span></div>
+      <div class="wn-item"><b data-i18n="wn_cmd">命令面板 Ctrl+K</b><span data-i18n="wn_cmd_d">键盘搜索并执行任意页面跳转、面板开关与导出操作。</span></div>
+      <div class="wn-item"><b data-i18n="wn_map">步骤地图</b><span data-i18n="wn_map_d">一屏列出所有页面，点击即可直接跳转，演示更方便。</span></div>
+      <div class="wn-item"><b data-i18n="wn_bench">安装耗时对比</b><span data-i18n="wn_bench_d">完成页对比本次安装与标准、演示档位的耗时差异。</span></div>
+      <div class="wn-item"><b data-i18n="wn_bsod">蓝屏模拟与故障注入</b><span data-i18n="wn_bsod_d">开启故障注入后，安装到 47% 会触发蓝屏并自动恢复。</span></div>
+      <div class="wn-item"><b data-i18n="wn_sysinfo">系统信息面板</b><span data-i18n="wn_sysinfo_d">查看模拟硬件规格、安装源、镜像与本次安装耗时。</span></div>
+      <div class="wn-item"><b data-i18n="wn_logexport">安装日志导出</b><span data-i18n="wn_logexport_d">把本次安装的完整日志导出为文本文件。</span></div>
+      <div class="wn-group" data-i18n="wn_v10">10.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_cp">安装助手：随步骤变化的智能建议</b><span data-i18n="wn_cp_d">右下角助手按钮会根据当前页面给出操作提示，并提供常用工具入口。</span></div>
+      <div class="wn-item"><b data-i18n="wn_perf">性能监视器：CPU / 磁盘 / 网络实时曲线</b><span data-i18n="wn_perf_d">安装页可展开性能面板，观察安装期间三类资源的占用变化。</span></div>
+      <div class="wn-item"><b data-i18n="wn_wifi2">Wi-Fi 扫描与密码连接</b><span data-i18n="wn_wifi2_d">OOBE 网络页支持重新扫描、发现新网络并输入网络安全密钥。</span></div>
+      <div class="wn-item"><b data-i18n="wn_cfg">安装配置导出 / 导入</b><span data-i18n="wn_cfg_d">把版本、设备名、分区与选项保存为 JSON，下一次一键复用。</span></div>
+      <div class="wn-item"><b data-i18n="wn_ach">成就系统：8 枚可解锁徽章</b><span data-i18n="wn_ach_d">完成安装、无人值守、面部识别等操作会解锁徽章并弹出提示。</span></div>
+      <div class="wn-item"><b data-i18n="wn_tl">安装时间线回放</b><span data-i18n="wn_tl_d">记录每一步的进入时间与停留时长，可完整回放整个安装过程。</span></div>
+      <div class="wn-item"><b data-i18n="wn_diag">故障诊断中心</b><span data-i18n="wn_diag_d">选择症状后自动执行三步检查，给出结论与修复方案。</span></div>
+      <div class="wn-item"><b data-i18n="wn_diskmap">磁盘分区布局图</b><span data-i18n="wn_diskmap_d">磁盘页顶部以彩色色块展示分区占用，点击即可选中分区。</span></div>
+      <div class="wn-group" data-i18n="wn_v81">8.1 新增</div>
+      <div class="wn-item"><b data-i18n="wn_welcome">启动欢迎页：立即安装、修复计算机、导入安装配置</b><span data-i18n="wn_welcome_d">还原真实的 Windows 安装程序入口，可跳过检查直接安装，也提供修复工具入口。</span></div>
+      <div class="wn-item"><b data-i18n="wn_restore">系统还原点：安装前自动创建，可随时回滚</b><span data-i18n="wn_restore_d">在开始安装前创建还原点，安装失败也能回到当前状态。</span></div>
+      <div class="wn-item"><b data-i18n="wn_encrypt">设备加密：BitLocker / XTS-AES 询问与说明</b><span data-i18n="wn_encrypt_d">在 OOBE 阶段询问是否启用 BitLocker 设备加密，并提供恢复密钥备份说明。</span></div>
+      <div class="wn-item"><b data-i18n="wn_title_progress">标题栏安装进度：安装时标题实时显示百分比</b><span data-i18n="wn_title_progress_d">切换到其他标签页也能看到安装进度。</span></div>
+      <div class="wn-item"><b data-i18n="wn_notif">通知中心：版本更新与安装完成通知</b><span data-i18n="wn_notif_d">点击任务栏时钟即可查看最新通知。</span></div>
+      <div class="wn-group" data-i18n="wn_v80">8.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_scan">系统兼容性报告：8 项硬件检测与评分</b><span data-i18n="wn_scan_d">在检查系统要求页可查看 CPU、内存、显卡、磁盘、TPM 等详细信息。</span></div>
+      <div class="wn-item"><b data-i18n="wn_access">辅助功能：讲述人、放大镜、高对比度与更大文字</b><span data-i18n="wn_access_d">在 OOBE 阶段选择辅助功能，预览框实时显示效果。</span></div>
+      <div class="wn-item"><b data-i18n="wn_update">Windows 更新检查：5 项更新逐个安装</b><span data-i18n="wn_update_d">联网后自动检查累积更新、驱动与 Defender 定义。</span></div>
+      <div class="wn-item"><b data-i18n="wn_log">实时安装日志：过滤、暂停、导出到 Temp</b><span data-i18n="wn_log_d">安装过程中随时查看内部日志，便于排查问题。</span></div>
+      <div class="wn-item"><b data-i18n="wn_dark">深色模式：一键切换整套安装程序主题</b><span data-i18n="wn_dark_d">右上角月亮按钮切换浅色/深色，偏好自动记忆。</span></div>
+      <div class="wn-item"><b data-i18n="wn_speed">安装速度档位：标准 / 快速 / 演示</b><span data-i18n="wn_speed_d">演示模式 8 秒完成安装，适合录屏展示。</span></div>
+      <div class="wn-item"><b data-i18n="wn_summary">安装摘要：版本、设备、位置与耗时，可导出报告</b><span data-i18n="wn_summary_d">安装完成后一键导出完整安装报告到 Temp 目录。</span></div>
+      <div class="wn-group" data-i18n="wn_v9">9.0 新增</div>
+      <div class="wn-item"><b data-i18n="wn_ua">无人值守安装：应答文件一键装完</b><span data-i18n="wn_ua_d">开启后自动选择版本、分区并应答全部 OOBE 页面，带进度提示条。</span></div>
+      <div class="wn-item"><b data-i18n="wn_src">安装源选择：ISO / USB / 网络</b><span data-i18n="wn_src_d">不同来源记录不同日志，影响安装准备阶段的提示。</span></div>
+      <div class="wn-item"><b data-i18n="wn_cl">磁盘清理工具：安装前释放空间</b><span data-i18n="wn_cl_d">扫描 6 类可清理文件，勾选后即时释放空间。</span></div>
+      <div class="wn-item"><b data-i18n="wn_face">Windows Hello 面部识别</b><span data-i18n="wn_face_d">扫描动画模拟人脸录入，成功后进入 PIN 设置。</span></div>
+      <div class="wn-item"><b data-i18n="wn_m2">Microsoft 账户两步验证</b><span data-i18n="wn_m2_d">邮箱 → 密码 → 6 位验证码的完整登录链路（演示环境任意 6 位）。</span></div>
+      <div class="wn-item"><b data-i18n="wn_bl">软件推荐页：OEM 预装软件勾选</b><span data-i18n="wn_bl_d">5 个推荐软件可自由勾选或全部跳过。</span></div>
+      <div class="wn-item"><b data-i18n="wn_ba">首次开机动画</b><span data-i18n="wn_ba_d">安装完成后首次进入桌面播放全屏启动动画。</span></div>
+      <div class="wn-item"><b data-i18n="wn_snd">系统音效</b><span data-i18n="wn_snd_d">使用 Web Audio 合成点击、错误与完成提示音，可在快速设置中开关。</span></div>
+      <div class="wn-item"><b data-i18n="wn_wv">系统信息与更新历史</b><span data-i18n="wn_wv_d">运行 winver 查看版本信息，更新历史记录一键查看。</span></div>
+      <div class="wn-item"><b data-i18n="wn_bm">双系统启动菜单</b><span data-i18n="wn_bm_d">重启时概率出现“选择操作系统”菜单，含 Windows 10 条目。</span></div>
+      <div class="wn-item"><b data-i18n="wn_notif9">动态通知推送</b><span data-i18n="wn_notif9_d">安装完成与更新就绪会实时推送到通知中心。</span></div>
+    </div>
+    <div class="dialog__foot">
+      <div class="spacer"></div>
+      <button class="btn primary" id="wnClose" data-i18n="wn9_close">关闭</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v9.0：安装源选择 ===== -->
+<section class="screen" id="s-source">
+  <div class="dialog" style="max-width:560px;">
+    <div class="dialog__bar">
+      <div class="dialog__title">Windows 11 安装程序</div>
+      <span class="ver-tag">9.0</span>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="src_title">选择安装源</h1>
+      <p class="dlg-sub" data-i18n="src_desc">选择本次安装使用的安装介质。不同来源会影响安装前的准备步骤。</p>
+      <div id="srcList" style="margin-top:14px;">
+        <div class="opt" data-src="iso">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="src_iso">ISO 镜像文件</div><div class="opt__d" data-i18n="src_iso_d">从挂载的 Windows11.iso 安装，速度最快</div></div>
+        </div>
+        <div class="opt" data-src="usb">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="src_usb">USB 闪存盘</div><div class="opt__d" data-i18n="src_usb_d">从 U 盘启动安装，适合全新设备</div></div>
+        </div>
+        <div class="opt" data-src="net">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="src_net">网络安装</div><div class="opt__d" data-i18n="src_net_d">从 Windows 安装服务器下载镜像，需要稳定网络</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" data-go="welcome" data-i18n="btn_back">上一步</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="srcNext" data-enter="1" disabled data-i18n="src_next">下一步</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v11.0：镜像选择 ===== -->
+<section class="screen" id="s-image">
+  <div class="dialog" style="max-width:600px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="setup_title">Windows 11 安装程序</div>
+      <span class="ver-tag">11.0</span>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="img_title">选择要安装的镜像</h1>
+      <p class="dlg-sub" data-i18n="img_desc">安装源中有多个 Windows 镜像。选择其中一个，安装程序会校验其版本与体系结构。</p>
+      <div id="imgList" style="margin-top:14px;">
+        <div class="opt" data-img="23h2">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="img_23h2">Windows 11 23H2</div><div class="opt__d" data-i18n="img_23h2_d">内部版本 22631 · 64 位 · 5.4 GB · 2023 年 10 月</div></div>
+        </div>
+        <div class="opt" data-img="24h2">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="img_24h2">Windows 11 24H2</div><div class="opt__d" data-i18n="img_24h2_d">内部版本 26100 · 64 位 · 6.1 GB · 2024 年 10 月</div></div>
+        </div>
+        <div class="opt" data-img="25h2">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="img_25h2">Windows 11 25H2</div><div class="opt__d" data-i18n="img_25h2_d">内部版本 26200 · 64 位 · 6.4 GB · 2026 年 9 月</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" data-go="source" data-i18n="btn_back">上一步</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="imgNext" data-enter="1" disabled data-i18n="img_next">下一步</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v11.0：安装前检查 ===== -->
+<section class="screen" id="s-preflight">
+  <div class="dialog" style="max-width:540px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="setup_title">Windows 11 安装程序</div>
+      <span class="ver-tag">11.0</span>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="pf_title">安装前检查</h1>
+      <p class="dlg-sub" data-i18n="pf_desc">安装程序会逐项检查这台电脑是否满足安装条件。</p>
+      <div class="pf-list" id="pfList">
+        <div class="pf-row" data-pf="tpm"><span class="pf-ic"></span><span class="pf-name" data-i18n="pf_tpm">受信任的平台模块 2.0</span><span class="pf-val" data-i18n="pf_checking">检查中…</span></div>
+        <div class="pf-row" data-pf="secureboot"><span class="pf-ic"></span><span class="pf-name" data-i18n="pf_secureboot">安全启动</span><span class="pf-val" data-i18n="pf_checking">检查中…</span></div>
+        <div class="pf-row" data-pf="cpu"><span class="pf-ic"></span><span class="pf-name" data-i18n="pf_cpu">处理器与指令集</span><span class="pf-val" data-i18n="pf_checking">检查中…</span></div>
+        <div class="pf-row" data-pf="ram"><span class="pf-ic"></span><span class="pf-name" data-i18n="pf_ram">物理内存</span><span class="pf-val" data-i18n="pf_checking">检查中…</span></div>
+        <div class="pf-row" data-pf="disk"><span class="pf-ic"></span><span class="pf-name" data-i18n="pf_disk">可用磁盘空间</span><span class="pf-val" data-i18n="pf_checking">检查中…</span></div>
+        <div class="pf-row" data-pf="power"><span class="pf-ic"></span><span class="pf-name" data-i18n="pf_power">电源与电池</span><span class="pf-val" data-i18n="pf_checking">检查中…</span></div>
+        <div class="pf-row" data-pf="net"><span class="pf-ic"></span><span class="pf-name" data-i18n="pf_net">网络连接</span><span class="pf-val" data-i18n="pf_checking">检查中…</span></div>
+      </div>
+      <p class="pf-done" id="pfDone" style="display:none;" data-i18n="pf_done">全部检查已完成</p>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" data-go="bootcheck" data-i18n="pf_skip">跳过检查</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="pfNext" data-enter="1" disabled data-i18n="pf_continue">继续安装</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v9.0：无人值守安装 ===== -->
+<section class="screen" id="s-unattend">
+  <div class="dialog" style="max-width:560px;">
+    <div class="dialog__bar">
+      <div class="dialog__title">Windows 11 安装程序</div>
+      <span class="ver-tag">9.0</span>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="ua_title">无人值守安装</h1>
+      <p class="dlg-sub" data-i18n="ua_desc">使用应答文件（unattend.xml）自动完成整个安装过程，无需逐步确认。</p>
+      <div class="ua-presets" id="uaPresets">
+        <div class="switch-row" data-ua="edition"><div class="txt"><b data-i18n="ua_edition">自动选择专业版</b><span data-i18n="ua_edition_d">跳过密钥与版本选择，直接使用 Windows 11 专业版</span></div><div class="switch on"></div></div>
+        <div class="switch-row" data-ua="key"><div class="txt"><b data-i18n="ua_key">跳过产品密钥</b><span data-i18n="ua_key_d">使用“我没有产品密钥”继续</span></div><div class="switch on"></div></div>
+        <div class="switch-row" data-ua="partition"><div class="txt"><b data-i18n="ua_partition">自动选择首个主分区</b><span data-i18n="ua_partition_d">跳过磁盘页面，直接安装到第一个主分区</span></div><div class="switch on"></div></div>
+        <div class="switch-row" data-ua="oobe"><div class="txt"><b data-i18n="ua_oobe">自动应答 OOBE</b><span data-i18n="ua_oobe_d">区域、账户、隐私等页面全部使用默认值</span></div><div class="switch on"></div></div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" data-go="welcome" data-i18n="btn_back">上一步</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="uaStart" data-enter="1" data-i18n="ua_start">开始无人值守安装</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v9.0：磁盘清理 ===== -->
+<section class="screen" id="s-cleanup">
+  <div class="dialog" style="max-width:560px;">
+    <div class="dialog__bar">
+      <div class="dialog__title">Windows 11 安装程序</div>
+      <span class="ver-tag">9.0</span>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="cl_title">磁盘清理</h1>
+      <p class="dlg-sub" data-i18n="cl_desc">安装前可以清理不必要的文件以释放磁盘空间。</p>
+      <div id="clList" style="margin-top:14px;"></div>
+      <div class="cl-total" id="clTotal" style="display:none;">
+        <span data-i18n="cl_total">可释放空间合计</span>
+        <b id="clTotalSize">0 MB</b>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" id="clSkip" data-i18n="cl_skip">暂不清理</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="clClean" disabled data-i18n="cl_clean">清理选中的文件</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v9.0：Windows Hello 面部识别 ===== -->
+<section class="screen oobe" id="s-face">
+  <div class="oobe-card" style="max-width:480px; text-align:center;">
+    <h1 data-i18n="face_title">Windows Hello 面部识别</h1>
+    <p class="sub" data-i18n="face_desc">请正对摄像头，保持光线充足，系统将自动完成识别。</p>
+    <div class="face-stage" id="faceStage">
+      <div class="face-ring"><i></i><i></i><i></i></div>
+      <div class="face-avatar">👤</div>
+    </div>
+    <div class="face-status" id="faceStatus" data-i18n="face_hint">演示环境不会调用真实摄像头</div>
+    <div class="oobe-foot" style="justify-content:center; gap:10px;">
+      <button class="btn" id="facePin" data-i18n="face_pin">改用 PIN</button>
+      <button class="btn primary" id="faceScan" data-enter="1" data-i18n="face_scan">开始扫描</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v9.0：Microsoft 账户两步验证 ===== -->
+<section class="screen oobe" id="s-msauth">
+  <div class="oobe-card" style="max-width:460px;">
+    <h1 data-i18n="m2_title">验证你的身份</h1>
+    <p class="sub" id="m2Desc">我们已向你的邮箱发送了一个验证码，请输入以继续。</p>
+    <div class="fld">
+      <label class="fld__label" for="m2Code" data-i18n="m2_code">验证码</label>
+      <input class="inp mono" id="m2Code" type="text" inputmode="numeric" maxlength="6" autocomplete="off" spellcheck="false" data-i18n-ph="m2_ph" placeholder="输入 6 位验证码">
+    </div>
+    <div id="m2Err" class="oobe-warn" style="display:none;"></div>
+    <div class="m2-hint" data-i18n="m2_hint">演示提示：任意输入 6 位数字即可通过</div>
+    <div class="oobe-foot">
+      <button class="link" data-go="msaccount" data-i18n="m2_back">返回</button>
+      <div class="spacer"></div>
+      <button class="link" id="m2Resend" data-i18n="m2_resend">重新发送</button>
+      <button class="btn primary" id="m2Verify" data-enter="1" disabled data-i18n="m2_verify">验证</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v9.0：软件推荐 ===== -->
+<section class="screen oobe" id="s-bloat">
+  <div class="oobe-card" style="max-width:560px;">
+    <h1 data-i18n="bl_title">为你推荐的软件</h1>
+    <p class="sub" data-i18n="bl_desc">以下软件由设备制造商推荐安装。你可以取消勾选不需要的项目。</p>
+    <div id="blList">
+      <div class="switch-row" data-bl="1"><div class="txt"><b data-i18n="bl_mcafee">McAfee 防病毒软件</b><span data-i18n="bl_mcafee_d">30 天试用版</span></div><div class="switch on"></div></div>
+      <div class="switch-row" data-bl="2"><div class="txt"><b data-i18n="bl_adobe">Adobe Acrobat Reader</b><span data-i18n="bl_adobe_d">PDF 阅读器</span></div><div class="switch on"></div></div>
+      <div class="switch-row" data-bl="3"><div class="txt"><b data-i18n="bl_video">视频播放器会员版</b><span data-i18n="bl_video_d">含 7 天会员体验</span></div><div class="switch"></div></div>
+      <div class="switch-row" data-bl="4"><div class="txt"><b data-i18n="bl_office">Microsoft 365 试用</b><span data-i18n="bl_office_d">1 个月免费试用</span></div><div class="switch on"></div></div>
+      <div class="switch-row" data-bl="5" style="border-bottom:0;"><div class="txt"><b data-i18n="bl_game">游戏平台加速器</b><span data-i18n="bl_game_d">新用户赠 100 小时</span></div><div class="switch"></div></div>
+    </div>
+    <p class="bl-note" data-i18n="bl_note">取消勾选可跳过安装，稍后可在 Microsoft Store 中手动安装。</p>
+    <div class="oobe-foot">
+      <button class="link" id="blSkipAll" data-i18n="bl_skip_all">全部跳过</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="blNext" data-enter="1" data-i18n="bl_install">安装选中项（3）</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v9.0：双系统启动菜单 ===== -->
+<section class="screen dark" id="s-bootmenu">
+  <div class="bootmenu">
+    <h1 data-i18n="bm_title">选择操作系统</h1>
+    <div class="bm-list" id="bmList">
+      <div class="bm-item on" data-os="win11">
+        <b data-i18n="bm_win11">Windows 11</b>
+        <span data-i18n="bm_win11_d">主操作系统</span>
+      </div>
+      <div class="bm-item" data-os="win10">
+        <b data-i18n="bm_win10">Windows 10</b>
+        <span data-i18n="bm_win10_d">次要操作系统（双系统）</span>
+      </div>
+    </div>
+    <p class="bm-timer" id="bmTimer">系统将在 10 秒后自动启动默认操作系统</p>
+    <p class="bm-note" data-i18n="bm_note">使用 ↑ ↓ 选择，Enter 确认</p>
+  </div>
+</section>
+
+<!-- ===== v9.0：首次开机动画 ===== -->
+<section class="screen dark" id="s-bootanim">
+  <div class="boot">
+    <svg class="boot__logo" viewBox="0 0 64 64" aria-hidden="true">
+      <g fill="#ffffff"><rect x="2" y="2" width="27" height="27" rx="1.5"/><rect x="35" y="2" width="27" height="27" rx="1.5"/><rect x="2" y="35" width="27" height="27" rx="1.5"/><rect x="35" y="35" width="27" height="27" rx="1.5"/></g>
+    </svg>
+    <div class="boot__spin"></div>
+    <div class="boot__msg" id="baMsg" data-i18n="ba_preparing">正在准备 Windows</div>
+    <div class="boot__hint" id="baHint" data-i18n="ba_hint">请不要关闭你的计算机</div>
+  </div>
+</section>
+
+<!-- ===== v9.0：无人值守安装状态条 ===== -->
+<div class="ua-strip" id="uaStrip">
+  <span class="ua-dot"></span>
+  <b data-i18n="ua_strip">无人值守安装中</b>
+  <span id="uaStep"></span>
+  <button class="link" id="uaPause">暂停</button>
+  <button class="link" id="uaStop" data-i18n="ua_skip_this">改为手动</button>
+</div>
+
+
+<!-- ===== v8.0 特大更新：系统兼容性详细报告 ===== -->
+<section class="screen" id="s-scan">
+  <div class="dialog dialog--wide">
+    <div class="dialog__bar">
+      <div class="dialog__title">Windows 11 安装程序</div>
+      <span class="ver-tag">8.0</span>
+    </div>
+    <div class="dialog__body">
+      <h1 class="dlg-h" data-i18n="scan_title">系统兼容性报告</h1>
+      <p class="dlg-sub" data-i18n="scan_desc">这是针对此电脑的详细硬件检测结果，完全满足 Windows 11 的要求。</p>
+      <div class="scan-score">
+        <b id="scanScore">98</b>
+        <span data-i18n="scan_score">兼容性评分</span>
+      </div>
+      <div class="scan-grid">
+        <div class="scan-item"><div class="si-ic">🧠</div><div><b data-i18n="scan_cpu">处理器</b><span data-i18n="scan_cpu_val">12th Gen Intel Core i7-12700H（14 核 / 20 线程 @ 2.30 GHz）</span></div></div>
+        <div class="scan-item"><div class="si-ic">🧩</div><div><b data-i18n="scan_ram">内存</b><span data-i18n="scan_ram_val">16 GB DDR4-3200（双通道）</span></div></div>
+        <div class="scan-item"><div class="si-ic">🎮</div><div><b data-i18n="scan_gpu">显卡</b><span data-i18n="scan_gpu_val">NVIDIA GeForce RTX 3060 Laptop / Intel Iris Xe 核显</span></div></div>
+        <div class="scan-item"><div class="si-ic">💾</div><div><b data-i18n="scan_disk">系统磁盘</b><span data-i18n="scan_disk_val">NVMe SSD 512 GB · SMART 健康度 96%</span></div></div>
+        <div class="scan-item"><div class="si-ic">🔐</div><div><b data-i18n="scan_tpm">受信任平台模块</b><span data-i18n="scan_tpm_val">TPM 2.0 · 已启用 · 规范版本 2.0</span></div></div>
+        <div class="scan-item"><div class="si-ic">🛡️</div><div><b data-i18n="scan_secureboot">安全启动</b><span data-i18n="scan_secureboot_val">已启用 · UEFI 固件</span></div></div>
+        <div class="scan-item"><div class="si-ic">🔋</div><div><b data-i18n="scan_battery">电池</b><span data-i18n="scan_battery_val">设计容量 70 Wh · 当前健康度 94%</span></div></div>
+        <div class="scan-item"><div class="si-ic">📶</div><div><b data-i18n="scan_net">网络适配器</b><span data-i18n="scan_net_val">Intel Wi-Fi 6E AX211 · 千兆以太网</span></div></div>
+      </div>
+      <div class="scan-tip">
+        <b data-i18n="scan_score">兼容性评分</b>
+        <span id="scanScoreVal" data-i18n="scan_score_val">98 / 100 · 完全兼容 Windows 11</span>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <div class="spacer"></div>
+      <button class="btn primary" data-go="bootcheck" data-i18n="scan_close">关闭</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v8.0 特大更新：辅助功能 ===== -->
+<section class="screen oobe" id="s-access">
+  <div class="oobe-card">
+    <h1 data-i18n="access_title">辅助功能</h1>
+    <p class="sub" data-i18n="access_desc">选择适合你的辅助功能，安装完成后随时可以在设置中更改。</p>
+    <div id="accessList">
+      <div class="switch-row" data-access="narrator"><div class="txt"><b data-i18n="access_narrator">讲述人</b><span data-i18n="access_narrator_d">朗读屏幕上的文字，帮助视障用户使用电脑。</span></div><div class="switch"></div></div>
+      <div class="switch-row" data-access="magnifier"><div class="txt"><b data-i18n="access_magnifier">放大镜</b><span data-i18n="access_magnifier_d">放大屏幕的一部分，让文字和图标更清晰。</span></div><div class="switch"></div></div>
+      <div class="switch-row" data-access="contrast"><div class="txt"><b data-i18n="access_contrast">高对比度</b><span data-i18n="access_contrast_d">增强屏幕元素的对比度，让内容更易辨认。</span></div><div class="switch"></div></div>
+      <div class="switch-row" data-access="bigtext"><div class="txt"><b data-i18n="access_bigtext">更大的文字</b><span data-i18n="access_bigtext_d">将系统文字放大 150%，减轻阅读负担。</span></div><div class="switch"></div></div>
+    </div>
+    <div class="access-preview" id="accessPreview">
+      <b data-i18n="access_preview">实时预览</b>
+      <p id="accessPreviewText" data-i18n="access_preview_text">这是预览文字，勾选左侧选项查看效果。</p>
+    </div>
+    <div class="oobe-foot">
+      <button class="link" data-go="connect" data-i18n="access_skip">跳过</button>
+      <div class="right"><button class="btn primary" data-go="connect" data-enter="1">下一步</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v8.0 特大更新：Windows 更新检查 ===== -->
+<section class="screen oobe" id="s-updatesetup">
+  <div class="oobe-card" style="max-width:660px;">
+    <h1 data-i18n="upd_title">正在检查更新</h1>
+    <p class="sub" id="updStatus" data-i18n="upd_checking">正在查找适用于你的设备的更新...</p>
+    <div class="upd-progress">
+      <div class="bar"><i id="updBar"></i></div>
+      <span id="updPct">0%</span>
+    </div>
+    <div class="upd-list" id="updList">
+      <div class="upd-item" data-upd="0"><span class="upd-ic">◌</span><span data-i18n="upd_item_cum">2026-11 适用于 Windows 11 的累积更新 (KB5040442)</span></div>
+      <div class="upd-item" data-upd="1"><span class="upd-ic">◌</span><span data-i18n="upd_item_net">.NET Framework 4.8.1 安全更新 (KB5040990)</span></div>
+      <div class="upd-item" data-upd="2"><span class="upd-ic">◌</span><span data-i18n="upd_item_def">Windows Defender 反病毒定义更新</span></div>
+      <div class="upd-item" data-upd="3"><span class="upd-ic">◌</span><span data-i18n="upd_item_drv">Intel 图形驱动程序 31.0.101.5333</span></div>
+      <div class="upd-item" data-upd="4"><span class="upd-ic">◌</span><span data-i18n="upd_item_edge">Microsoft Edge 安全更新 (KB5041095)</span></div>
+    </div>
+    <div class="oobe-foot">
+      <button class="link" id="updSkip" data-i18n="upd_skip">暂时跳过</button>
+      <div class="right"><button class="btn primary" id="updNext" data-enter="1" disabled data-i18n="upd_continue">继续</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v11.0：蓝屏模拟 ===== -->
+<section class="screen" id="s-bsod">
+  <div class="bsod__wrap">
+    <div class="bsod__face">:(</div>
+    <h2 data-i18n="bsod_title">你的设备遇到问题，需要重新启动。</h2>
+    <p data-i18n="bsod_desc">我们只收集某些错误信息，然后为你重新启动。</p>
+    <p class="bsod__code"><span data-i18n="bsod_code">停止代码：</span><b id="bsodCode">CRITICAL_PROCESS_DIED</b></p>
+    <div class="bsod__bar"><i id="bsodBar"></i></div>
+    <p class="bsod__pct" id="bsodPct">0%</p>
+    <p class="bsod__restart" id="bsodRestart" data-i18n="bsod_restart">正在重新启动…</p>
+    <p class="bsod__hint" data-i18n="bsod_hint">这是模拟蓝屏，仅用于演示，不会影响你的设备。</p>
+  </div>
+</section>
+
+<!-- ===== v10.0：故障诊断中心 ===== -->
+<section class="screen" id="s-diag">
+  <div class="dialog" style="max-width:600px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="diag_title">故障诊断中心</div>
+      <span class="ver-tag">10.0</span>
+    </div>
+    <div class="dialog__body">
+      <p class="dlg-sub" data-i18n="diag_desc">选择一个症状，安装程序会自动执行检查并给出结论与修复建议。</p>
+      <div id="diagSyms" style="margin-top:14px;">
+        <div class="opt" data-sym="1">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="diag_sym1">安装卡在某个百分比</div><div class="opt__d" data-i18n="diag_sym1d">进度长时间不变化</div></div>
+        </div>
+        <div class="opt" data-sym="2">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="diag_sym2">找不到磁盘或分区</div><div class="opt__d" data-i18n="diag_sym2d">磁盘列表为空或无法选择</div></div>
+        </div>
+        <div class="opt" data-sym="3">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="diag_sym3">重启后反复进入安装程序</div><div class="opt__d" data-i18n="diag_sym3d">启动顺序不正确</div></div>
+        </div>
+        <div class="opt" data-sym="4">
+          <span class="radio"></span>
+          <div><div class="opt__t" data-i18n="diag_sym4">无法连接网络</div><div class="opt__d" data-i18n="diag_sym4d">网络检查一直失败</div></div>
+        </div>
+      </div>
+      <div class="diag-steps" id="diagSteps"></div>
+      <div class="diag-result" id="diagResult" style="display:none;">
+        <b data-i18n="diag_result">诊断结论</b>
+        <p id="diagResultText"></p>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" data-go="install" data-i18n="diag_back">返回安装</button>
+      <div class="spacer"></div>
+      <button class="btn" id="diagFix" style="display:none;" data-i18n="diag_fix">应用修复</button>
+      <button class="btn primary" id="diagRun" data-i18n="diag_run">开始诊断</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== v8.0 特大更新：实时安装日志（覆盖层，不中断安装） ===== -->
+<div class="v8-overlay" id="logOverlay">
+  <div class="dialog logview">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="log_title">安装日志</div>
+      <span class="log-badge" id="logBadge" data-i18n="log_live">实时</span>
+    </div>
+    <div class="dialog__body" style="padding:0;">
+      <div class="log-tools">
+        <input class="inp" id="logFilter" data-i18n-ph="log_filter" placeholder="过滤关键字...">
+        <label class="log-chk"><input type="checkbox" id="logAuto" checked> <span data-i18n="log_autoscroll">自动滚动</span></label>
+        <button class="link" id="logPause" data-i18n="inst_pause">暂停</button>
+        <button class="link" id="logExport" data-i18n="log_export">导出到 Temp</button>
+      </div>
+      <pre class="log-body" id="logBody"></pre>
+    </div>
+    <div class="dialog__foot">
+      <div class="spacer"></div>
+      <button class="btn primary" id="logClose" data-i18n="scan_close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v8.0 特大更新：快捷键帮助（覆盖层） ===== -->
+<div class="v8-overlay" id="helpOverlay">
+  <div class="dialog" style="max-width:480px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="help_title">键盘快捷键</div>
+    </div>
+    <div class="dialog__body">
+      <p class="dlg-sub" data-i18n="help_desc">在任意界面按 F1 打开或关闭此帮助。</p>
+      <div class="help-list">
+        <div class="help-row"><kbd>Esc</kbd><span data-i18n="help_esc">Esc — 返回上一步</span></div>
+        <div class="help-row"><kbd>Enter</kbd><span data-i18n="help_enter">Enter — 下一步 / 确认</span></div>
+        <div class="help-row"><kbd>F1</kbd><span data-i18n="help_f1">F1 — 打开或关闭帮助</span></div>
+        <div class="help-row"><kbd>Shift</kbd><kbd>F10</kbd><span data-i18n="help_f10">Shift+F10 — 打开命令行</span></div>
+        <div class="help-row"><kbd>Ctrl</kbd><kbd>L</kbd><span data-i18n="help_log">Ctrl+L — 打开安装日志</span></div>
+        <div class="help-row"><kbd>Ctrl</kbd><kbd>A</kbd><span data-i18n="help_ctrl_a">Ctrl+A — 跳过安装，直接到桌面</span></div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <div class="spacer"></div>
+      <button class="btn primary" id="helpClose" data-i18n="help_close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v10.0：成就面板 ===== -->
+<div class="v8-overlay" id="achOverlay">
+  <div class="dialog" style="max-width:560px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="ach_title">成就</div>
+      <span class="ach-prog" id="achProg">0 / 8</span>
+    </div>
+    <div class="dialog__body">
+      <p class="dlg-sub" data-i18n="ach_sub">完成特定操作即可解锁徽章，进度保存在本机。</p>
+      <div class="ach-grid" id="achGrid"></div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" id="achReset" data-i18n="ach_reset">重置成就</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="achClose" data-i18n="wn10_close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v10.0：安装时间线 ===== -->
+<div class="v8-overlay" id="timeOverlay">
+  <div class="dialog" style="max-width:560px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="tl_title">安装时间线</div>
+      <span class="ach-prog" id="tlTotal">—</span>
+    </div>
+    <div class="dialog__body">
+      <p class="dlg-sub" data-i18n="tl_sub">本次安装经过的所有页面与停留时长。</p>
+      <div class="tl-list" id="tlList"></div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" id="tlReplay" data-i18n="tl_replay">回放</button>
+      <div class="spacer"></div>
+      <button class="btn primary" id="tlClose" data-i18n="wn10_close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v10.0：安装配置 JSON ===== -->
+<div class="v8-overlay" id="cfgOverlay">
+  <div class="dialog" style="max-width:620px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="cfg_title">安装配置（JSON）</div>
+    </div>
+    <div class="dialog__body">
+      <p class="dlg-sub" data-i18n="cfg_desc">复制下面的 JSON 可以保存本次安装配置；粘贴一份配置后点击“导入并应用”即可快速复用。</p>
+      <textarea class="cfg-text" id="cfgText" spellcheck="false"></textarea>
+      <div class="cfg-hint" id="cfgHint"></div>
+    </div>
+    <div class="dialog__foot">
+      <button class="link" id="cfgCopy" data-i18n="cfg_copy">复制</button>
+      <div class="spacer"></div>
+      <button class="btn" id="cfgApply" data-i18n="cfg_apply">导入并应用</button>
+      <button class="btn primary" id="cfgClose" data-i18n="wn10_close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== v13.0：输入捕获提示条 ===== -->
+<div class="cap-bar" id="capBar">
+  <span class="cap-dot"></span>
+  <b id="capApp"></b>
+  <span class="cap-tip" data-i18n="cap_hint">按 Esc 退出捕获</span>
+  <button id="capCancel" data-i18n="cap_cancel">取消捕获</button>
+</div>
+
+<!-- ===== v11.0：驱动程序加载 ===== -->
+<div class="v8-overlay" id="drvOverlay">
+  <div class="dialog" style="max-width:560px;">
+    <div class="dialog__bar">
+      <div class="dialog__title" data-i18n="drv_title">加载驱动程序</div>
+    </div>
+    <div class="dialog__body">
+      <p class="dlg-sub" data-i18n="drv_desc">如果磁盘列表中看不到设备，请从安装介质加载存储控制器驱动程序。</p>
+      <div class="drv-list" id="drvList">
+        <div class="drv-row" data-drv="intel">
+          <div><b data-i18n="drv_intel">Intel RST VMD 控制器</b><span data-i18n="drv_intel_d">版本 19.5.0.1037 · 存储控制器</span></div>
+          <button class="btn" data-drvbtn="intel" data-i18n="drv_load">加载</button>
+        </div>
+        <div class="drv-row" data-drv="nvme">
+          <div><b data-i18n="drv_nvme">标准 NVMe 控制器</b><span data-i18n="drv_nvme_d">版本 10.0.26100 · 存储控制器</span></div>
+          <button class="btn" data-drvbtn="nvme" data-i18n="drv_load">加载</button>
+        </div>
+        <div class="drv-row" data-drv="usb">
+          <div><b data-i18n="drv_usb">USB 3.x 主机控制器</b><span data-i18n="drv_usb_d">版本 10.0.26100 · 系统设备</span></div>
+          <button class="btn" data-drvbtn="usb" data-i18n="drv_load">加载</button>
+        </div>
+      </div>
+    </div>
+    <div class="dialog__foot">
+      <div class="spacer"></div>
+      <button class="btn primary" id="drvClose" data-i18n="drv_ok">完成</button>
+    </div>
+  </div>
+</div>
+
+
+
+

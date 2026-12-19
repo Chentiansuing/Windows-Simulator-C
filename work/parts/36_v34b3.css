@@ -1,0 +1,9 @@
+/* ============================================================
+   34.0 Beta 3 — Fluent 11 icons
+   ============================================================ */
+.version-badge::after{content:"β3"; position:absolute; right:-4px; top:-7px; padding:1px 5px; border-radius:8px; background:linear-gradient(135deg,#8b5cf6,#ff9ec4); color:#fff; font-size:8px; font-weight:700;}
+.version-badge{position:relative;}
+
+/* 图标在任务栏 / 开始菜单 / 搜索中保持清晰 */
+[data-open] svg,[data-app] svg,.tb-icon svg,.sm-app svg{shape-rendering:geometricPrecision;}
+[data-open] svg,[data-app] svg{width:18px; height:18px;}

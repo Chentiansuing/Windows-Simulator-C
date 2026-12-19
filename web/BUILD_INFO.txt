@@ -1,0 +1,7 @@
+Windows Simulator Tester
+Channel: Tester (merged) · Alpha | Unstable
+Stage: 26350 Series Power Tools Edition — gestures, search, real-image Paint, shortcuts, rollback, compiler and syntax check
+Version: 36.0.26350.2013
+Merged from: Beta 36.0.26300.1234, Dev 36.0.26320.3104, Tester 36.0.26312.0123
+Update: Power Tools Edition — (1) Mouse Gesture Lab: right-drag in 8 directions mapped to actions, with live trackpad and configurable action map. (2) Search Center: searches all apps, commands and 14 historical versions. (3) Paint+ inserts real local images (PNG/JPG/GIF/WebP) into the canvas via FileReader. (4) Global Ctrl+C/V/S/Z for canvas copy/paste/save-as-PNG/undo with a 20-step snapshot stack. (5) Version Rollback: snapshot current state and switch simulator identity to any historical release, restorable anytime. (6) Mini Compiler: JS editor with captured-console sandbox and clipboard copy. (7) Syntax Check: linter with line numbers for unclosed brackets/quotes and misspelled keywords. All earlier releases — Danger Update 0124, Alpha 0123, 9263, 8832, 0283, 9513, 5013, 2901, 0564, 9876, 8709, 8130 and everything before — remain. Unified work/all.py + work/all.js source (59 modules, 96 patches) retained. Offline i18n embeds all 11 language packs (6,641 keys).
+Repository: Windows-Simulator-Tester (public)

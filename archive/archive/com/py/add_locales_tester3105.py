@@ -1,0 +1,256 @@
+# -*- coding: utf-8 -*-
+"""Tester 26310.3105 二阶段本地化（6 语言）。
+
+键集合直接复用一阶段脚本的 KEY_LIST / KEYS，保证 11 个语言包键数完全一致。
+未单独翻译的短标签回退英文（与既有 2102 版本的做法一致）。
+"""
+import io
+import json
+import os
+
+from add_tester3105_locales import KEYS, KEY_LIST
+
+BASE = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'outputs', 'web', 'locales')
+
+# 各语言需要本地化的主要文案；其余键沿用英文基准。
+LOCAL = {
+    'en-GB': {
+        'wn3105_title': 'Tester 26310.3105 — Mega Update',
+        'wn_desc3105': 'Edge fully available, in-house SimFilter ad blocker, extended allowlist, Certificate Inspector, certutil and Bluetooth.',
+        'app_adfilter': 'Ad Filter (SimFilter)',
+        'set_tester3105': '3105 Mega Update',
+    },
+    'fr-FR': {
+        'wn3105_title': 'Tester 26310.3105 — Mise à jour majeure',
+        'wn_desc3105': 'Edge pleinement disponible, bloqueur de publicités SimFilter développé en interne, liste blanche étendue, inspecteur de certificats, certutil et Bluetooth.',
+        'wn_v3105': 'EDGE · SÉCURITÉ · CONNECTIVITÉ — MISE À JOUR MAJEURE',
+        'wn3105_edge': 'Edge pleinement disponible',
+        'wn3105_filter': 'Bloqueur SimFilter développé en interne',
+        'wn3105_allow': 'Liste blanche bien plus fournie',
+        'wn3105_cert': 'Inspecteur de certificats',
+        'wn3105_certutil': 'Terminal de commandes certutil',
+        'wn3105_bt': 'Bluetooth disponible',
+        'wn3105_stats': 'Ampleur de la version', 'wn3105_note': 'Remarques',
+        'welcome_body_3105': 'Installation terminée. Windows Simulator Tester 26310.3105 — mise à jour majeure.',
+        'app_edgefull': 'Microsoft Edge (complet)', 'app_adfilter': 'Filtre publicitaire (SimFilter)',
+        'app_certinspect': 'Inspecteur de certificats', 'app_bt3105': 'Bluetooth (Web Bluetooth)',
+        'set_tester3105': 'Mise à jour majeure 3105',
+        'af_sub': 'Moteur de règles développé en interne, sans liste tierce.',
+        'af_on': 'Protection activée', 'af_off': 'Protection désactivée',
+        'af_total_rules': 'Règles', 'af_custom': 'Règles perso', 'af_blocked': 'Bloqués',
+        'af_test': 'Tester une URL', 'af_add': 'Ajouter', 'af_del': 'Supprimer',
+        'af_allow': 'AUTORISÉ', 'af_block': 'BLOQUÉ', 'af_rule': 'Règle', 'af_cat': 'Catégorie',
+        'af_export': 'Exporter', 'af_import': 'Importer', 'af_log': 'Journal des blocages',
+        'af_log_empty': 'Aucune requête bloquée.',
+        'ad_ads': 'Pubs', 'ad_track': 'Suivi', 'ad_mine': 'Minage', 'ad_popup': 'Pop-ups',
+        'ad_malware': 'Malveillant', 'ad_allow': 'Exception',
+        'ct_sub': 'Champs de certificat TLS simulés et empreintes réelles.',
+        'ct_check': 'Inspecter', 'ct_secure': 'Sécurisé (HTTPS)', 'ct_sim': 'Champs simulés',
+        'ct_cn': 'Nom commun', 'ct_issuer': 'Émetteur', 'ct_from': 'Valide depuis', 'ct_to': "Valide jusqu'au",
+        'ct_chain': 'Chaîne de certificats', 'ct_fp': 'Empreinte SHA-256',
+        'ct_copy': 'Copier', 'ct_export': 'Exporter JSON', 'ct_open': 'Ouvrir dans Edge',
+        'ct_pem': 'Certificat PEM', 'ct_pem_parse': 'Calculer l’empreinte DER',
+        'cu_sub': 'Terminal certutil de style Windows avec hachage réel des fichiers.',
+        'cu_help': 'Aide', 'cu_run': 'Exécuter', 'cu_clear': 'Effacer',
+        'cu_ok': 'commande terminée.', 'cu_err': 'commande ou argument inconnu',
+        'bt_sub': 'Analyse Web Bluetooth, appareils appariés et connexions GATT.',
+        'bt_scan': 'Analyser', 'bt_list': 'Appareils appariés', 'bt_clear': 'Effacer',
+        'bt_conn3105': 'Connecter', 'bt_disc3105': 'Déconnecter',
+        'bt_demo': 'Mode démo', 'bt_live': 'Mode réel', 'bt_avail': 'Disponible',
+        'bt_unavail': 'Indisponible', 'bt_devs3105': 'Appareils', 'bt_log': 'Journal',
+        'ed_sub': 'Navigateur multi-onglets avec liste blanche, filtre, favoris et certificats.',
+        'ed_back': 'Retour', 'ed_fwd': 'Suivant', 'ed_reload': 'Actualiser', 'ed_home3105': 'Accueil',
+        'ed_go': 'Aller', 'ed_external': 'Ouvrir en externe', 'ed_fav': 'Favoris',
+        'ed_cat_search': 'Recherche', 'ed_cat_reference': 'Référence', 'ed_cat_developer': 'Développement',
+        'ed_cat_tools': 'Outils', 'ed_cat_community': 'Communauté',
+    },
+    'de-DE': {
+        'wn3105_title': 'Tester 26310.3105 — Großes Update',
+        'wn_desc3105': 'Edge vollständig nutzbar, selbst entwickelter SimFilter-Werbeblocker, erweiterte Zulassungsliste, Zertifikatsprüfung, certutil und Bluetooth.',
+        'wn_v3105': 'EDGE · SICHERHEIT · KONNEKTIVITÄT — GROSSES UPDATE',
+        'wn3105_edge': 'Edge vollständig nutzbar',
+        'wn3105_filter': 'Selbst entwickelter Werbeblocker SimFilter',
+        'wn3105_allow': 'Deutlich mehr erlaubte Seiten',
+        'wn3105_cert': 'Zertifikatsprüfung', 'wn3105_certutil': 'certutil-Befehlsterminal',
+        'wn3105_bt': 'Bluetooth verfügbar', 'wn3105_stats': 'Umfang des Builds', 'wn3105_note': 'Hinweise',
+        'welcome_body_3105': 'Setup abgeschlossen. Windows Simulator Tester 26310.3105 — großes Update.',
+        'app_edgefull': 'Microsoft Edge (vollständig)', 'app_adfilter': 'Werbefilter (SimFilter)',
+        'app_certinspect': 'Zertifikatsprüfung', 'app_bt3105': 'Bluetooth (Web Bluetooth)',
+        'set_tester3105': '3105 Großes Update',
+        'af_sub': 'Selbst entwickelte Regel-Engine ohne Fremdlisten.',
+        'af_on': 'Schutz EIN', 'af_off': 'Schutz AUS', 'af_total_rules': 'Regeln gesamt',
+        'af_custom': 'Eigene Regeln', 'af_blocked': 'Blockiert', 'af_test': 'URL prüfen',
+        'af_add': 'Hinzufügen', 'af_del': 'Löschen', 'af_allow': 'ERLAUBT', 'af_block': 'BLOCKIERT',
+        'af_rule': 'Regel', 'af_cat': 'Kategorie', 'af_export': 'Exportieren', 'af_import': 'Importieren',
+        'af_log': 'Blockierprotokoll', 'af_log_empty': 'Noch keine Blockierungen.',
+        'ad_ads': 'Werbung', 'ad_track': 'Tracking', 'ad_mine': 'Mining',
+        'ad_popup': 'Pop-ups', 'ad_malware': 'Schadsoftware', 'ad_allow': 'Ausnahme',
+        'ct_sub': 'Simulierte TLS-Zertifikatsfelder und echte Fingerabdrücke.',
+        'ct_check': 'Prüfen', 'ct_secure': 'Sicher (HTTPS)', 'ct_sim': 'Simulierte Felder',
+        'ct_cn': 'Allgemeiner Name', 'ct_issuer': 'Aussteller', 'ct_from': 'Gültig ab',
+        'ct_to': 'Gültig bis', 'ct_chain': 'Zertifikatskette', 'ct_fp': 'SHA-256-Fingerabdruck',
+        'ct_copy': 'Kopieren', 'ct_export': 'JSON exportieren', 'ct_open': 'In Edge öffnen',
+        'ct_pem': 'PEM-Zertifikat', 'ct_pem_parse': 'DER-Fingerabdruck berechnen',
+        'cu_sub': 'Windows-artiges certutil-Terminal mit echter Datei-Hash-Berechnung.',
+        'cu_help': 'Hilfe', 'cu_run': 'Ausführen', 'cu_clear': 'Leeren',
+        'cu_ok': 'Befehl erfolgreich abgeschlossen.', 'cu_err': 'Unbekannter Befehl oder Parameter',
+        'bt_sub': 'Web-Bluetooth-Scan, gekoppelte Geräte und GATT-Verbindungen.',
+        'bt_scan': 'Geräte suchen', 'bt_list': 'Gekoppelte Geräte', 'bt_clear': 'Leeren',
+        'bt_conn3105': 'Verbinden', 'bt_disc3105': 'Trennen', 'bt_demo': 'Demomodus',
+        'bt_live': 'Livemodus', 'bt_avail': 'Verfügbar', 'bt_unavail': 'Nicht verfügbar',
+        'bt_devs3105': 'Geräte', 'bt_log': 'Ereignisprotokoll',
+        'ed_sub': 'Browser mit Tabs, Zulassungsliste, Werbefilter, Favoriten und Zertifikaten.',
+        'ed_back': 'Zurück', 'ed_fwd': 'Vor', 'ed_reload': 'Aktualisieren', 'ed_home3105': 'Startseite',
+        'ed_go': 'Los', 'ed_external': 'Extern öffnen', 'ed_fav': 'Favoriten',
+        'ed_cat_search': 'Suche', 'ed_cat_reference': 'Referenz', 'ed_cat_developer': 'Entwicklung',
+        'ed_cat_tools': 'Werkzeuge', 'ed_cat_community': 'Community',
+    },
+    'es-ES': {
+        'wn3105_title': 'Tester 26310.3105 — Actualización mayor',
+        'wn_desc3105': 'Edge totalmente disponible, bloqueador SimFilter desarrollado internamente, lista blanca ampliada, inspector de certificados, certutil y Bluetooth.',
+        'wn_v3105': 'EDGE · SEGURIDAD · CONECTIVIDAD — ACTUALIZACIÓN MAYOR',
+        'wn3105_edge': 'Edge totalmente disponible', 'wn3105_filter': 'Bloqueador SimFilter propio',
+        'wn3105_allow': 'Lista blanca mucho más amplia', 'wn3105_cert': 'Inspector de certificados',
+        'wn3105_certutil': 'Terminal de comandos certutil', 'wn3105_bt': 'Bluetooth disponible',
+        'wn3105_stats': 'Escala de la compilación', 'wn3105_note': 'Notas',
+        'welcome_body_3105': 'Instalación completada. Windows Simulator Tester 26310.3105 — actualización mayor.',
+        'app_edgefull': 'Microsoft Edge (completo)', 'app_adfilter': 'Filtro de anuncios (SimFilter)',
+        'app_certinspect': 'Inspector de certificados', 'app_bt3105': 'Bluetooth (Web Bluetooth)',
+        'set_tester3105': 'Actualización mayor 3105',
+        'af_sub': 'Motor de reglas propio, sin listas de terceros.',
+        'af_on': 'Protección activada', 'af_off': 'Protección desactivada',
+        'af_total_rules': 'Reglas totales', 'af_custom': 'Reglas propias', 'af_blocked': 'Bloqueados',
+        'af_test': 'Probar URL', 'af_add': 'Añadir', 'af_del': 'Eliminar',
+        'af_allow': 'PERMITIDO', 'af_block': 'BLOQUEADO', 'af_rule': 'Regla', 'af_cat': 'Categoría',
+        'af_export': 'Exportar', 'af_import': 'Importar', 'af_log': 'Registro de bloqueos',
+        'af_log_empty': 'Aún no hay solicitudes bloqueadas.',
+        'ad_ads': 'Anuncios', 'ad_track': 'Seguimiento', 'ad_mine': 'Minería',
+        'ad_popup': 'Ventanas', 'ad_malware': 'Malware', 'ad_allow': 'Excepción',
+        'ct_sub': 'Campos de certificado TLS simulados y huellas reales.',
+        'ct_check': 'Inspeccionar', 'ct_secure': 'Seguro (HTTPS)', 'ct_sim': 'Campos simulados',
+        'ct_cn': 'Nombre común', 'ct_issuer': 'Emisor', 'ct_from': 'Válido desde',
+        'ct_to': 'Válido hasta', 'ct_chain': 'Cadena de certificados', 'ct_fp': 'Huella SHA-256',
+        'ct_copy': 'Copiar', 'ct_export': 'Exportar JSON', 'ct_open': 'Abrir en Edge',
+        'ct_pem': 'Certificado PEM', 'ct_pem_parse': 'Calcular huella DER',
+        'cu_sub': 'Terminal certutil estilo Windows con hash real de archivos.',
+        'cu_help': 'Ayuda', 'cu_run': 'Ejecutar', 'cu_clear': 'Limpiar',
+        'cu_ok': 'comando completado correctamente.', 'cu_err': 'comando o argumento desconocido',
+        'bt_sub': 'Escaneo Web Bluetooth, dispositivos emparejados y conexiones GATT.',
+        'bt_scan': 'Buscar dispositivos', 'bt_list': 'Emparejados', 'bt_clear': 'Limpiar',
+        'bt_conn3105': 'Conectar', 'bt_disc3105': 'Desconectar', 'bt_demo': 'Modo demo',
+        'bt_live': 'Modo real', 'bt_avail': 'Disponible', 'bt_unavail': 'No disponible',
+        'bt_devs3105': 'Dispositivos', 'bt_log': 'Registro de eventos',
+        'ed_sub': 'Navegador con pestañas, lista blanca, filtro, favoritos y certificados.',
+        'ed_back': 'Atrás', 'ed_fwd': 'Adelante', 'ed_reload': 'Recargar', 'ed_home3105': 'Inicio',
+        'ed_go': 'Ir', 'ed_external': 'Abrir externamente', 'ed_fav': 'Favoritos',
+        'ed_cat_search': 'Búsqueda', 'ed_cat_reference': 'Referencia', 'ed_cat_developer': 'Desarrollo',
+        'ed_cat_tools': 'Herramientas', 'ed_cat_community': 'Comunidad',
+    },
+    'pt-BR': {
+        'wn3105_title': 'Tester 26310.3105 — Atualização mega',
+        'wn_desc3105': 'Edge totalmente disponível, bloqueador SimFilter desenvolvido internamente, lista branca ampliada, inspetor de certificados, certutil e Bluetooth.',
+        'wn_v3105': 'EDGE · SEGURANÇA · CONECTIVIDADE — ATUALIZAÇÃO MEGA',
+        'wn3105_edge': 'Edge totalmente disponível', 'wn3105_filter': 'Bloqueador SimFilter próprio',
+        'wn3105_allow': 'Lista branca muito maior', 'wn3105_cert': 'Inspetor de certificados',
+        'wn3105_certutil': 'Terminal de comandos certutil', 'wn3105_bt': 'Bluetooth disponível',
+        'wn3105_stats': 'Escala do build', 'wn3105_note': 'Observações',
+        'welcome_body_3105': 'Instalação concluída. Windows Simulator Tester 26310.3105 — atualização mega.',
+        'app_edgefull': 'Microsoft Edge (completo)', 'app_adfilter': 'Filtro de anúncios (SimFilter)',
+        'app_certinspect': 'Inspetor de certificados', 'app_bt3105': 'Bluetooth (Web Bluetooth)',
+        'set_tester3105': 'Atualização mega 3105',
+        'af_sub': 'Motor de regras próprio, sem listas de terceiros.',
+        'af_on': 'Proteção ativada', 'af_off': 'Proteção desativada',
+        'af_total_rules': 'Total de regras', 'af_custom': 'Regras personalizadas', 'af_blocked': 'Bloqueados',
+        'af_test': 'Testar URL', 'af_add': 'Adicionar', 'af_del': 'Excluir',
+        'af_allow': 'PERMITIDO', 'af_block': 'BLOQUEADO', 'af_rule': 'Regra', 'af_cat': 'Categoria',
+        'af_export': 'Exportar', 'af_import': 'Importar', 'af_log': 'Log de bloqueios',
+        'af_log_empty': 'Nenhuma solicitação bloqueada ainda.',
+        'ad_ads': 'Anúncios', 'ad_track': 'Rastreamento', 'ad_mine': 'Mineração',
+        'ad_popup': 'Pop-ups', 'ad_malware': 'Malware', 'ad_allow': 'Exceção',
+        'ct_sub': 'Campos de certificado TLS simulados e impressões digitais reais.',
+        'ct_check': 'Inspecionar', 'ct_secure': 'Seguro (HTTPS)', 'ct_sim': 'Campos simulados',
+        'ct_cn': 'Nome comum', 'ct_issuer': 'Emissor', 'ct_from': 'Válido desde',
+        'ct_to': 'Válido até', 'ct_chain': 'Cadeia de certificados', 'ct_fp': 'Impressão SHA-256',
+        'ct_copy': 'Copiar', 'ct_export': 'Exportar JSON', 'ct_open': 'Abrir no Edge',
+        'ct_pem': 'Certificado PEM', 'ct_pem_parse': 'Calcular impressão DER',
+        'cu_sub': 'Terminal certutil estilo Windows com hash real de arquivos.',
+        'cu_help': 'Ajuda', 'cu_run': 'Executar', 'cu_clear': 'Limpar',
+        'cu_ok': 'comando concluído com sucesso.', 'cu_err': 'comando ou argumento desconhecido',
+        'bt_sub': 'Varredura Web Bluetooth, dispositivos pareados e conexões GATT.',
+        'bt_scan': 'Buscar dispositivos', 'bt_list': 'Pareados', 'bt_clear': 'Limpar',
+        'bt_conn3105': 'Conectar', 'bt_disc3105': 'Desconectar', 'bt_demo': 'Modo demo',
+        'bt_live': 'Modo real', 'bt_avail': 'Disponível', 'bt_unavail': 'Indisponível',
+        'bt_devs3105': 'Dispositivos', 'bt_log': 'Log de eventos',
+        'ed_sub': 'Navegador com abas, lista branca, filtro, favoritos e certificados.',
+        'ed_back': 'Voltar', 'ed_fwd': 'Avançar', 'ed_reload': 'Recarregar', 'ed_home3105': 'Início',
+        'ed_go': 'Ir', 'ed_external': 'Abrir externamente', 'ed_fav': 'Favoritos',
+        'ed_cat_search': 'Busca', 'ed_cat_reference': 'Referência', 'ed_cat_developer': 'Desenvolvimento',
+        'ed_cat_tools': 'Ferramentas', 'ed_cat_community': 'Comunidade',
+    },
+    'zh-HK': {
+        'wn3105_title': 'Tester 26310.3105 特大更新',
+        'wn_desc3105': 'Edge 全面可用、自研 SimFilter 廣告過濾器、擴充白名單、憑證檢查器、certutil 命令終端同藍牙支援。',
+        'wn_v3105': 'EDGE · 安全 · 連線 — 特大更新',
+        'wn3105_edge': 'Edge 全面可用', 'wn3105_filter': '自研廣告過濾器 SimFilter',
+        'wn3105_allow': '白名單更多', 'wn3105_cert': '憑證檢查器',
+        'wn3105_certutil': 'certutil 命令終端', 'wn3105_bt': '藍牙可用',
+        'wn3105_stats': '建置規模', 'wn3105_note': '說明',
+        'welcome_body_3105': '安裝已完成。Windows Simulator Tester 26310.3105 特大更新。',
+        'app_edgefull': 'Microsoft Edge（完整版）', 'app_adfilter': '廣告過濾器（SimFilter）',
+        'app_certinspect': '憑證檢查器', 'app_bt3105': '藍牙（Web Bluetooth）',
+        'set_tester3105': '3105 特大更新',
+        'af_sub': '自研規則引擎，唔使用任何第三方過濾規則集。',
+        'af_on': '防護已開啟', 'af_off': '防護已關閉', 'af_total_rules': '規則總數',
+        'af_custom': '自訂規則', 'af_blocked': '已攔截', 'af_test': '測試 URL',
+        'af_add': '新增規則', 'af_del': '刪除', 'af_allow': '已放行', 'af_block': '已攔截',
+        'af_rule': '規則', 'af_cat': '分類', 'af_export': '匯出規則', 'af_import': '匯入規則',
+        'af_log': '攔截記錄', 'af_log_empty': '尚無攔截記錄。',
+        'ad_ads': '廣告', 'ad_track': '追蹤', 'ad_mine': '挖礦',
+        'ad_popup': '彈窗', 'ad_malware': '惡意', 'ad_allow': '例外',
+        'ct_sub': '檢視模擬 TLS 憑證欄位，並計算真實指紋。',
+        'ct_check': '檢查', 'ct_secure': '安全（HTTPS）', 'ct_sim': '模擬欄位',
+        'ct_cn': '一般名稱', 'ct_issuer': '簽發者', 'ct_from': '生效日期', 'ct_to': '到期日期',
+        'ct_chain': '憑證鏈', 'ct_fp': 'SHA-256 指紋', 'ct_copy': '複製',
+        'ct_export': '匯出 JSON', 'ct_open': '喺 Edge 中開啟', 'ct_pem': 'PEM 憑證',
+        'ct_pem_parse': '計算 DER 指紋',
+        'cu_sub': '仿 Windows certutil 命令終端，支援真實檔案雜湊計算。',
+        'cu_help': '說明', 'cu_run': '執行', 'cu_clear': '清畫面',
+        'cu_ok': '命令已成功完成。', 'cu_err': '未知命令或參數',
+        'bt_sub': 'Web Bluetooth 掃描、已配對裝置同 GATT 連線。',
+        'bt_scan': '掃描裝置', 'bt_list': '已配對裝置', 'bt_clear': '清空',
+        'bt_conn3105': '連線', 'bt_disc3105': '中斷', 'bt_demo': '示範模式', 'bt_live': '即時模式',
+        'bt_avail': '可用', 'bt_unavail': '唔可用', 'bt_devs3105': '裝置', 'bt_log': '事件記錄',
+        'ed_sub': '多標籤瀏覽器，支援白名單、廣告過濾、我的最愛同憑證工具。',
+        'ed_back': '上一頁', 'ed_fwd': '下一頁', 'ed_reload': '重新載入', 'ed_home3105': '首頁',
+        'ed_go': '前往', 'ed_external': '外部開啟', 'ed_fav': '我的最愛',
+        'ed_cat_search': '搜尋', 'ed_cat_reference': '參考', 'ed_cat_developer': '開發',
+        'ed_cat_tools': '工具', 'ed_cat_community': '社群',
+    },
+}
+
+
+def build():
+    data = {}
+    for code in ['en-GB', 'fr-FR', 'de-DE', 'es-ES', 'pt-BR', 'zh-HK']:
+        d = dict(KEYS['en-US'] if code != 'zh-HK' else KEYS['zh-TW'])
+        d.update(LOCAL[code])
+        assert set(d.keys()) == set(KEY_LIST), '二阶段语言包键集合不一致: ' + code
+        data[code] = d
+    return data
+
+
+def apply():
+    for code, pack in build().items():
+        p = os.path.join(BASE, code + '.json')
+        if not os.path.isfile(p):
+            continue
+        with io.open(p, 'r', encoding='utf-8') as f:
+            cur = json.load(f)
+        cur.update(pack)
+        with io.open(p, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(cur, ensure_ascii=False, indent=2))
+        print(code, len(cur))
+
+
+if __name__ == '__main__':
+    apply()

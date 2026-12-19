@@ -1,0 +1,5 @@
+/* 26341.0283 — first build of the 26341 series.
+   Visual accent only: marks the new-series What's New entry without touching
+   any existing app layout or behaviour. */
+.wn-item.v0283-item{background:linear-gradient(135deg,rgba(29,78,216,.10),rgba(124,58,237,.12));border-left:3px solid #6d28d9;padding-left:10px;border-radius:6px}
+.wn-item.v0283-item + .wn-desc{color:#3730a3}

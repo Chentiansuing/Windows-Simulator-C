@@ -1,0 +1,40 @@
+/* ============================================================
+   35.0 — AI & Productivity
+   ============================================================ */
+.version-badge::after{content:"35.0"; position:absolute; right:-4px; top:-7px; padding:1px 5px; border-radius:8px; background:linear-gradient(135deg,#8b5cf6,#0f9d58); color:#fff; font-size:8px; font-weight:700;}
+.version-badge{position:relative;}
+
+.v35-assistant h2,.v35-clipboard h2,.v35-notifications h2,.v35-focus h2,.v35-stickies h2{font-size:17px; margin:0 0 4px;}
+.v35-assistant p,.v35-clipboard p,.v35-notifications p,.v35-focus p,.v35-stickies p{font-size:11.5px; color:#7b8798; margin:0;}
+.v35-chip{padding:5px 11px; border-radius:999px; background:linear-gradient(135deg,#8b5cf6,#0f9d58); color:#fff; font-size:9px; font-weight:700; letter-spacing:.08em;}
+.v35-btn,.v35-ask button,.v35-add button,.v35-note-actions button,.v35-item button,.v35-focus-actions button,.v35-focus-presets button,.v35-note-bar button{
+  height:27px; padding:0 10px; border:1px solid rgba(20,42,70,.14); border-radius:7px; background:transparent; color:inherit; font-size:10px; cursor:pointer;
+}
+body[data-theme="dark"] :is(.v35-btn,.v35-ask button,.v35-add button,.v35-note-actions button,.v35-item button,.v35-focus-actions button,.v35-focus-presets button,.v35-note-bar button){border-color:rgba(255,255,255,.14);}
+.v35-chat{height:300px; overflow:auto; padding:12px; border:1px solid rgba(20,42,70,.12); border-radius:10px; background:rgba(139,92,246,.04); display:flex; flex-direction:column; gap:8px;}
+body[data-theme="dark"] .v35-chat{border-color:rgba(255,255,255,.12);}
+.v35-msg{max-width:78%; padding:8px 11px; border-radius:10px; font-size:11px; line-height:1.5;}
+.v35-msg.ai{align-self:flex-start; background:rgba(139,92,246,.12);}
+.v35-msg.me{align-self:flex-end; background:var(--accent); color:#fff;}
+.v35-ask,.v35-add{display:flex; gap:8px; margin-top:10px;}
+.v35-ask input,.v35-add input{flex:1; height:30px; padding:0 10px; border:1px solid rgba(20,42,70,.14); border-radius:8px; background:transparent; color:inherit; font-size:11px;}
+body[data-theme="dark"] .v35-ask input,body[data-theme="dark"] .v35-add input{border-color:rgba(255,255,255,.14);}
+.v35-ask button,.v35-add button{background:var(--accent); color:#fff; border-color:var(--accent);}
+.v35-list{margin-top:12px; display:flex; flex-direction:column; gap:6px; max-height:330px; overflow:auto;}
+.v35-item{display:flex; align-items:center; gap:8px; padding:9px 11px; border:1px solid rgba(20,42,70,.11); border-radius:9px; font-size:11px;}
+body[data-theme="dark"] .v35-item{border-color:rgba(255,255,255,.11);}
+.v35-item > span{flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.v35-item.unread > span{font-weight:700; color:var(--accent);}
+.v35-empty{padding:26px; text-align:center; font-size:11px; color:#7b8798;}
+.v35-note-actions{display:flex; gap:8px; margin-top:12px;}
+.v35-focus-time{margin-top:18px; text-align:center; font-size:46px; font-weight:250; color:var(--accent); letter-spacing:-.03em;}
+.v35-focus-presets,.v35-focus-actions{display:flex; justify-content:center; gap:8px; margin-top:14px;}
+.v35-focus-presets button.on{background:var(--accent); color:#fff; border-color:var(--accent);}
+.v35-focus-actions button:first-child{background:var(--accent); color:#fff; border-color:var(--accent);}
+.v35-notes{display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:12px; max-height:340px; overflow:auto;}
+.v35-note{border-radius:10px; padding:9px; min-height:130px; display:flex; flex-direction:column;}
+.v35-note.yellow{background:#fff1a8;} .v35-note.blue{background:#bfe0ff;} .v35-note.pink{background:#ffd1e3;} .v35-note.green{background:#c9f0d2;}
+.v35-note textarea{flex:1; min-height:80px; border:0; outline:0; resize:none; background:transparent; color:#25313d; font-size:11px; line-height:1.5;}
+.v35-note-bar{display:flex; gap:6px; justify-content:flex-end;}
+.v35-note-bar button{height:22px; padding:0 7px; font-size:9px; background:rgba(255,255,255,.55); border-color:rgba(0,0,0,.10); color:#25313d;}
+body.v14-still :is(.v35-msg,.v35-note){transition:none;}

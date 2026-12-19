@@ -1,0 +1,10 @@
+/* 26350.2013 Power Tools Edition */
+.pt-gesture canvas{touch-action:none}
+.pt-gesture select{cursor:pointer}
+.pt-search .pt-s-item:hover{background:rgba(124,58,237,.10);border-color:rgba(124,58,237,.5);transform:translateX(2px)}
+.pt-search .pt-s-item:active{transform:translateX(0)}
+.pt-comp textarea:focus,.pt-comp pre:focus{outline:none;border-color:rgba(124,58,237,.5)}
+.pt-rb .pt-rb-go:hover{background:rgba(124,58,237,.12);border-color:rgba(124,58,237,.55)}
+.paint__bar button[data-pt-paint-img]{box-shadow:0 0 0 1px rgba(124,58,237,.25) inset}
+.wn-2013-banner{border-left:4px solid #7c3aed;background:rgba(124,58,237,.09);padding:10px 12px;margin-bottom:8px}
+.wn-2013-banner .wn-title{color:#7c3aed;font-weight:700}
