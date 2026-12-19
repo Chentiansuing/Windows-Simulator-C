@@ -8,7 +8,6 @@
 #define START_W   64
 
 static HWND g_hwndStart = NULL;
-static int  g_windowCount = 0;
 
 /* ---------------- forward proc declarations ---------------- */
 LRESULT CALLBACK desktop_proc(HWND, UINT, WPARAM, LPARAM);
@@ -58,7 +57,7 @@ static void desktop_paint(HDC hdc)
         COLORREF c = sim_mix(g_dark ? RGB(16,20,34) : RGB(58,110,190),
                              g_dark ? RGB(8,10,16)  : RGB(150,200,245), pct);
         HBRUSH b = CreateSolidBrush(c);
-        FillRect(hdc, &RECT{0,y,rc.right,y+1}, b);
+        FillRect(hdc, &(RECT){0,y,rc.right,y+1}, b);
         DeleteObject(b);
     }
 
@@ -75,7 +74,7 @@ static void desktop_paint(HDC hdc)
         SelectObject(hdc, old);
         DeleteObject(big);
         SetTextColor(hdc, RGB(230,240,255));
-        DrawTextA(hdc, SIM_DISPLAY, -1, &RECT{64,168,rc.right-60,210}, DT_LEFT);
+        DrawTextA(hdc, SIM_DISPLAY, -1, &(RECT){64,168,rc.right-60,210}, DT_LEFT);
     }
 
     /* app icons in a grid */
@@ -84,7 +83,7 @@ static void desktop_paint(HDC hdc)
         int col = i / 8, row = i % 8;
         int x = 30 + col*96, y = 250 + row*92;
         HBRUSH tile = CreateSolidBrush(g_apps[i].color);
-        FillRect(hdc, &RECT{x,y,x+56,y+56}, tile);
+        FillRect(hdc, &(RECT){x,y,x+56,y+56}, tile);
         DeleteObject(tile);
         {
             HFONT bold = g_fontUiBold;
@@ -156,16 +155,16 @@ static void taskbar_paint(HDC hdc)
     /* top border */
     {
         HBRUSH b = CreateSolidBrush(g_colBorder);
-        FillRect(hdc, &RECT{0,0,rc.right,2}, b); DeleteObject(b);
+        FillRect(hdc, &(RECT){0,0,rc.right,2}, b); DeleteObject(b);
     }
 
     /* Start button */
     {
         HBRUSH b = CreateSolidBrush(g_colAccent);
-        FillRect(hdc, &RECT{8,10,8+START_W,TASKBAR_H-10}, b); DeleteObject(b);
+        FillRect(hdc, &(RECT){8,10,8+START_W,TASKBAR_H-10}, b); DeleteObject(b);
         SelectObject(hdc, g_fontUiBold);
         SetTextColor(hdc, RGB(255,255,255)); SetBkMode(hdc, TRANSPARENT);
-        DrawTextA(hdc, "START", -1, &RECT{8,10,8+START_W,TASKBAR_H-10},
+        DrawTextA(hdc, "START", -1, &(RECT){8,10,8+START_W,TASKBAR_H-10},
                   DT_CENTER|DT_VCENTER|DT_SINGLELINE);
     }
 
@@ -176,11 +175,11 @@ static void taskbar_paint(HDC hdc)
         if (!g_apps[i].pinned) continue;
         {
             HBRUSH b = CreateSolidBrush(sim_mix(g_apps[i].color, g_colPanel, 25));
-            FillRect(hdc, &RECT{x,10,x+TB_BTN_W,TASKBAR_H-10}, b);
+            FillRect(hdc, &(RECT){x,10,x+TB_BTN_W,TASKBAR_H-10}, b);
             DeleteObject(b);
         }
         SetTextColor(hdc, RGB(255,255,255));
-        DrawTextA(hdc, g_apps[i].glyph, -1, &RECT{x,10,x+TB_BTN_W,TASKBAR_H-10},
+        DrawTextA(hdc, g_apps[i].glyph, -1, &(RECT){x,10,x+TB_BTN_W,TASKBAR_H-10},
                   DT_CENTER|DT_VCENTER|DT_SINGLELINE);
         x += TB_BTN_W + 6;
     }
@@ -190,13 +189,13 @@ static void taskbar_paint(HDC hdc)
         char tbuf[64];
         time_t now = time(NULL);
         struct tm tmnow;
-        char ver[64];
+        char ver[128];
         localtime_s(&tmnow, &now);
         strftime(tbuf, sizeof(tbuf), "%H:%M", &tmnow);
         snprintf(ver, sizeof(ver), "%s  |  %s", tbuf, SIM_DISPLAY);
         SelectObject(hdc, g_fontUi);
         SetTextColor(hdc, g_colText);
-        DrawTextA(hdc, ver, -1, &RECT{rc.right-260,0,rc.right-12,TASKBAR_H},
+        DrawTextA(hdc, ver, -1, &(RECT){rc.right-260,0,rc.right-12,TASKBAR_H},
                   DT_RIGHT|DT_VCENTER|DT_SINGLELINE);
     }
 }
