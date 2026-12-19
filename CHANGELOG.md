@@ -2,6 +2,14 @@
 
 This file carries the complete version history of the Windows Simulator project. `26350.5613` is the C-shell edition in its own repository; it bundles all 66 releases of the browser line as working code.
 
+## 26350.5613 (hotfix) — launcher works with the Microsoft Store Python stub
+
+- Fixed the "double-click shows only the C desktop, full simulator never opens" bug: the launcher previously picked `WindowsApps\python.exe`, which is a Microsoft Store redirector stub and never runs `serve.py`.
+- The launcher now **verifies every Python candidate by running `--version`** and skips broken/stub interpreters; it also scans the WorkBuddy bundled Python and prefers the real `py` launcher.
+- `simulator.exe` now auto-boots the full simulator on a plain double-click; `--shell-only` keeps the native desktop only.
+- `run_full_simulator.bat` prefers `py` over the Store `python` stub.
+- Verified in a stub-only PATH environment: stub rejected, real Python found, server ready in 250 ms, 15/15 GET APIs return 200.
+
 ## 26350.5613 — C shell + complete bundled simulator (this repository)
 
 - **Full Tester simulator bundled verbatim** in `web/` — all 66 releases, 59 merged JS modules, ~40 localhost APIs, 11 offline languages, every subsystem (AI, devices, Wi-Fi, games, compiler, gestures, rollback, …). Nothing rewritten or trimmed.
