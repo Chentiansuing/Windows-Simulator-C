@@ -63,5 +63,14 @@ int WINAPI WinMain(HINSTANCE hInst, HINSTANCE hPrev, LPSTR lpCmdLine, int nCmdSh
     UpdateWindow(g_hwndDesktop);
     if (g_hwndTaskbar) { ShowWindow(g_hwndTaskbar, SW_SHOW); UpdateWindow(g_hwndTaskbar); }
 
+    /*
+     * Default: launch the complete bundled Tester simulator automatically,
+     * so a plain double-click of the exe goes straight to the full experience.
+     * Pass --shell-only to stay in the lightweight native C desktop instead.
+     */
+    if (!lpCmdLine || !strstr(lpCmdLine, "--shell-only")) {
+        sim_launcher_start(g_hwndDesktop);
+    }
+
     return sim_message_loop();
 }
