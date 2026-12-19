@@ -47,12 +47,12 @@ static void start_paint(HDC hdc, HWND hwnd)
     }
     {
         HBRUSH b = CreateSolidBrush(g_colAccent);
-        FillRect(hdc, &RECT{0,0,6,rc.bottom}, b); DeleteObject(b);
+        FillRect(hdc, &(RECT){0,0,6,rc.bottom}, b); DeleteObject(b);
     }
 
     SelectObject(hdc, g_fontUiBold);
     SetTextColor(hdc, g_colText); SetBkMode(hdc, TRANSPARENT);
-    DrawTextA(hdc, "All apps", -1, &RECT{20,HEAD_H-40,rc.right-20,HEAD_H-8},
+    DrawTextA(hdc, "All apps", -1, &(RECT){20,HEAD_H-40,rc.right-20,HEAD_H-8},
               DT_LEFT|DT_VCENTER|DT_SINGLELINE);
 
     SetTextColor(hdc, g_colText);
@@ -62,15 +62,15 @@ static void start_paint(HDC hdc, HWND hwnd)
         y = HEAD_H + i*ROW_H;
         {
             HBRUSH b = CreateSolidBrush(g_apps[idx].color);
-            FillRect(hdc, &RECT{20,y+6,20+30,y+36}, b); DeleteObject(b);
+            FillRect(hdc, &(RECT){20,y+6,20+30,y+36}, b); DeleteObject(b);
         }
         SelectObject(hdc, g_fontUiBold);
         SetTextColor(hdc, RGB(255,255,255));
-        DrawTextA(hdc, g_apps[idx].glyph, -1, &RECT{20,y+6,20+30,y+36},
+        DrawTextA(hdc, g_apps[idx].glyph, -1, &(RECT){20,y+6,20+30,y+36},
                   DT_CENTER|DT_VCENTER|DT_SINGLELINE);
         SelectObject(hdc, g_fontUi);
         SetTextColor(hdc, g_colText);
-        DrawTextA(hdc, g_apps[idx].name, -1, &RECT{60,y+4,rc.right-20,y+ROW_H-4},
+        DrawTextA(hdc, g_apps[idx].name, -1, &(RECT){60,y+4,rc.right-20,y+ROW_H-4},
                   DT_LEFT|DT_VCENTER|DT_SINGLELINE);
     }
 }
