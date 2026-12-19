@@ -56,11 +56,61 @@ static void launcher_web_path(char *out, DWORD cap, const char *leaf)
 }
 
 /*
- * Find a python interpreter. Order:
+ * Verify a candidate python actually runs by spawning it with `--version`
+ * and capturing stdout. This rejects the WindowsApps python.exe stub, which
+ * is a symlink to AppInstallerPythonRedirector.exe and merely opens the
+ * Microsoft Store instead of executing code.
+ */
+static int launcher_python_works(const char *exe)
+{
+    char cmdline[MAX_PATH + 64];
+    char outbuf[256];
+    HANDLE hRead, hWrite;
+    SECURITY_ATTRIBUTES sa;
+    STARTUPINFOA si;
+    PROCESS_INFORMATION pi;
+    DWORD read = 0;
+    int ok = 0;
+
+    sa.nLength = sizeof(sa);
+    sa.lpSecurityDescriptor = NULL;
+    sa.bInheritHandle = TRUE;
+    if (!CreatePipe(&hRead, &hWrite, &sa, 0)) return 0;
+    SetHandleInformation(hRead, HANDLE_FLAG_INHERIT, 0);
+
+    memset(&si, 0, sizeof(si));
+    si.cb = sizeof(si);
+    si.dwFlags = STARTF_USESTDHANDLES | STARTF_USESHOWWINDOW;
+    si.hStdOutput = hWrite;
+    si.hStdError = hWrite;
+    si.wShowWindow = SW_HIDE;
+    memset(&pi, 0, sizeof(pi));
+
+    _snprintf(cmdline, sizeof(cmdline), "\"%s\" --version", exe);
+    if (CreateProcessA(exe, cmdline, NULL, NULL, TRUE, CREATE_NO_WINDOW,
+                       NULL, NULL, &si, &pi)) {
+        WaitForSingleObject(pi.hProcess, 3000);
+        CloseHandle(hWrite); hWrite = NULL;
+        if (ReadFile(hRead, outbuf, sizeof(outbuf) - 1, &read, NULL) && read > 0) {
+            outbuf[read] = '\0';
+            /* a real python prints "Python 3.x"; the store stub prints nothing */
+            if (strstr(outbuf, "Python")) ok = 1;
+        }
+        CloseHandle(pi.hThread);
+        CloseHandle(pi.hProcess);
+    }
+    if (hWrite) CloseHandle(hWrite);
+    CloseHandle(hRead);
+    return ok;
+}
+
+/*
+ * Find a WORKING python interpreter. Order:
  *   1. W11SIM_PYTHON env override
- *   2. PATH: python.exe, py.exe, python3.exe
- *   3. common install locations for the current user / all users
- * Writes a full path (or bare command that is on PATH) into out.
+ *   2. PATH: python.exe, py.exe, python3.exe  (each verified — skips Store stub)
+ *   3. WorkBuddy bundled python (glob the versions folder)
+ *   4. common install locations for the current user / all users
+ * Writes a full path into out. Every candidate is executed with --version.
  */
 static int launcher_find_python(char *out, DWORD cap)
 {
@@ -71,18 +121,46 @@ static int launcher_find_python(char *out, DWORD cap)
 
     if (env && *env) {
         _snprintf(out, cap, "%s", env);
-        return 1;
+        if (launcher_python_works(out)) return 1;
     }
 
-    /* PATH lookup via SearchPathA */
+    /* PATH lookup via SearchPathA — verify each so the Store stub is skipped */
     for (i = 0; i < (int)(sizeof(names)/sizeof(names[0])); i++) {
         if (SearchPathA(NULL, names[i], NULL, MAX_PATH, buf, NULL) > 0) {
             _snprintf(out, cap, "%s", buf);
-            return 1;
+            if (launcher_python_works(out)) return 1;
         }
     }
 
-    /* common per-user / program-files locations (best effort) */
+    /* WorkBuddy bundled python: %USERPROFILE%\.workbuddy\binaries\python\versions\*\python.exe */
+    {
+        char userprofile[MAX_PATH];
+        if (GetEnvironmentVariableA("USERPROFILE", userprofile, MAX_PATH) > 0) {
+            char pattern[MAX_PATH], verdir[MAX_PATH];
+            WIN32_FIND_DATAA fd;
+            HANDLE h;
+            _snprintf(pattern, MAX_PATH,
+                      "%s\\.workbuddy\\binaries\\python\\versions\\*", userprofile);
+            h = FindFirstFileA(pattern, &fd);
+            if (h != INVALID_HANDLE_VALUE) {
+                do {
+                    if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY)) continue;
+                    if (!strcmp(fd.cFileName, ".") || !strcmp(fd.cFileName, "..")) continue;
+                    _snprintf(verdir, MAX_PATH,
+                              "%s\\.workbuddy\\binaries\\python\\versions\\%s\\python.exe",
+                              userprofile, fd.cFileName);
+                    if (launcher_python_works(verdir)) {
+                        _snprintf(out, cap, "%s", verdir);
+                        FindClose(h);
+                        return 1;
+                    }
+                } while (FindNextFileA(h, &fd));
+                FindClose(h);
+            }
+        }
+    }
+
+    /* common per-user / program-files locations (best effort, verified) */
     {
         char local[MAX_PATH], pf[MAX_PATH], pf86[MAX_PATH];
         const char *suffixes[] = {
@@ -98,21 +176,15 @@ static int launcher_find_python(char *out, DWORD cap)
             char cand[MAX_PATH];
             if (*local) {
                 _snprintf(cand, MAX_PATH, "%s\\Programs%s", local, suffixes[j]);
-                if (GetFileAttributesA(cand) != INVALID_FILE_ATTRIBUTES) {
-                    _snprintf(out, cap, "%s", cand); return 1;
-                }
+                if (launcher_python_works(cand)) { _snprintf(out, cap, "%s", cand); return 1; }
             }
             if (*pf) {
                 _snprintf(cand, MAX_PATH, "%s%s", pf, suffixes[j]);
-                if (GetFileAttributesA(cand) != INVALID_FILE_ATTRIBUTES) {
-                    _snprintf(out, cap, "%s", cand); return 1;
-                }
+                if (launcher_python_works(cand)) { _snprintf(out, cap, "%s", cand); return 1; }
             }
             if (*pf86) {
                 _snprintf(cand, MAX_PATH, "%s%s", pf86, suffixes[j]);
-                if (GetFileAttributesA(cand) != INVALID_FILE_ATTRIBUTES) {
-                    _snprintf(out, cap, "%s", cand); return 1;
-                }
+                if (launcher_python_works(cand)) { _snprintf(out, cap, "%s", cand); return 1; }
             }
         }
     }
